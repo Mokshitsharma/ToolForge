@@ -1,0 +1,70 @@
+openapi: 3.0.3
+info:
+  title: Petstore
+  description: A small pet shop API used to test ToolForge.
+servers:
+  - url: https://petstore.example.com/v1
+components:
+  securitySchemes:
+    apiKey:
+      type: apiKey
+      in: header
+      name: X-API-Key
+  parameters:
+    PetId:
+      name: petId
+      in: path
+      required: true
+      description: ID of the pet
+      schema: {type: integer}
+  schemas:
+    NewPet:
+      type: object
+      required: [name]
+      properties:
+        name: {type: string, description: "Pet's name"}
+        tag: {type: string}
+        age: {type: integer}
+paths:
+  /pets:
+    get:
+      operationId: listPets
+      summary: List all pets
+      parameters:
+        - name: limit
+          in: query
+          schema: {type: integer}
+          description: Max items to return
+        - name: from
+          in: query
+          schema: {type: string}
+          description: Cursor to start from
+        - name: X-Request-Id
+          in: header
+          schema: {type: string}
+    post:
+      operationId: createPet
+      summary: Create a pet
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: {$ref: '#/components/schemas/NewPet'}
+  /pets/{petId}:
+    parameters:
+      - $ref: '#/components/parameters/PetId'
+    get:
+      operationId: showPetById
+      summary: Info for a specific pet
+    delete:
+      operationId: deletePet
+      summary: Delete a pet
+  /pets/bulk-tags:
+    put:
+      summary: Replace tags on many pets
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: array
+              items: {type: string}

@@ -1,0 +1,8 @@
+{"type": "step", "node": "read_spec", "summary": "102 endpoints in 'Pok\u00e9API'", "seconds": 1.52}
+{"type": "step", "node": "design", "summary": "8 tools (attempt 1)", "seconds": 3.26}
+{"type": "step", "node": "check_plan", "summary": "plan is valid", "seconds": 0.01}
+{"type": "step", "node": "review", "summary": "approve", "seconds": 0.01}
+{"type": "step", "node": "generate", "summary": "examples\\pokeapi\\server.py, examples\\pokeapi\\README.md, examples\\pokeapi\\toolplan.json", "seconds": 0.02}
+{"type": "step", "node": "validate", "summary": "8 tools load over MCP", "seconds": 2.84}
+{"type": "step", "node": "test", "summary": "8 passed, 0 failed, 0 write tools skipped", "seconds": 87.68}
+{"type": "step", "node": "audit", "summary": "security score 100/100, 0 findings", "seconds": 1.83}

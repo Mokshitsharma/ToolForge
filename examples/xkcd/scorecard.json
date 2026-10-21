@@ -1,0 +1,55 @@
+{
+  "server": "xkcd",
+  "api": "XKCD",
+  "status": "built",
+  "tools": 2,
+  "design_attempts": 1,
+  "test_rounds": 1,
+  "tests": {
+    "pass_rate": 1.0,
+    "passed": [
+      "get_comic_by_id",
+      "get_latest_comic"
+    ],
+    "failed": [],
+    "skipped_writes": [],
+    "calls": 2,
+    "median_call_ms": 2113,
+    "open_design_issues": [],
+    "tester_error": null,
+    "call_log": [
+      {
+        "tool": "get_latest_comic",
+        "ok": true,
+        "ms": 1526,
+        "arguments": {},
+        "output": "{\n  \"month\": \"9\",\n  \"num\": 3304,\n  \"link\": \"\",\n  \"year\": \"2026\",\n  \"news\": \"\",\n  \"safe_title\": \"Jupiter Icy Moons Explorer\",\n  \"transcript\": \"\",\n  \"alt\": \"\\\"I did briefly visit Venus in August 2025, but I figured out the mistake on my own because it didn't have any moons.\\\"\",\n  \"img\": \"https://imgs."
+      },
+      {
+        "tool": "get_comic_by_id",
+        "ok": true,
+        "ms": 2113,
+        "arguments": {
+          "comic_id": 3304
+        },
+        "output": "{\n  \"month\": \"9\",\n  \"num\": 3304,\n  \"link\": \"\",\n  \"year\": \"2026\",\n  \"news\": \"\",\n  \"safe_title\": \"Jupiter Icy Moons Explorer\",\n  \"transcript\": \"\",\n  \"alt\": \"\\\"I did briefly visit Venus in August 2025, but I figured out the mistake on my own because it didn't have any moons.\\\"\",\n  \"img\": \"https://imgs."
+      }
+    ]
+  },
+  "security": {
+    "score": 90,
+    "high": 0,
+    "medium": 1,
+    "low": 0
+  },
+  "seconds_per_step": {
+    "read_spec": 1.08,
+    "design": 3.15,
+    "check_plan": 0.01,
+    "review": 0.01,
+    "generate": 0.01,
+    "validate": 2.91,
+    "test": 9.3,
+    "audit": 2.66
+  }
+}

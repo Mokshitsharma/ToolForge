@@ -1,0 +1,113 @@
+{
+  "server": "pokeapi",
+  "api": "Pok\u00e9API",
+  "status": "built",
+  "tools": 8,
+  "design_attempts": 1,
+  "test_rounds": 1,
+  "tests": {
+    "pass_rate": 1.0,
+    "passed": [
+      "get_ability",
+      "get_evolution_chain",
+      "get_move",
+      "get_pokemon",
+      "get_pokemon_encounters",
+      "get_type",
+      "list_moves",
+      "list_pokemon"
+    ],
+    "failed": [],
+    "skipped_writes": [],
+    "calls": 8,
+    "median_call_ms": 1307,
+    "open_design_issues": [],
+    "tester_error": null,
+    "call_log": [
+      {
+        "tool": "list_pokemon",
+        "ok": true,
+        "ms": 1307,
+        "arguments": {},
+        "output": "{\n  \"count\": 1351,\n  \"next\": \"https://pokeapi.co/api/v2/pokemon/?offset=20&limit=20\",\n  \"previous\": null,\n  \"results\": [\n    {\n      \"name\": \"bulbasaur\",\n      \"url\": \"https://pokeapi.co/api/v2/pokemon/1/\"\n    },\n    {\n      \"name\": \"ivysaur\",\n      \"url\": \"https://pokeapi.co/api/v2/pokemon/2/\"\n    "
+      },
+      {
+        "tool": "get_pokemon",
+        "ok": true,
+        "ms": 1764,
+        "arguments": {
+          "id": "1"
+        },
+        "output": "{\n  \"truncated\": true,\n  \"preview\": \"{\\\"id\\\": 1, \\\"name\\\": \\\"bulbasaur\\\", \\\"base_experience\\\": 64, \\\"height\\\": 7, \\\"is_default\\\": true, \\\"order\\\": 1, \\\"weight\\\": 69, \\\"abilities\\\": [{\\\"is_hidden\\\": false, \\\"slot\\\": 1, \\\"ability\\\": {\\\"name\\\": \\\"overgrow\\\", \\\"url\\\": \\\"https://pokeapi.co/api/v2/ability"
+      },
+      {
+        "tool": "get_ability",
+        "ok": true,
+        "ms": 1153,
+        "arguments": {
+          "id": "overgrow"
+        },
+        "output": "{\n  \"truncated\": true,\n  \"preview\": \"{\\\"id\\\": 65, \\\"name\\\": \\\"overgrow\\\", \\\"is_main_series\\\": true, \\\"generation\\\": {\\\"name\\\": \\\"generation-iii\\\", \\\"url\\\": \\\"https://pokeapi.co/api/v2/generation/3/\\\"}, \\\"names\\\": [{\\\"name\\\": \\\"\\\\u3057\\\\u3093\\\\u308a\\\\u3087\\\\u304f\\\", \\\"language\\\": {\\\"name\\\": \\\"ja-hrkt"
+      },
+      {
+        "tool": "list_moves",
+        "ok": true,
+        "ms": 1529,
+        "arguments": {},
+        "output": "{\n  \"count\": 937,\n  \"next\": \"https://pokeapi.co/api/v2/move/?offset=20&limit=20\",\n  \"previous\": null,\n  \"results\": [\n    {\n      \"name\": \"pound\",\n      \"url\": \"https://pokeapi.co/api/v2/move/1/\"\n    },\n    {\n      \"name\": \"karate-chop\",\n      \"url\": \"https://pokeapi.co/api/v2/move/2/\"\n    },\n    {\n "
+      },
+      {
+        "tool": "get_move",
+        "ok": true,
+        "ms": 1343,
+        "arguments": {
+          "id": "pound"
+        },
+        "output": "{\n  \"truncated\": true,\n  \"preview\": \"{\\\"id\\\": 1, \\\"name\\\": \\\"pound\\\", \\\"accuracy\\\": 100, \\\"effect_chance\\\": null, \\\"pp\\\": 35, \\\"priority\\\": 0, \\\"power\\\": 40, \\\"contest_combos\\\": {\\\"normal\\\": {\\\"use_before\\\": [{\\\"name\\\": \\\"double-slap\\\", \\\"url\\\": \\\"https://pokeapi.co/api/v2/move/3/\\\"}, {\\\"name\\\": \\\"s"
+      },
+      {
+        "tool": "get_evolution_chain",
+        "ok": true,
+        "ms": 1120,
+        "arguments": {
+          "id": "1"
+        },
+        "output": "{\n  \"id\": 1,\n  \"baby_trigger_item\": null,\n  \"chain\": {\n    \"is_baby\": false,\n    \"species\": {\n      \"name\": \"bulbasaur\",\n      \"url\": \"https://pokeapi.co/api/v2/pokemon-species/1/\"\n    },\n    \"evolution_details\": [],\n    \"evolves_to\": [\n      {\n        \"is_baby\": false,\n        \"species\": {\n        "
+      },
+      {
+        "tool": "get_type",
+        "ok": true,
+        "ms": 1199,
+        "arguments": {
+          "id": "fire"
+        },
+        "output": "{\n  \"truncated\": true,\n  \"preview\": \"{\\\"id\\\": 10, \\\"name\\\": \\\"fire\\\", \\\"damage_relations\\\": {\\\"no_damage_to\\\": [], \\\"half_damage_to\\\": [{\\\"name\\\": \\\"rock\\\", \\\"url\\\": \\\"https://pokeapi.co/api/v2/type/6/\\\"}, {\\\"name\\\": \\\"fire\\\", \\\"url\\\": \\\"https://pokeapi.co/api/v2/type/10/\\\"}, {\\\"name\\\": \\\"water\\\", \\"
+      },
+      {
+        "tool": "get_pokemon_encounters",
+        "ok": true,
+        "ms": 1232,
+        "arguments": {
+          "pokemon_id": "1"
+        },
+        "output": "{\n  \"location_area\": {\n    \"name\": \"cerulean-city-area\",\n    \"url\": \"https://pokeapi.co/api/v2/location-area/281/\"\n  },\n  \"version_details\": [\n    {\n      \"version\": {\n        \"name\": \"yellow\",\n        \"url\": \"https://pokeapi.co/api/v2/version/3/\"\n      },\n      \"max_chance\": 100,\n      \"encounter_d"
+      }
+    ]
+  },
+  "security": {
+    "score": 100,
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  "seconds_per_step": {
+    "read_spec": 1.52,
+    "design": 3.26,
+    "check_plan": 0.01,
+    "review": 0.01,
+    "generate": 0.02,
+    "validate": 2.84,
+    "test": 87.68,
+    "audit": 1.83
+  }
+}

@@ -1,0 +1,8 @@
+{"type": "step", "node": "read_spec", "summary": "2 endpoints in 'XKCD'", "seconds": 1.08}
+{"type": "step", "node": "design", "summary": "2 tools (attempt 1)", "seconds": 3.15}
+{"type": "step", "node": "check_plan", "summary": "plan is valid", "seconds": 0.01}
+{"type": "step", "node": "review", "summary": "approve", "seconds": 0.01}
+{"type": "step", "node": "generate", "summary": "examples\\xkcd\\server.py, examples\\xkcd\\README.md, examples\\xkcd\\toolplan.json", "seconds": 0.01}
+{"type": "step", "node": "validate", "summary": "2 tools load over MCP", "seconds": 2.91}
+{"type": "step", "node": "test", "summary": "2 passed, 0 failed, 0 write tools skipped", "seconds": 9.3}
+{"type": "step", "node": "audit", "summary": "security score 90/100, 1 findings", "seconds": 2.66}

@@ -1,0 +1,20 @@
+{
+  "server_name": "xkcd",
+  "summary": "Fetch XKCD comic information, including the latest comic or a specific comic by its ID.",
+  "tools": [
+    {
+      "name": "get_latest_comic",
+      "op_key": "get_info_0_json",
+      "description": "Retrieves the most recent XKCD comic's metadata (title, alt text, image URL). Use when you need the current day's comic.",
+      "params": []
+    },
+    {
+      "name": "get_comic_by_id",
+      "op_key": "get_comicid_info_0_json",
+      "description": "Gets metadata for a specific XKCD comic identified by its numeric ID. Use when a user requests a particular comic number.",
+      "params": [
+        "comicId"
+      ]
+    }
+  ]
+}

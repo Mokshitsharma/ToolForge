@@ -1,0 +1,66 @@
+{
+  "server_name": "pokeapi",
+  "summary": "Provides read‑only access to Pokémon data such as species, moves, abilities, types and evolution information.",
+  "tools": [
+    {
+      "name": "get_pokemon",
+      "op_key": "pokemon_retrieve",
+      "description": "Retrieve detailed information about a specific Pokémon by its numeric ID or name. Use when you need stats, abilities, forms, or other core data.",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "name": "list_pokemon",
+      "op_key": "pokemon_list",
+      "description": "List Pokémon in the Pokédex. Supports optional pagination via limit and offset parameters; omit them to get the default first page.",
+      "params": []
+    },
+    {
+      "name": "get_ability",
+      "op_key": "ability_retrieve",
+      "description": "Fetch full details of an ability (e.g., \"static\" or \"overgrow\") by its ID or name, including effect text and Pokémon that can have it.",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "name": "list_moves",
+      "op_key": "move_list",
+      "description": "List all moves available in the games. Pagination can be controlled with limit/offset, but the tool returns the default first page if omitted.",
+      "params": []
+    },
+    {
+      "name": "get_move",
+      "op_key": "move_retrieve",
+      "description": "Get comprehensive data for a specific move by its ID or name, including power, accuracy, type and learn methods.",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "name": "get_evolution_chain",
+      "op_key": "evolution_chain_retrieve",
+      "description": "Retrieve the full evolution chain for a given chain ID, showing each stage and trigger conditions.",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "name": "get_type",
+      "op_key": "type_retrieve",
+      "description": "Obtain type information (damage relations, Pokémon of this type, etc.) by type ID or name.",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "name": "get_pokemon_encounters",
+      "op_key": "pokemon_encounters_list",
+      "description": "List location‑area encounters for a specific Pokémon using its ID or name, useful for finding where it can appear in the wild.",
+      "params": [
+        "pokemon_id"
+      ]
+    }
+  ]
+}

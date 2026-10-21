@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ToolForge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f6f3ee; --panel: #fffdf9; --ink: #1d1a16; --muted: #6b645a; --line: #e2dbd0;
+  --ember: #d4541c; --ember-soft: #fbe6da; --ok: #2f7d4f; --ok-soft: #e1f1e6;
+  --warn: #a86a00; --warn-soft: #fbf0d6; --bad: #b3261e; --bad-soft: #fbe3e1;
+  --mono: "IBM Plex Mono", ui-monospace, monospace; --sans: "IBM Plex Sans", system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #15130f; --panel: #1e1b16; --ink: #efe9df; --muted: #a39a8c; --line: #332e27;
+    --ember: #ff7a3d; --ember-soft: #3a2216; --ok: #6cc28f; --ok-soft: #173024;
+    --warn: #e9b44c; --warn-soft: #33280f; --bad: #ff8a80; --bad-soft: #3a1a17;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 var(--sans); }
+header { padding: 20px 16px 8px; max-width: 1180px; margin: 0 auto; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+h1 { font: 600 22px var(--mono); margin: 0; letter-spacing: -0.02em; }
+h1 span { color: var(--ember); }
+header p { margin: 0; color: var(--muted); }
+main { max-width: 1180px; margin: 0 auto; padding: 8px 16px 48px; display: grid; grid-template-columns: 340px 1fr; gap: 20px; align-items: start; }
+@media (max-width: 860px) { main { grid-template-columns: 1fr; } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+label { display: block; font-size: 13px; font-weight: 500; color: var(--muted); margin: 14px 0 6px; }
+label:first-child { margin-top: 0; }
+input, select, textarea { width: 100%; font: 14px var(--sans); color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; }
+textarea { font-family: var(--mono); font-size: 12px; min-height: 90px; resize: vertical; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.check { display: flex; gap: 8px; align-items: flex-start; margin-top: 14px; font-size: 13px; color: var(--muted); }
+.check input { width: auto; margin-top: 3px; }
+button { font: 500 14px var(--sans); border-radius: 6px; padding: 9px 14px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+button.primary { background: var(--ember); border-color: var(--ember); color: #fff; width: 100%; margin-top: 18px; }
+button:disabled { opacity: .5; cursor: default; }
+.or { text-align: center; color: var(--muted); font-size: 12px; margin: 10px 0 -4px; }
+.empty { color: var(--muted); text-align: center; padding: 60px 20px; }
+.empty b { font-family: var(--mono); color: var(--ink); }
+ol.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li { display: grid; grid-template-columns: 22px 1fr auto; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+.timeline li:last-child { border-bottom: 0; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--ok); margin: 6px 0 0 4px; }
+.dot.warn { background: var(--warn); } .dot.bad { background: var(--bad); } .dot.live { background: var(--ember); animation: pulse 1s infinite; }
+@keyframes pulse { 50% { opacity: .3; } }
+.step-name { font: 500 13px var(--mono); }
+.step-sum { color: var(--muted); font-size: 13px; word-break: break-word; }
+.secs { font: 12px var(--mono); color: var(--muted); }
+.detail { font: 12px var(--mono); color: var(--muted); margin-top: 4px; }
+.card { margin-top: 16px; border: 1px solid var(--ember); background: var(--ember-soft); border-radius: 10px; padding: 16px; }
+.card h2, .panel h2 { font: 600 15px var(--sans); margin: 0 0 10px; }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-weight: 500; color: var(--muted); }
+td code { font: 12px var(--mono); }
+.actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.actions input { flex: 1; min-width: 160px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; margin-bottom: 14px; }
+.stat { border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.stat b { display: block; font: 600 22px var(--mono); }
+.stat span { font-size: 12px; color: var(--muted); }
+.pill { font: 11px var(--mono); padding: 2px 7px; border-radius: 99px; }
+.pill.high { background: var(--bad-soft); color: var(--bad); } .pill.medium { background: var(--warn-soft); color: var(--warn); } .pill.low { background: var(--line); color: var(--muted); }
+.files { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+.files a { font: 12px var(--mono); color: var(--ember); text-decoration: none; border: 1px solid var(--line); border-radius: 6px; padding: 5px 9px; }
+.error { color: var(--bad); background: var(--bad-soft); padding: 10px 12px; border-radius: 8px; margin-top: 12px; font-size: 13px; }
+ul.issues { margin: 6px 0 0; padding-left: 18px; font-size: 13px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>tool<span>forge</span></h1>
+  <p>OpenAPI spec in, tested MCP server out.</p>
+</header>
+<main>
+  <section class="panel">
+    <form id="form">
+      <label for="source">Spec URL</label>
+      <input id="source" placeholder="https://petstore3.swagger.io/api/v3/openapi.json">
+      <div class="or">or paste a spec</div>
+      <label for="spec_text">OpenAPI JSON / YAML</label>
+      <textarea id="spec_text" placeholder="openapi: 3.0.0 ..."></textarea>
+      <div class="row">
+        <div><label for="designer">Designer</label>
+          <select id="designer"><option>auto</option><option>groq</option><option>gemini</option><option>claude</option><option>heuristic</option></select></div>
+        <div><label for="tester">Tester</label>
+          <select id="tester"><option>auto</option><option>groq</option><option>heuristic</option><option>none</option></select></div>
+      </div>
+      <label for="max_tools">Max tools</label>
+      <input id="max_tools" type="number" min="1" max="40" value="10">
+      <label class="check"><input id="allow_writes" type="checkbox"> Let the tester call tools that change data. Only for sandbox APIs.</label>
+      <button class="primary" id="go" type="submit">Forge server</button>
+    </form>
+  </section>
+
+  <section class="panel" id="out">
+    <div class="empty">Paste a spec and press <b>Forge server</b>. Each agent step appears here as it runs.</div>
+  </section>
+</main>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LABELS = { read_spec: "read spec", design: "design", check_plan: "check plan", give_up: "give up", review: "review",
+  generate: "generate", validate: "validate", test: "live test", audit: "security audit" };
+let runId = null;
+let auditFindings = [];
+
+$("#form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("#go").disabled = true;
+  auditFindings = [];
+  $("#out").innerHTML = '<ol class="timeline" id="tl"></ol><div id="review"></div><div id="result"></div>';
+  const body = { source: $("#source").value, spec_text: $("#spec_text").value, designer: $("#designer").value,
+    tester: $("#tester").value, max_tools: +$("#max_tools").value, allow_writes: $("#allow_writes").checked };
+  const res = await fetch("/api/runs", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  const data = await res.json();
+  if (!res.ok) { $("#result").innerHTML = `<div class="error">${esc(data.error)}</div>`; $("#go").disabled = false; return; }
+  runId = data.run_id;
+  addLive();
+  const es = new EventSource(`/api/runs/${runId}/events`);
+  es.onmessage = (m) => handle(JSON.parse(m.data), es);
+  es.onerror = () => { es.close(); $("#go").disabled = false; removeLive(); };
+});
+
+function addLive() { removeLive(); $("#tl").insertAdjacentHTML("beforeend", '<li id="live"><div class="dot live"></div><div class="step-sum">working...</div><div></div></li>'); }
+function removeLive() { const l = $("#live"); if (l) l.remove(); }
+
+function handle(ev, es) {
+  if (ev.type === "start") {
+    step("start", `designer ${ev.designer} · tester ${ev.tester}`, "", "");
+  } else if (ev.type === "step") {
+    if (ev.node === "audit") auditFindings = ev.detail || [];
+    const bad = /FAILED|problems|redesigning|give_up/.test(ev.summary) || ev.node === "give_up";
+    step(LABELS[ev.node] || ev.node, ev.summary, ev.seconds + "s", detailHtml(ev), bad ? "warn" : "");
+    addLive();
+  } else if (ev.type === "review") {
+    removeLive(); showReview(ev.plan);
+  } else if (ev.type === "error") {
+    removeLive(); $("#result").innerHTML = `<div class="error">${esc(ev.message)}</div>`;
+  } else if (ev.type === "done") {
+    removeLive(); es.close(); $("#go").disabled = false; showResult(ev);
+  }
+}
+
+function step(name, summary, secs, detail, cls = "") {
+  $("#tl").insertAdjacentHTML("beforeend",
+    `<li><div class="dot ${cls}"></div><div><div class="step-name">${esc(name)}</div><div class="step-sum">${esc(summary)}</div>${detail}</div><div class="secs">${esc(secs)}</div></li>`);
+  removeLive();
+}
+
+function detailHtml(ev) {
+  const d = ev.detail;
+  if (!d) return "";
+  if (ev.node === "design") return `<div class="detail">${d.map(esc).join(", ")}</div>`;
+  if (ev.node === "check_plan" && d.length) return `<ul class="issues">${d.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  if (ev.node === "test" && d.design_issues.length) return `<ul class="issues">${d.design_issues.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`;
+  return "";
+}
+
+function showReview(plan) {
+  const rows = plan.tools.map((t) => `<tr><td><code>${esc(t.name)}</code></td><td><code>${esc(t.op_key)}</code></td><td>${esc(t.params.join(", ") || "-")}</td><td>${esc(t.description)}</td></tr>`).join("");
+  $("#review").innerHTML = `<div class="card"><h2>Review the tool plan for ${esc(plan.server_name)}</h2>
+    <div class="table-wrap"><table><tr><th>Tool</th><th>Endpoint</th><th>Params</th><th>Description</th></tr>${rows}</table></div>
+    <div class="actions"><button class="primary" style="width:auto;margin:0" onclick="decide('approve')">Approve</button>
+    <input id="fb" placeholder="What should change?"><button onclick="decide('revise')">Revise</button>
+    <button onclick="decide('reject')">Reject</button></div></div>`;
+}
+
+async function decide(action) {
+  const feedback = action === "revise" ? $("#fb").value : "";
+  if (action === "revise" && !feedback.trim()) { $("#fb").focus(); return; }
+  await fetch(`/api/runs/${runId}/review`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action, feedback }) });
+  $("#review").innerHTML = ""; addLive();
+}
+
+function showResult(ev) {
+  const c = ev.scorecard;
+  if (!c) { $("#result").innerHTML = `<div class="error">Run ended: ${esc(ev.status)}. Nothing was written.</div>`; return; }
+  const t = c.tests, s = c.security;
+  const rate = t && t.pass_rate != null ? Math.round(t.pass_rate * 100) + "%" : "n/a";
+  $("#result").innerHTML = `<div class="panel" style="margin-top:16px"><h2>Scorecard: ${esc(c.server)} (${esc(c.status)})</h2>
+    <div class="stats">
+      <div class="stat"><b>${c.tools}</b><span>tools</span></div>
+      <div class="stat"><b>${rate}</b><span>live tests passed</span></div>
+      <div class="stat"><b>${s ? s.score : "-"}</b><span>security score /100</span></div>
+      <div class="stat"><b>${c.design_attempts}</b><span>design attempts</span></div>
+    </div>
+    ${t && t.open_design_issues.length ? `<h2>Open design issues</h2><ul class="issues">${t.open_design_issues.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+    <div id="findings"></div>
+    <div class="files">${["server.py", "README.md", "SCORECARD.md", "scorecard.json", "toolplan.json", "trace.jsonl"].map((f) => `<a href="/api/runs/${runId}/files/${f}" download>${f}</a>`).join("")}</div></div>`;
+  if (auditFindings.length) {
+    const rows = auditFindings.map((f) => `<tr><td><span class="pill ${f.severity}">${f.severity}</span></td><td><code>${esc(f.check)}</code></td><td>${esc(f.tool || "-")}</td><td>${esc(f.detail)}</td></tr>`).join("");
+    $("#findings").innerHTML = `<h2 style="margin-top:14px">Security findings</h2><div class="table-wrap"><table><tr><th>Severity</th><th>Check</th><th>Tool</th><th>Detail</th></tr>${rows}</table></div>`;
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+{
+  "server_name": "petstore",
+  "summary": "Allows an agent to manage pets, orders, and users in the Swagger Petstore.",
+  "tools": [
+    {
+      "name": "add_pet",
+      "op_key": "addPet",
+      "description": "Creates a new pet in the store with the given name and photo URLs. Use when adding a pet you want to track. This creates data.",
+      "params": [
+        "name",
+        "photoUrls"
+      ]
+    },
+    {
+      "name": "update_pet",
+      "op_key": "updatePet",
+      "description": "Updates an existing pet's details identified by its id. Provide the pet id and any fields to change. This modifies existing data.",
+      "params": [
+        "id",
+        "name",
+        "photoUrls"
+      ]
+    },
+    {
+      "name": "find_pets_by_status",
+      "op_key": "findPetsByStatus",
+      "description": "Retrieves a list of pets that match the specified status (e.g., available, pending, sold). Useful for browsing. Returns up to the API's pagination limit.",
+      "params": [
+        "status"
+      ]
+    },
+    {
+      "name": "get_pet_by_id",
+      "op_key": "getPetById",
+      "description": "Fetches a single pet by its unique ID. Use when you need full details of a known pet.",
+      "params": [
+        "petId"
+      ]
+    },
+    {
+      "name": "delete_pet",
+      "op_key": "deletePet",
+      "description": "Deletes the pet with the given ID from the store. This permanently removes the pet.",
+      "params": [
+        "petId"
+      ]
+    },
+    {
+      "name": "place_order",
+      "op_key": "placeOrder",
+      "description": "Creates a new order for a pet. Supply pet ID, quantity, status, and completion flag as needed. This adds a new order record.",
+      "params": [
+        "petId",
+        "quantity",
+        "status",
+        "complete"
+      ]
+    },
+    {
+      "name": "get_inventory",
+      "op_key": "getInventory",
+      "description": "Gets a summary of pet inventory counts by status. No parameters required.",
+      "params": []
+    },
+    {
+      "name": "login_user",
+      "op_key": "loginUser",
+      "description": "Logs a user into the system using username and password. Returns a session token if successful.",
+      "params": [
+        "username",
+        "password"
+      ]
+    }
+  ]
+}

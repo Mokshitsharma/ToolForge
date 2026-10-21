@@ -1,0 +1,14 @@
+{"type": "step", "node": "read_spec", "summary": "19 endpoints in 'Swagger Petstore - OpenAPI 3.0'", "seconds": 2.07}
+{"type": "step", "node": "design", "summary": "8 tools (attempt 1)", "seconds": 3.36}
+{"type": "step", "node": "check_plan", "summary": "plan is valid", "seconds": 0.01}
+{"type": "step", "node": "review", "summary": "approve", "seconds": 0.01}
+{"type": "step", "node": "generate", "summary": "C:\\Users\\dell\\AppData\\Local\\Temp\\tf_full\\server.py, C:\\Users\\dell\\AppData\\Local\\Temp\\tf_full\\README.md, C:\\Users\\dell\\AppData\\Local\\Temp\\tf_full\\toolplan.json", "seconds": 0.02}
+{"type": "step", "node": "validate", "summary": "8 tools load over MCP", "seconds": 2.82}
+{"type": "step", "node": "test", "summary": "4 passed, 4 failed, 0 write tools skipped; 2 design issues, redesigning", "seconds": 114.53}
+{"type": "step", "node": "design", "summary": "8 tools (attempt 1)", "seconds": 19.52}
+{"type": "step", "node": "check_plan", "summary": "plan is valid", "seconds": 0.01}
+{"type": "step", "node": "review", "summary": "approve", "seconds": 0.01}
+{"type": "step", "node": "generate", "summary": "C:\\Users\\dell\\AppData\\Local\\Temp\\tf_full\\server.py, C:\\Users\\dell\\AppData\\Local\\Temp\\tf_full\\README.md, C:\\Users\\dell\\AppData\\Local\\Temp\\tf_full\\toolplan.json", "seconds": 0.02}
+{"type": "step", "node": "validate", "summary": "8 tools load over MCP", "seconds": 2.95}
+{"type": "step", "node": "test", "summary": "6 passed, 2 failed, 0 write tools skipped", "seconds": 183.87}
+{"type": "step", "node": "audit", "summary": "security score 84/100, 3 findings", "seconds": 2.79}

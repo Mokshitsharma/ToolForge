@@ -1,0 +1,202 @@
+{
+  "server": "petstore",
+  "api": "Swagger Petstore - OpenAPI 3.0",
+  "status": "built",
+  "tools": 8,
+  "design_attempts": 2,
+  "test_rounds": 2,
+  "tests": {
+    "pass_rate": 0.75,
+    "passed": [
+      "delete_pet",
+      "find_pets_by_status",
+      "get_pet_by_id",
+      "login_user",
+      "place_order",
+      "update_pet"
+    ],
+    "failed": [
+      "add_pet",
+      "get_inventory"
+    ],
+    "skipped_writes": [],
+    "calls": 15,
+    "median_call_ms": 2213,
+    "open_design_issues": [],
+    "call_log": [
+      {
+        "tool": "add_pet",
+        "ok": false,
+        "ms": 2068,
+        "arguments": {
+          "name": "TestPet",
+          "photo_urls": [
+            "http://example.com/photo1.jpg"
+          ]
+        },
+        "output": "{\n  \"error\": \"HTTP 500\",\n  \"body\": \"{\\\"code\\\":500,\\\"message\\\":\\\"There was an error processing your request. It has been logged (ID: 20ca81973a5fe193)\\\"}\"\n}"
+      },
+      {
+        "tool": "add_pet",
+        "ok": false,
+        "ms": 2385,
+        "arguments": {
+          "name": "TestPet2",
+          "photo_urls": [
+            "http://example.com/photo2.jpg"
+          ]
+        },
+        "output": "{\n  \"error\": \"HTTP 500\",\n  \"body\": \"{\\\"code\\\":500,\\\"message\\\":\\\"There was an error processing your request. It has been logged (ID: ef2915dee0c1636e)\\\"}\"\n}"
+      },
+      {
+        "tool": "add_pet",
+        "ok": false,
+        "ms": 1752,
+        "arguments": {
+          "name": "Alpha",
+          "photo_urls": []
+        },
+        "output": "{\n  \"error\": \"HTTP 500\",\n  \"body\": \"{\\\"code\\\":500,\\\"message\\\":\\\"There was an error processing your request. It has been logged (ID: 37ab615424f850b0)\\\"}\"\n}"
+      },
+      {
+        "tool": "login_user",
+        "ok": true,
+        "ms": 2084,
+        "arguments": {
+          "password": "admin",
+          "username": "admin"
+        },
+        "output": "Logged in user session: 5268690464191108929"
+      },
+      {
+        "tool": "find_pets_by_status",
+        "ok": true,
+        "ms": 2780,
+        "arguments": {
+          "status": "available"
+        },
+        "output": "{\n  \"truncated\": true,\n  \"preview\": \"[{\\\"id\\\": 500566792430200, \\\"photoUrls\\\": [\\\"https://example.com/500566792430200.jpg\\\"], \\\"tags\\\": [{\\\"id\\\": 500566792430200, \\\"name\\\": \\\"automation\\\"}], \\\"status\\\": \\\"available\\\"}, {\\\"id\\\": 500566931363000, \\\"name\\\": \\\"doggie500566931349700\\\", \\\"tags\\\": [{\\\"id\\\""
+      },
+      {
+        "tool": "get_pet_by_id",
+        "ok": true,
+        "ms": 2516,
+        "arguments": {
+          "pet_id": 500566792430200
+        },
+        "output": "{\n  \"id\": 500566792430200,\n  \"photoUrls\": [\n    \"https://example.com/500566792430200.jpg\"\n  ],\n  \"tags\": [\n    {\n      \"id\": 500566792430200,\n      \"name\": \"automation\"\n    }\n  ],\n  \"status\": \"available\"\n}"
+      },
+      {
+        "tool": "update_pet",
+        "ok": true,
+        "ms": 2045,
+        "arguments": {
+          "id": 500566792430200,
+          "name": "UpdatedPet",
+          "photo_urls": []
+        },
+        "output": "{\n  \"id\": 500566792430200,\n  \"name\": \"UpdatedPet\",\n  \"photoUrls\": [],\n  \"tags\": []\n}"
+      },
+      {
+        "tool": "place_order",
+        "ok": true,
+        "ms": 2007,
+        "arguments": {
+          "complete": false,
+          "pet_id": 500566792430200,
+          "quantity": 1,
+          "status": "placed"
+        },
+        "output": "{\n  \"id\": 0,\n  \"petId\": 500566792430200,\n  \"quantity\": 1,\n  \"status\": \"placed\",\n  \"complete\": false\n}"
+      },
+      {
+        "tool": "delete_pet",
+        "ok": true,
+        "ms": 1745,
+        "arguments": {
+          "pet_id": 500566792430200
+        },
+        "output": "Pet deleted"
+      },
+      {
+        "tool": "add_pet",
+        "ok": false,
+        "ms": 2363,
+        "arguments": {
+          "name": "B",
+          "photo_urls": []
+        },
+        "output": "{\n  \"error\": \"HTTP 500\",\n  \"body\": \"{\\\"code\\\":500,\\\"message\\\":\\\"There was an error processing your request. It has been logged (ID: 0d5ea334a046379b)\\\"}\"\n}"
+      },
+      {
+        "tool": "add_pet",
+        "ok": false,
+        "ms": 2503,
+        "arguments": {
+          "name": "TestPet3",
+          "photo_urls": [
+            "https://example.com/pet3.jpg"
+          ]
+        },
+        "output": "{\n  \"error\": \"HTTP 500\",\n  \"body\": \"{\\\"code\\\":500,\\\"message\\\":\\\"There was an error processing your request. It has been logged (ID: 2d5662debe9e900a)\\\"}\"\n}"
+      },
+      {
+        "tool": "add_pet",
+        "ok": false,
+        "ms": 2633,
+        "arguments": {
+          "name": "Doggo",
+          "photo_urls": [
+            "https://example.com/doggo.jpg"
+          ]
+        },
+        "output": "{\n  \"error\": \"HTTP 500\",\n  \"body\": \"{\\\"code\\\":500,\\\"message\\\":\\\"There was an error processing your request. It has been logged (ID: 7f7c9b698efdd218)\\\"}\"\n}"
+      },
+      {
+        "tool": "get_inventory",
+        "ok": false,
+        "ms": 2191,
+        "arguments": {},
+        "output": "{\n  \"error\": \"HTTP 500\",\n  \"body\": \"{\\\"code\\\":500,\\\"message\\\":\\\"There was an error processing your request. It has been logged (ID: 73735d99e706df32)\\\"}\"\n}"
+      },
+      {
+        "tool": "add_pet",
+        "ok": false,
+        "ms": 2263,
+        "arguments": {
+          "name": "SimplePet",
+          "photo_urls": [
+            "https://example.com/simple.jpg"
+          ]
+        },
+        "output": "{\n  \"error\": \"HTTP 500\",\n  \"body\": \"{\\\"code\\\":500,\\\"message\\\":\\\"There was an error processing your request. It has been logged (ID: 77a6b05f172f2659)\\\"}\"\n}"
+      },
+      {
+        "tool": "add_pet",
+        "ok": false,
+        "ms": 2213,
+        "arguments": {
+          "name": "TestPet4",
+          "photo_urls": []
+        },
+        "output": "{\n  \"error\": \"HTTP 500\",\n  \"body\": \"{\\\"code\\\":500,\\\"message\\\":\\\"There was an error processing your request. It has been logged (ID: 837c979478aea571)\\\"}\"\n}"
+      }
+    ]
+  },
+  "security": {
+    "score": 84,
+    "high": 0,
+    "medium": 1,
+    "low": 2
+  },
+  "seconds_per_step": {
+    "read_spec": 2.07,
+    "design": 22.88,
+    "check_plan": 0.02,
+    "review": 0.01,
+    "generate": 0.04,
+    "validate": 5.77,
+    "test": 298.4,
+    "audit": 2.79
+  }
+}
