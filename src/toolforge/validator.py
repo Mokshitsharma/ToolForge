@@ -15,6 +15,7 @@ from pathlib import Path
 from . import sandbox
 from .models import ApiSpec, ToolPlan, ValidationReport
 
+
 def validate_server(server_py: Path, plan: ToolPlan, api: ApiSpec) -> ValidationReport:
     source = server_py.read_text(encoding="utf-8")
     try:

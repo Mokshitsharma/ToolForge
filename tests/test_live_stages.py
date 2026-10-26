@@ -2,7 +2,6 @@
 
 import json
 import time
-import uuid
 from pathlib import Path
 
 from toolforge.auditor import audit_tools
@@ -121,6 +120,7 @@ def test_auditor_flags_poisoned_tools():
 
 
 def test_web_ui_full_run(tmp_path, fake_api, monkeypatch):
+    monkeypatch.setenv("TOOLFORGE_ALLOW_LOCAL_FILES", "1")
     from starlette.testclient import TestClient
 
     from toolforge import web

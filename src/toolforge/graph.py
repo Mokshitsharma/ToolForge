@@ -17,6 +17,7 @@ checkpointed, so a paused run can be resumed with Command(resume=...).
 
 from __future__ import annotations
 
+import os
 from pathlib import Path
 from typing import Any, Literal, TypedDict
 
@@ -25,10 +26,12 @@ from langgraph.graph import END, START, StateGraph
 from langgraph.types import interrupt
 
 from .auditor import audit_server
+from .cache import content_hash
 from .codegen import write_server
 from .designer import Designer, check_plan
 from .models import ApiSpec, TestReport, ToolPlan
-from .spec_loader import load_spec
+from .netsafe import UnsafeURLError, check_url
+from .spec_loader import load_document, load_spec, parse_spec
 from .tester import Tester
 from .validator import validate_server
 
@@ -65,9 +68,22 @@ class ForgeState(TypedDict, total=False):
     status: Literal["building", "built", "failed", "rejected"]
 
 
-def build_graph(designer: Designer, tester: Tester | None = None, checkpointer: Any | None = None):
+def build_graph(
+    designer: Designer,
+    tester: Tester | None = None,
+    checkpointer: Any | None = None,
+    spec_cache: Any | None = None,
+    user: str = "",
+):
+    """`spec_cache` (a cache.TTLCache) memoizes parsing by (user, source, content hash)."""
+
     def read_spec(state: ForgeState) -> ForgeState:
-        api = load_spec(state["source"])
+        if spec_cache is None:
+            api = load_spec(state["source"])
+        else:
+            doc = load_document(state["source"])
+            key = (user, state["source"], content_hash(doc))
+            api = spec_cache.get_or_compute(key, lambda: parse_spec(doc, state["source"]))
         return {
             "api": api.model_dump(),
             "attempts": 0,
@@ -150,6 +166,15 @@ def build_graph(designer: Designer, tester: Tester | None = None, checkpointer: 
         return "test" if tester is not None else "audit"
 
     def test(state: ForgeState) -> ForgeState:
+        # The tester makes live calls from this machine: refuse private targets (cloud
+        # metadata, localhost services) unless explicitly allowed.
+        plan = ToolPlan.model_validate(state["plan"])
+        base = os.environ.get(f"{plan.server_name.upper()}_BASE_URL") or state["api"].get("base_url", "")
+        try:
+            check_url(base)
+        except UnsafeURLError as exc:
+            report = TestReport(error=f"live test skipped: {exc}")
+            return {"test_report": report.model_dump(), "test_rounds": state.get("test_rounds", 0) + 1, "redesign": False}
         try:
             report = tester.test(state["files"][0], state.get("allow_writes", False))  # type: ignore[union-attr]
         except Exception as exc:  # the server is built and valid; record why testing stopped
