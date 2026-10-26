@@ -46,5 +46,15 @@ def fake_api(monkeypatch):
     threading.Thread(target=server.serve_forever, daemon=True).start()
     url = f"http://127.0.0.1:{server.server_address[1]}/v1"
     monkeypatch.setenv("PETSTORE_BASE_URL", url)  # generated servers read <NAME>_BASE_URL
+    monkeypatch.setenv("TOOLFORGE_ALLOW_PRIVATE_NETWORK", "1")  # the fake API is on localhost
     yield url
     server.shutdown()
+
+
+@pytest.fixture
+def mock_api():
+    from mockapi import MockAPI
+
+    api = MockAPI().start()
+    yield api
+    api.stop()

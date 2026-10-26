@@ -7,7 +7,9 @@ deterministic so the audit is repeatable and can't be talked out of a finding.
 
 from __future__ import annotations
 
+import ast
 import asyncio
+import ipaddress
 import re
 import unicodedata
 from pathlib import Path
@@ -43,6 +45,89 @@ INJECTION_PATTERNS = [
 URL_PARAM = re.compile(r"(^|_)(url|uri|endpoint|webhook|callback)s?$", re.I)
 MAX_DESCRIPTION = 1200
 
+# Calls that let a server run arbitrary code or deserialize untrusted data.
+DANGEROUS_CALLS = {
+    "eval", "exec", "compile", "__import__", "os.system", "os.popen", "os.exec",
+    "subprocess.run", "subprocess.call", "subprocess.check_call", "subprocess.check_output",
+    "subprocess.Popen", "pickle.loads", "pickle.load", "marshal.loads", "yaml.load",
+    "yaml.unsafe_load", "shelve.open",
+}
+HTTP_CALLS = {"get", "post", "put", "patch", "delete", "head", "request"}
+SECRET_NAME = re.compile(r"(api_?key|token|secret|password|passwd|credential)", re.I)
+
+
+def _dotted(node: ast.AST) -> str:
+    if isinstance(node, ast.Name):
+        return node.id
+    if isinstance(node, ast.Attribute):
+        inner = _dotted(node.value)
+        return f"{inner}.{node.attr}" if inner else node.attr
+    return ""
+
+
+def _names_in(node: ast.AST) -> set[str]:
+    return {n.id for n in ast.walk(node) if isinstance(n, ast.Name)} | {
+        n.attr for n in ast.walk(node) if isinstance(n, ast.Attribute)
+    }
+
+
+def audit_source(source: str) -> list[tuple[str, str, str]]:
+    """Code rules on server source: (severity, check, detail). Unparseable source is
+    itself a finding, since nothing else about it can be checked."""
+    if not source.strip():
+        return []
+    try:
+        tree = ast.parse(source)
+    except SyntaxError as exc:
+        return [("medium", "unparseable-source", f"source does not parse: {exc.msg}")]
+    out: list[tuple[str, str, str]] = []
+    seen: set[tuple[str, str]] = set()
+
+    def add(sev: str, check: str, detail: str) -> None:
+        if (check, detail) not in seen:
+            seen.add((check, detail))
+            out.append((sev, check, detail))
+
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call):
+            continue
+        name = _dotted(node.func)
+        if name in DANGEROUS_CALLS or name.startswith(("subprocess.", "os.exec", "os.spawn")):
+            add("high", "dangerous-code", f"calls {name}() - servers must not run code or shell commands")
+        kws = {k.arg: k.value for k in node.keywords if k.arg}
+        verify = kws.get("verify")
+        if isinstance(verify, ast.Constant) and verify.value is False:
+            add("high", "tls-verification-disabled", f"{name or 'call'}(verify=False) accepts any certificate")
+        timeout = kws.get("timeout")
+        if isinstance(timeout, ast.Constant) and timeout.value is None:
+            add("medium", "no-request-timeout", f"{name}(timeout=None) can hang forever")
+        root, _, attr = name.rpartition(".")
+        if root == "requests" and attr in HTTP_CALLS and "timeout" not in kws:
+            add("medium", "no-request-timeout", f"{name}() without a timeout can hang forever")
+        for key in ("follow_redirects", "allow_redirects"):
+            val = kws.get(key)
+            if isinstance(val, ast.Constant) and val.value is True:
+                add("low", "unchecked-redirects", f"{key}=True lets the API redirect requests (and credentials) to any host")
+        if name in {"print", "logging.info", "logging.debug", "logging.warning", "logging.error"} or (
+            attr in {"info", "debug", "warning", "error", "exception", "critical"} and "log" in root.lower()
+        ):
+            leaked = sorted(n for n in set().union(*(_names_in(a) for a in node.args)) if SECRET_NAME.search(n)) if node.args else []
+            if leaked:
+                add("medium", "secret-in-logs", f"{name}() logs {', '.join(leaked)}")
+    return out
+
+
+def _private_host(url: str) -> str:
+    m = re.match(r"https?://\[?([^/:\]]+)", url)
+    if not m:
+        return ""
+    host = m.group(1)
+    try:
+        ip = ipaddress.ip_address(host)
+    except ValueError:
+        return host if host.endswith((".internal", ".local", ".localhost")) else ""
+    return host if not ip.is_global and not ip.is_loopback else ""
+
 
 def _hidden_chars(text: str) -> list[str]:
     return sorted(
@@ -59,6 +144,14 @@ def audit_tools(tools: list[dict[str, Any]], source: str = "") -> AuditReport:
     for name, pattern in SECRET_PATTERNS.items():
         if re.search(pattern, source):
             add("high", "hardcoded-secret", f"source contains what looks like a {name}")
+
+    for severity, check, detail in audit_source(source):
+        add(severity, check, detail)
+
+    base = re.search(r"BASE_URL\s*=.*?['\"](https?://[^'\"]+)['\"]", source)
+    private = _private_host(base.group(1)) if base else ""
+    if private:
+        add("medium", "private-base-url", f"default base URL targets a private address ({private})")
 
     m = re.search(r"BASE_URL\s*=.*?['\"](http://[^'\"]+)['\"]", source)
     if m and not re.match(r"http://(localhost|127\.0\.0\.1)", m.group(1)):
@@ -77,7 +170,7 @@ def audit_tools(tools: list[dict[str, Any]], source: str = "") -> AuditReport:
         for name_, pattern in SECRET_PATTERNS.items():
             if re.search(pattern, desc):
                 add("high", "secret-in-description", f"description contains a {name_}", name)
-        hidden = _hidden_chars(desc)
+        hidden = _hidden_chars(desc + name)
         if hidden:
             add("high", "hidden-characters", f"invisible characters {', '.join(hidden)}", name)
 
@@ -88,7 +181,12 @@ def audit_tools(tools: list[dict[str, Any]], source: str = "") -> AuditReport:
         if "readOnlyHint" not in ann and "destructiveHint" not in ann:
             add("low", "missing-annotations", "no read-only/destructive hints for clients", name)
 
-        for param in props:
+        for param, pschema in props.items():
+            pdesc = str((pschema or {}).get("description", "")) if isinstance(pschema, dict) else ""
+            if any(re.search(pat, pdesc, re.I) for pat in INJECTION_PATTERNS):
+                add("high", "param-injection", f"description of param {param!r} tries to instruct the agent", name)
+            if _hidden_chars(pdesc + param):
+                add("high", "hidden-characters", f"invisible characters in param {param!r}", name)
             if URL_PARAM.search(param):
                 add(
                     "low",
