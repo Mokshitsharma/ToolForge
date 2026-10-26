@@ -12,13 +12,17 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urljoin
 
-import httpx
 import yaml
 
 from .models import ApiSpec, AuthScheme, Endpoint, Param
+from .netsafe import MAX_SPEC_BYTES, fetch_text
 
 HTTP_METHODS = ("get", "post", "put", "patch", "delete")
 _TYPE_MAP = {"string", "integer", "number", "boolean", "array", "object"}
+# $ref inlining copies subtrees, so a small spec of refs-to-refs can expand
+# exponentially ("billion laughs"). Real specs we benchmarked stay far below this.
+MAX_EXPANDED_NODES = 2_000_000
+MAX_REF_DEPTH = 64
 
 
 class SpecError(ValueError):
@@ -28,45 +32,87 @@ class SpecError(ValueError):
 def load_document(source: str) -> dict[str, Any]:
     """Read a spec from a local path or an http(s) URL; JSON and YAML both work."""
     if source.startswith(("http://", "https://")):
-        resp = httpx.get(source, timeout=30.0, follow_redirects=True)
-        resp.raise_for_status()
-        text = resp.text
+        # Public hosts only, bounded redirects, size and time (see netsafe).
+        text = fetch_text(source)
     else:
-        text = Path(source).read_text(encoding="utf-8")
+        path = Path(source)
+        if path.stat().st_size > MAX_SPEC_BYTES:
+            raise SpecError(f"spec file is over the {MAX_SPEC_BYTES}-byte limit")
+        text = path.read_text(encoding="utf-8")
+    return parse_text(text)
+
+
+def parse_text(text: str) -> dict[str, Any]:
+    """JSON or YAML text -> dict. Malformed input raises SpecError, nothing else."""
     try:
         doc = json.loads(text)
-    except json.JSONDecodeError:
-        doc = yaml.safe_load(text)
+    except (json.JSONDecodeError, RecursionError):
+        try:
+            doc = yaml.safe_load(text)
+        except (yaml.YAMLError, RecursionError) as exc:
+            raise SpecError(f"spec is neither valid JSON nor YAML: {str(exc)[:200]}") from None
     if not isinstance(doc, dict):
         raise SpecError("spec must be a JSON/YAML object")
     return doc
 
 
-def _resolve(node: Any, root: dict[str, Any], seen: frozenset[str] = frozenset()) -> Any:
-    """Inline local `#/...` $refs. Cycles are cut off and replaced with a plain object."""
+class _Budget:
+    def __init__(self, limit: int) -> None:
+        self.left = limit
+
+    def take(self) -> None:
+        self.left -= 1
+        if self.left < 0:
+            raise SpecError("spec expands to too many nodes when $refs are inlined")
+
+
+def _resolve(
+    node: Any,
+    root: dict[str, Any],
+    seen: frozenset[str] = frozenset(),
+    budget: _Budget | None = None,
+) -> Any:
+    """Inline local `#/...` $refs. Cycles are cut off and replaced with a plain object.
+    Expansion is bounded (node budget and ref depth) so hostile specs fail fast."""
+    budget = budget or _Budget(MAX_EXPANDED_NODES)
+    budget.take()
     if isinstance(node, dict):
         ref = node.get("$ref")
         if isinstance(ref, str) and ref.startswith("#/"):
-            if ref in seen:
+            if ref in seen or len(seen) >= MAX_REF_DEPTH:
                 return {"type": "object"}
             target: Any = root
             for part in ref[2:].split("/"):
                 part = part.replace("~1", "/").replace("~0", "~")
                 target = target.get(part, {}) if isinstance(target, dict) else {}
-            return _resolve(target, root, seen | {ref})
-        return {k: _resolve(v, root, seen) for k, v in node.items()}
+            return _resolve(target, root, seen | {ref}, budget)
+        return {k: _resolve(v, root, seen, budget) for k, v in node.items()}
     if isinstance(node, list):
-        return [_resolve(v, root, seen) for v in node]
+        return [_resolve(v, root, seen, budget) for v in node]
     return node
 
 
-def _schema_type(schema: dict[str, Any] | None) -> str:
-    t = (schema or {}).get("type")
+def _d(value: Any) -> dict[str, Any]:
+    """Specs are untrusted: anything that should be an object but isn't becomes {}."""
+    return value if isinstance(value, dict) else {}
+
+
+def _l(value: Any) -> list[Any]:
+    return value if isinstance(value, list) else []
+
+
+def _s(value: Any) -> str:
+    return value.strip() if isinstance(value, str) else ""
+
+
+def _schema_type(schema: Any) -> str:
+    schema = _d(schema)
+    t = schema.get("type")
     if isinstance(t, list):  # OpenAPI 3.1 allows ["string", "null"]
         t = next((x for x in t if x != "null"), "string")
-    if t in _TYPE_MAP:
+    if isinstance(t, str) and t in _TYPE_MAP:
         return t
-    if (schema or {}).get("properties"):
+    if schema.get("properties"):
         return "object"
     return "string"
 
@@ -77,55 +123,58 @@ def _derive_op_key(method: str, path: str) -> str:
 
 
 def _parse_auth(doc: dict[str, Any]) -> AuthScheme:
-    schemes = (doc.get("components") or {}).get("securitySchemes") or {}
+    schemes = _d(_d(doc.get("components")).get("securitySchemes"))
     for scheme in schemes.values():
+        scheme = _d(scheme)
         kind = scheme.get("type")
         if kind == "http" and str(scheme.get("scheme", "")).lower() == "bearer":
             return AuthScheme(kind="bearer", name="Authorization")
         if kind == "apiKey" and scheme.get("in") in ("header", "query"):
-            return AuthScheme(kind=scheme["in"], name=scheme.get("name", "api_key"))
+            return AuthScheme(kind=scheme["in"], name=_s(scheme.get("name")) or "api_key")
     return AuthScheme()
 
 
 def _parse_params(raw_params: list[dict[str, Any]]) -> list[Param]:
     params = []
     for p in raw_params:
+        p = _d(p)
         loc = p.get("in")
-        if loc not in ("path", "query", "header") or not p.get("name"):
+        if loc not in ("path", "query", "header") or not _s(p.get("name")):
             continue  # cookie params are out of scope
         params.append(
             Param(
-                name=p["name"],
+                name=_s(p["name"]),
                 location=loc,
                 type=_schema_type(p.get("schema")),
                 required=bool(p.get("required")) or loc == "path",
-                description=(p.get("description") or "").strip(),
+                description=_s(p.get("description")),
             )
         )
     return params
 
 
 def _parse_body(op: dict[str, Any]) -> tuple[list[Param], bool]:
-    body = op.get("requestBody") or {}
-    content = body.get("content") or {}
-    media = content.get("application/json") or next(
-        (v for k, v in content.items() if k.endswith("+json")), None
+    body = _d(op.get("requestBody"))
+    content = _d(body.get("content"))
+    media = _d(content.get("application/json")) or next(
+        (_d(v) for k, v in content.items() if isinstance(k, str) and k.endswith("+json") and _d(v)), None
     )
     if not media:
         return [], False
-    schema = media.get("schema") or {}
+    schema = _d(media.get("schema"))
     props = schema.get("properties")
     if schema.get("type", "object") == "object" and isinstance(props, dict) and props:
-        required = set(schema.get("required") or [])
+        required = {r for r in _l(schema.get("required")) if isinstance(r, str)}
         return [
             Param(
                 name=name,
                 location="body",
                 type=_schema_type(prop),
                 required=name in required,
-                description=(prop.get("description") or "").strip(),
+                description=_s(_d(prop).get("description")),
             )
             for name, prop in props.items()
+            if isinstance(name, str) and name.strip()
         ], False
     # Arrays, primitives or free-form objects: expose the whole body as one param.
     return [
@@ -134,7 +183,7 @@ def _parse_body(op: dict[str, Any]) -> tuple[list[Param], bool]:
             location="body",
             type=_schema_type(schema),
             required=bool(body.get("required")),
-            description=(body.get("description") or "JSON request body").strip(),
+            description=_s(body.get("description")) or "JSON request body",
         )
     ], True
 
@@ -144,40 +193,55 @@ def _base_url(servers: list[Any], source: str) -> str:
     (common in real specs, e.g. "/api/v3") resolved against where the spec came from."""
     if not servers or not isinstance(servers[0], dict):
         return ""
-    url = str(servers[0].get("url") or "")
-    for name, var in (servers[0].get("variables") or {}).items():
-        url = url.replace("{" + name + "}", str((var or {}).get("default", "")))
+    url = _s(servers[0].get("url"))
+    for name, var in _d(servers[0].get("variables")).items():
+        url = url.replace("{" + str(name) + "}", str(_d(var).get("default", "")))
     if source.startswith(("http://", "https://")) and not url.startswith(("http://", "https://")):
         url = urljoin(source, url or "/")
     return url.rstrip("/")
 
 
 def parse_spec(doc: dict[str, Any], source: str = "") -> ApiSpec:
+    if not isinstance(doc, dict):
+        raise SpecError("spec must be a JSON/YAML object")
+    try:
+        return _parse_spec(doc, source)
+    except RecursionError:
+        raise SpecError("spec is nested too deeply") from None
+
+
+def _parse_spec(doc: dict[str, Any], source: str) -> ApiSpec:
     version = str(doc.get("openapi", ""))
     if not version.startswith("3."):
         raise SpecError(
             f"only OpenAPI 3.x is supported (got {version or doc.get('swagger') or 'unknown'})"
         )
     doc = _resolve(doc, doc)
-    info = doc.get("info") or {}
-    servers = doc.get("servers") or []
+    info = _d(doc.get("info"))
+    servers = _l(doc.get("servers"))
     endpoints: list[Endpoint] = []
     used_keys: set[str] = set()
 
-    for path, item in (doc.get("paths") or {}).items():
-        if not isinstance(item, dict):
+    for path, item in _d(doc.get("paths")).items():
+        if not isinstance(item, dict) or not isinstance(path, str):
             continue
-        shared = item.get("parameters") or []
+        shared = [p for p in _l(item.get("parameters")) if isinstance(p, dict)]
         for method in HTTP_METHODS:
             op = item.get(method)
             if not isinstance(op, dict):
                 continue
             # Operation-level params override path-level ones with the same name + location.
-            merged = {(p.get("name"), p.get("in")): p for p in shared}
-            merged.update({(p.get("name"), p.get("in")): p for p in op.get("parameters") or []})
+            merged = {(str(p.get("name")), str(p.get("in"))): p for p in shared}
+            merged.update(
+                {
+                    (str(p.get("name")), str(p.get("in"))): p
+                    for p in _l(op.get("parameters"))
+                    if isinstance(p, dict)
+                }
+            )
             body_params, raw = _parse_body(op)
 
-            key = op.get("operationId") or _derive_op_key(method, path)
+            key = _s(op.get("operationId")) or _derive_op_key(method, path)
             base, n = key, 2
             while key in used_keys:
                 key, n = f"{base}_{n}", n + 1
@@ -188,8 +252,8 @@ def parse_spec(doc: dict[str, Any], source: str = "") -> ApiSpec:
                     op_key=key,
                     method=method.upper(),
                     path=path,
-                    summary=(op.get("summary") or "").strip(),
-                    description=(op.get("description") or "").strip(),
+                    summary=_s(op.get("summary")),
+                    description=_s(op.get("description")),
                     params=_parse_params(list(merged.values())) + body_params,
                     body_is_raw=raw,
                 )
@@ -198,8 +262,8 @@ def parse_spec(doc: dict[str, Any], source: str = "") -> ApiSpec:
     if not endpoints:
         raise SpecError("spec has no operations under `paths`")
     return ApiSpec(
-        title=info.get("title") or "api",
-        description=(info.get("description") or "").strip(),
+        title=_s(info.get("title")) or "api",
+        description=_s(info.get("description")),
         base_url=_base_url(servers, source),
         auth=_parse_auth(doc),
         endpoints=endpoints,

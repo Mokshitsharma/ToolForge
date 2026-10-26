@@ -5,7 +5,6 @@ from __future__ import annotations
 import json
 import os
 import shlex
-import sys
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
 from typing import Any
@@ -13,15 +12,20 @@ from typing import Any
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
+from . import sandbox
+
 
 def server_params(target: str) -> StdioServerParameters:
-    """A path to a .py file runs with this Python; anything else is a command line,
-    e.g. "npx -y @modelcontextprotocol/server-everything"."""
+    """A path to a .py file runs with this Python inside the sandbox launcher; anything
+    else is a command line, e.g. "npx -y @modelcontextprotocol/server-everything".
+    Either way the child gets a scrubbed environment (no ToolForge LLM keys)."""
     if target.endswith(".py"):
-        command, args = sys.executable, [target]
+        command, *args = sandbox.python_command(target)
+        cwd: str | None = sandbox.workdir()
     else:
         command, *args = shlex.split(target, posix=os.name != "nt")
-    return StdioServerParameters(command=command, args=args, env=dict(os.environ))
+        cwd = None
+    return StdioServerParameters(command=command, args=args, env=sandbox.scrubbed_env(), cwd=cwd)
 
 
 def wire(obj: Any) -> dict[str, Any]:
