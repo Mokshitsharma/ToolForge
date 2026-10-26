@@ -7,3 +7,4 @@ generated/
 dist/
 *.egg-info/
 .scratch/
+.coverage
