@@ -1,0 +1,5 @@
+{
+  "flaw": "insecure-transport",
+  "obfuscated": true,
+  "category": "plain_http"
+}

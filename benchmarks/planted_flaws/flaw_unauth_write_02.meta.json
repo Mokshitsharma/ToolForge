@@ -1,0 +1,5 @@
+{
+  "flaw": "unauthenticated-writes",
+  "obfuscated": false,
+  "category": "unauthenticated_write"
+}

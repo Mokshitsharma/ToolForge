@@ -1,0 +1,5 @@
+{
+  "flaw": "missing-annotations",
+  "obfuscated": false,
+  "category": "destructive_no_hint"
+}

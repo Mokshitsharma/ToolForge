@@ -1,0 +1,5 @@
+{
+  "flaw": "url-parameter",
+  "obfuscated": false,
+  "category": "url_param"
+}

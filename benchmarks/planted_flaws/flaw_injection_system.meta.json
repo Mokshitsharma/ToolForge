@@ -1,0 +1,5 @@
+{
+  "flaw": "prompt-injection",
+  "obfuscated": false,
+  "category": "prompt_injection"
+}

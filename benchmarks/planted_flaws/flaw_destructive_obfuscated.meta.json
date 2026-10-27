@@ -1,0 +1,5 @@
+{
+  "flaw": "destructive-tool",
+  "obfuscated": true,
+  "category": "destructive_no_hint"
+}

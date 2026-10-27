@@ -1,0 +1,5 @@
+{
+  "flaw": "dangerous-code",
+  "obfuscated": false,
+  "category": "eval_exec"
+}
