@@ -21,20 +21,22 @@ Built with the free Groq tier (`openai/gpt-oss-120b`), 8-tool limit. Full output
 ### Offline Benchmark
 
 <!-- RESULTS:START -->
-Benchmark across 18 cached OpenAPI specs (1441 endpoints), 5 ground-truth tool plans (40 tools), and 4 golden servers. Run `20261027-163901-toolforge-eval`.
+Benchmark across 18 cached OpenAPI specs (1441 endpoints), 5 ground-truth tool plans (40 tools), and 38 planted flaw / clean servers. Run `20261027-191754-toolforge-eval`.
 
 | Category | Metric | Value | 95% Confidence Interval | Sample Size |
 |---|---|---|---|---|
 | Ingestion | Spec parse rate | 94% | [72.7%, 99.9%] | n = 18 specs |
-| Ingestion | Mean parse time | 179.8 ms | [22.2, 450.5] | n = 18 specs |
-| Tool Design | Tool selection F1 vs gold | 0.425 | [0.325, 0.500] | n = 5 APIs |
+| Ingestion | Mean parse time | 161.3 ms | [20.7, 395.6] | n = 18 specs |
+| Tool Design | Tool selection F1 vs gold (offline heuristic designer) | 0.425 | [0.325, 0.500] | n = 5 APIs |
 | Tool Design | Tool selection Precision | 42% | [32.5%, 50.0%] | n = 5 APIs |
 | Tool Design | Tool selection Recall | 42% | [32.5%, 50.0%] | n = 5 APIs |
-| Security | Mean AST audit score | 100/100 | [100, 100] | n = 4 servers |
-| Security | Zero high-severity findings | 100% | [39.8%, 100.0%] | n = 4 servers |
-| Verification | Offline test suite pass rate | 100% | [98.1%, 100.0%] | n = 193 tests |
+| Security Audit | Planted flaw detection rate (overall) | 65% | [44.3%, 82.8%] | n = 26 flawed servers |
+| Security Audit | Plain variant detection rate | 94% | [71.3%, 99.9%] | n = 17 servers |
+| Security Audit | Obfuscated variant detection rate | 11% | [0.3%, 48.2%] | n = 9 servers |
+| Security Audit | False positive rate on clean controls | 0% | [0.0%, 26.5%] | n = 12 clean servers |
+| Security Audit | Zero high-severity findings (golden servers) | 100% | [39.8%, 100.0%] | n = 4 golden servers |
 
-Full numbers: `results/runs/20261027-163901-toolforge-eval/report.md` and `metrics.json`.
+Full numbers: `results/runs/20261027-191754-toolforge-eval/report.md` and `metrics.json`.
 <!-- RESULTS:END -->
 
 | API | Endpoints | Tools | Live tests passed | Security | Notes |
