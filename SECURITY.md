@@ -12,7 +12,7 @@ ToolForge converts arbitrary, potentially hostile OpenAPI specifications into au
 | **Host System & Network** | Critical | SSRF protection: blocks loopback (`127.0.0.1`), link-local, and private RFC1918 IPs during spec download. |
 | **Test Execution Stage** | Critical | Sandboxed execution: subprocess validation runs with memory caps, CPU time limits, and dropped network access. |
 | **Generated MCP Code** | High | Security audit rules: forbids `eval()`, `exec()`, arbitrary shell invocation; secrets sourced exclusively from `os.environ`. |
-| **Generated HTTP Clients** | High | Enforces request timeouts (10s), response body size caps (10 MB), host allowlists, and circuit breakers. |
+| **Generated HTTP Clients** | High | Enforces request timeouts (10s), response body size caps (10 MB), application-layer host allowlists, and circuit breakers. Note: AWS Security Groups filter egress by IP/CIDR and port (Layer 4); hostname-based outbound restrictions are enforced at Layer 7 by the generated client or an egress proxy. |
 
 ---
 

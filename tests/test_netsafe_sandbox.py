@@ -172,6 +172,50 @@ def test_sandbox_blocks_child_processes_on_windows(tmp_path):
     assert "spawned" not in proc.stdout
 
 
+@pytest.mark.skipif(os.name == "nt", reason="POSIX rlimit test runs on Linux/macOS")
+def test_sandbox_posix_limits_enforced_on_linux(tmp_path):
+    code = (
+        "import resource\n"
+        "nofile_soft, _ = resource.getrlimit(resource.RLIMIT_NOFILE)\n"
+        "assert nofile_soft <= 256, f'expected <= 256, got {nofile_soft}'\n"
+        "as_soft, _ = resource.getrlimit(resource.RLIMIT_AS)\n"
+        "assert as_soft > 0, 'RLIMIT_AS not set'\n"
+        "print('posix_limits_ok')\n"
+    )
+    proc = _run_in_sandbox(tmp_path, code)
+    assert proc.returncode == 0
+    assert "posix_limits_ok" in proc.stdout
+
+
+@pytest.mark.skipif(os.name == "nt", reason="POSIX rlimit test runs on Linux/macOS")
+def test_sandbox_posix_memory_limit_stops_runaway_allocation(tmp_path):
+    code = "x = bytearray(1024 * 1024 * 1024)\nprint('allocated')"
+    proc = _run_in_sandbox(tmp_path, code, mem_mb=200)
+    assert proc.returncode != 0
+    assert "allocated" not in proc.stdout
+
+
+@pytest.mark.skipif(os.name == "nt", reason="POSIX rlimit test runs on Linux/macOS")
+def test_sandbox_posix_process_limit_blocks_fork_bomb(tmp_path):
+    code = (
+        "import os\n"
+        "pids = []\n"
+        "try:\n"
+        "    for _ in range(100):\n"
+        "        pid = os.fork()\n"
+        "        if pid == 0:\n"
+        "            os._exit(0)\n"
+        "        pids.append(pid)\n"
+        "except (BlockingIOError, OSError):\n"
+        "    print('fork_blocked')\n"
+        "for p in pids:\n"
+        "    try: os.waitpid(p, 0)\n"
+        "    except OSError: pass\n"
+    )
+    proc = _run_in_sandbox(tmp_path, code)
+    assert "fork_blocked" in proc.stdout or proc.returncode != 0
+
+
 def test_sandbox_probe_reports_a_broken_server(tmp_path):
     bad = tmp_path / "server.py"
     bad.write_text("raise SystemExit('nope')\n", encoding="utf-8")
