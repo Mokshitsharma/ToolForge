@@ -1,0 +1,78 @@
+{
+  "spec_parse_success": {
+    "value": 0.9444444444444444,
+    "ci_low": 0.7270564003266315,
+    "ci_high": 0.9985944438326306,
+    "n": 18,
+    "k": 17
+  },
+  "spec_parse_ms": {
+    "value": 179.82777777777778,
+    "ci_low": 22.249861111111112,
+    "ci_high": 450.4679166666666,
+    "n": 18
+  },
+  "spec_endpoint_count": {
+    "value": 84.76470588235294,
+    "ci_low": 34.46911764705882,
+    "ci_high": 144.52941176470588,
+    "n": 17
+  },
+  "spec_count": {
+    "value": 18,
+    "ci_low": null,
+    "ci_high": null,
+    "n": 18
+  },
+  "tool_selection_f1": {
+    "value": 0.425,
+    "ci_low": 0.325,
+    "ci_high": 0.5,
+    "n": 5
+  },
+  "tool_selection_precision": {
+    "value": 0.425,
+    "ci_low": 0.325,
+    "ci_high": 0.5,
+    "n": 5
+  },
+  "tool_selection_recall": {
+    "value": 0.425,
+    "ci_low": 0.325,
+    "ci_high": 0.5,
+    "n": 5
+  },
+  "tool_selection_micro_recall": {
+    "value": 0.425,
+    "ci_low": 0.27042903126886275,
+    "ci_high": 0.5910994195730366,
+    "n": 40,
+    "k": 17
+  },
+  "audit_score_mean": {
+    "value": 100.0,
+    "ci_low": 100.0,
+    "ci_high": 100.0,
+    "n": 4
+  },
+  "audit_zero_high_findings": {
+    "value": 1.0,
+    "ci_low": 0.3976353643835252,
+    "ci_high": 1.0,
+    "n": 4,
+    "k": 4
+  },
+  "test_pass_rate": {
+    "value": 1.0,
+    "ci_low": 0.9810681371027123,
+    "ci_high": 1.0,
+    "n": 193,
+    "k": 193
+  },
+  "test_total": {
+    "value": 193,
+    "ci_low": null,
+    "ci_high": null,
+    "n": 193
+  }
+}

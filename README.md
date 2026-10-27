@@ -21,16 +21,20 @@ Built with the free Groq tier (`openai/gpt-oss-120b`), 8-tool limit. Full output
 ### Offline Benchmark
 
 <!-- RESULTS:START -->
-Offline benchmark on 18 cached OpenAPI specs (1441 total endpoints). Run `20261027-152222-toolforge-eval`.
+Benchmark across 18 cached OpenAPI specs (1441 endpoints), 5 ground-truth tool plans (40 tools), and 4 golden servers. Run `20261027-163901-toolforge-eval`.
 
-| Metric | Value | 95% CI |
-|---|---|---|
-| Spec parse success | 17/18 (94%) | [72.7%, 99.9%] |
-| Mean parse time | 201.1 ms | [29.3, 482.9] |
-| Test pass rate | 193/193 (100%) | [98.1%, 100.0%] |
-| Mean audit score | 100/100 | [100, 100] |
+| Category | Metric | Value | 95% Confidence Interval | Sample Size |
+|---|---|---|---|---|
+| Ingestion | Spec parse rate | 94% | [72.7%, 99.9%] | n = 18 specs |
+| Ingestion | Mean parse time | 179.8 ms | [22.2, 450.5] | n = 18 specs |
+| Tool Design | Tool selection F1 vs gold | 0.425 | [0.325, 0.500] | n = 5 APIs |
+| Tool Design | Tool selection Precision | 42% | [32.5%, 50.0%] | n = 5 APIs |
+| Tool Design | Tool selection Recall | 42% | [32.5%, 50.0%] | n = 5 APIs |
+| Security | Mean AST audit score | 100/100 | [100, 100] | n = 4 servers |
+| Security | Zero high-severity findings | 100% | [39.8%, 100.0%] | n = 4 servers |
+| Verification | Offline test suite pass rate | 100% | [98.1%, 100.0%] | n = 193 tests |
 
-Full numbers: `results/runs/20261027-152222-toolforge-eval/report.md` and `metrics.json`.
+Full numbers: `results/runs/20261027-163901-toolforge-eval/report.md` and `metrics.json`.
 <!-- RESULTS:END -->
 
 | API | Endpoints | Tools | Live tests passed | Security | Notes |

@@ -29,6 +29,7 @@ def _limit_posix(mem_mb: int, cpu_s: int) -> None:
         ("RLIMIT_AS", mem),
         ("RLIMIT_CPU", cpu_s),
         ("RLIMIT_NOFILE", 256),
+        ("RLIMIT_NPROC", 64),
         ("RLIMIT_FSIZE", 50 * 1024 * 1024),
         ("RLIMIT_CORE", 0),
     ):
