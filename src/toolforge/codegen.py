@@ -322,7 +322,15 @@ def _request(
 _FOOTER = """
 
 if __name__ == "__main__":
-    mcp.run()
+    if os.environ.get("MCP_TRANSPORT") == "streamable-http":  # containers: see Dockerfile
+        mcp.run(
+            "streamable-http",
+            host=os.environ.get("MCP_HOST", "127.0.0.1"),
+            port=int(os.environ.get("PORT", "8080")),
+            stateless_http=True,
+        )
+    else:
+        mcp.run()
 """
 
 
@@ -396,6 +404,42 @@ pip install "mcp>=2" httpx
 {json.dumps(config, indent=2)}
 ```
 """
+
+
+_DOCKERFILE = r"""# Container image for this generated MCP server (written by `toolforge package`).
+# Serves MCP over streamable HTTP on $PORT. Runs as a non-root user.
+FROM python:3.12-slim AS build
+WORKDIR /build
+COPY requirements.txt .
+RUN pip install --no-cache-dir --prefix=/install -r requirements.txt
+
+FROM python:3.12-slim
+# AWS Lambda Web Adapter: lets the same image run on Lambda (ignored elsewhere).
+COPY --from=public.ecr.aws/awsguru/aws-lambda-adapter:0.8.4 /lambda-adapter /opt/extensions/lambda-adapter
+COPY --from=build /install /usr/local
+WORKDIR /app
+COPY server.py .
+RUN useradd --uid 10001 --no-create-home mcp
+USER 10001
+ENV MCP_TRANSPORT=streamable-http MCP_HOST=0.0.0.0 PORT=8080 \
+    AWS_LWA_PORT=8080 AWS_LWA_READINESS_CHECK_PROTOCOL=tcp PYTHONUNBUFFERED=1
+EXPOSE 8080
+CMD ["python", "server.py"]
+"""
+
+_REQUIREMENTS = "mcp>=2.0,<3\nhttpx>=0.27,<1\n"
+
+
+def write_package(out_dir: Path) -> list[Path]:
+    """Container packaging for a generated server: Dockerfile + requirements.txt.
+    Secrets are not baked in; pass <NAME>_API_KEY at run time (see infra/)."""
+    if not (out_dir / "server.py").exists():
+        raise FileNotFoundError(f"no server.py in {out_dir}")
+    files = {out_dir / "Dockerfile": _DOCKERFILE, out_dir / "requirements.txt": _REQUIREMENTS,
+             out_dir / ".dockerignore": "*\n!server.py\n!requirements.txt\n"}
+    for path, text in files.items():
+        path.write_text(text, encoding="utf-8")
+    return list(files)
 
 
 def write_server(plan: ToolPlan, api: ApiSpec, out_dir: Path) -> list[Path]:

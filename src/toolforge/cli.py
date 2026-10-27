@@ -158,6 +158,23 @@ def audit(
 
 
 @app.command()
+def package(
+    server_dir: str = typer.Argument(..., help="Directory of a generated server (contains server.py)"),
+) -> None:
+    """Write a Dockerfile and requirements.txt so a generated server runs as a container."""
+    from pathlib import Path
+
+    from .codegen import write_package
+
+    try:
+        files = write_package(Path(server_dir))
+    except FileNotFoundError as exc:
+        console.print(f"[bold red]{exc}[/]")
+        raise typer.Exit(code=1) from None
+    console.print("Wrote " + ", ".join(str(f) for f in files))
+
+
+@app.command()
 def serve(
     host: str = typer.Option("127.0.0.1", help="Use 0.0.0.0 only behind auth; builds run code"),
     port: int = typer.Option(8000),

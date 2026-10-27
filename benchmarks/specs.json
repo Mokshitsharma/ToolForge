@@ -1,0 +1,23 @@
+{
+  "_comment": "Public OpenAPI 3.x specs for the benchmark. Sizes range from 2 to several hundred operations. Most are mirrored by APIs.guru (https://apis.guru); petstore3 is the official Swagger sample. scripts/fetch_specs.py downloads each once into benchmarks/spec_cache/ and records sha256 + size in benchmarks/spec_cache/MANIFEST.json.",
+  "specs": [
+    {"name": "xkcd", "url": "https://api.apis.guru/v2/specs/xkcd.com/1.0.0/openapi.json"},
+    {"name": "nasa_apod", "url": "https://api.apis.guru/v2/specs/nasa.gov/apod/1.0.0/openapi.json"},
+    {"name": "exchangerate_api", "url": "https://api.apis.guru/v2/specs/exchangerate-api.com/4/openapi.json"},
+    {"name": "apis_guru", "url": "https://api.apis.guru/v2/specs/apis.guru/2.2.0/openapi.json"},
+    {"name": "nytimes_article_search", "url": "https://api.apis.guru/v2/specs/nytimes.com/article_search/1.0.0/openapi.json"},
+    {"name": "medium", "url": "https://api.apis.guru/v2/specs/medium.com/1.0/openapi.json"},
+    {"name": "onepassword_events", "url": "https://api.apis.guru/v2/specs/1password.com/events/1.0.0/openapi.json"},
+    {"name": "petstore3", "url": "https://petstore3.swagger.io/api/v3/openapi.json"},
+    {"name": "tvmaze", "url": "https://api.apis.guru/v2/specs/tvmaze.com/1.0/openapi.json"},
+    {"name": "httpbin", "url": "https://api.apis.guru/v2/specs/httpbin.org/0.9.2/openapi.json"},
+    {"name": "circleci", "url": "https://api.apis.guru/v2/specs/circleci.com/v1/openapi.json"},
+    {"name": "listennotes", "url": "https://api.apis.guru/v2/specs/listennotes.com/2.0/openapi.json"},
+    {"name": "spotify", "url": "https://api.apis.guru/v2/specs/spotify.com/1.0.0/openapi.json"},
+    {"name": "vimeo", "url": "https://api.apis.guru/v2/specs/vimeo.com/3.4/openapi.json"},
+    {"name": "bitbucket", "url": "https://api.apis.guru/v2/specs/bitbucket.org/2.0/openapi.json"},
+    {"name": "trello", "url": "https://api.apis.guru/v2/specs/trello.com/1.0/openapi.json"},
+    {"name": "slack", "url": "https://api.apis.guru/v2/specs/slack.com/1.7.0/openapi.json"},
+    {"name": "stripe", "url": "https://api.apis.guru/v2/specs/stripe.com/2022-11-15/openapi.json"}
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "apis_guru": {
+    "bytes": 16679,
+    "fetched_at": "2026-10-27T11:28:20Z",
+    "sha256": "23a8f7c4e3084ec7f0a62ac9d08ecf9b5874a0dc0eb45b7064d2e689390fae1d",
+    "status": "ok",
+    "url": "https://api.apis.guru/v2/specs/apis.guru/2.2.0/openapi.json"
+  },
+  "bitbucket": {
+    "bytes": 1205553,
+    "fetched_at": "2026-10-27T11:28:34Z",
+    "sha256": "f41a6949a8b64b022f53c0791ef599768c5b45a5ed48dc6e7057ea04594759d7",
+    "status": "ok",
+    "url": "https://api.apis.guru/v2/specs/bitbucket.org/2.0/openapi.json"
+  },
+  "circleci": {
+    "bytes": 38048,
+    "fetched_at": "2026-10-27T11:28:29Z",
+    "sha256": "1aecb0fe4075b7dce69ed91e5c12b872e09f83064192679ae52ff64513d32c95",
+    "status": "ok",
+    "url": "https://api.apis.guru/v2/specs/circleci.com/v1/openapi.json"
+  },
+  "exchangerate_api": {
+    "bytes": 3545,
+    "fetched_at": "2026-10-27T11:28:19Z",
+    "sha256": "a69342b5210c50e246b716275e71654cf3f10714e03e24ca28c5c8fc255c8eae",
+    "status": "ok",
+    "url": "https://api.apis.guru/v2/specs/exchangerate-api.com/4/openapi.json"
+  },
+  "httpbin": {
+    "bytes": 41560,
+    "fetched_at": "2026-10-27T11:28:28Z",
+    "sha256": "21b62253229cd5c0ac1ff51acdace094fb6904c171d194c9486f536c5f155262",
+    "status": "ok",
+    "url": "https://api.apis.guru/v2/specs/httpbin.org/0.9.2/openapi.json"
+  },
+  "listennotes": {
+    "bytes": 151083,
+    "fetched_at": "2026-10-27T11:28:31Z",
+    "sha256": "734d772ee69c698907215f8c211699ab3130b327edab04b1065bdc08d3316630",
+    "status": "ok",
+    "url": "https://api.apis.guru/v2/specs/listennotes.com/2.0/openapi.json"
+  },
+  "medium": {
+    "bytes": 57964,
+    "fetched_at": "2026-10-27T11:28:23Z",
+    "sha256": "0c26d004a1c5d042ffe1db1558fb2a5d2694af45e6a44783f4f70173e3ae5553",
+    "status": "ok",
+    "url": "https://api.apis.guru/v2/specs/medium.com/1.0/openapi.json"
+  },
+  "nasa_apod": {
+    "bytes": 2925,
+    "fetched_at": "2026-10-27T11:28:18Z",
+    "sha256": "e082b43d8945db2345b088be41be4982f67fd116e129e7e194f156a4b4143028",
+    "status": "ok",
+    "url": "https://api.apis.guru/v2/specs/nasa.gov/apod/1.0.0/openapi.json"
+  },
+  "nytimes_article_search": {
+    "bytes": 10810,
+    "fetched_at": "2026-10-27T11:28:22Z",
+    "sha256": "c8d4afdb86ad52840ac9660f4e15fd2382f9da289cf7c54d2c65888d81b49486",
+    "status": "ok",
+    "url": "https://api.apis.guru/v2/specs/nytimes.com/article_search/1.0.0/openapi.json"
+  },
+  "onepassword_events": {
+    "bytes": 14312,
+    "fetched_at": "2026-10-27T11:28:24Z",
+    "sha256": "a0b312c4d85d4bc07894225260c79e88e8a1d568218bb9c297b4fd0d78b85a22",
+    "status": "ok",
+    "url": "https://api.apis.guru/v2/specs/1password.com/events/1.0.0/openapi.json"
+  },
+  "petstore3": {
+    "bytes": 17106,
+    "fetched_at": "2026-10-27T11:28:26Z",
+    "sha256": "aa8f3e20c4f7f842ca7163bcde1f9e725f6e9bc6afe74cb355aa267ee5b29e71",
+    "status": "ok",
+    "url": "https://petstore3.swagger.io/api/v3/openapi.json"
+  },
+  "slack": {
+    "bytes": 998622,
+    "fetched_at": "2026-10-27T11:28:36Z",
+    "sha256": "e75201cbd053c74be715db8962c973ad193a9b4b157e625c9eb5877829f6114e",
+    "status": "ok",
+    "url": "https://api.apis.guru/v2/specs/slack.com/1.7.0/openapi.json"
+  },
+  "spotify": {
+    "bytes": 355178,
+    "fetched_at": "2026-10-27T11:28:32Z",
+    "sha256": "3a652300be23d23f2efc67b03738851be4f99949b05f0fc7f465504dee075594",
+    "status": "ok",
+    "url": "https://api.apis.guru/v2/specs/spotify.com/1.0.0/openapi.json"
+  },
+  "stripe": {
+    "bytes": 4768715,
+    "fetched_at": "2026-10-27T11:28:38Z",
+    "sha256": "76e10a2395402ad46f157a39a6bfc6b2843e07251d769fdfbe7042b749d881f2",
+    "status": "ok",
+    "url": "https://api.apis.guru/v2/specs/stripe.com/2022-11-15/openapi.json"
+  },
+  "trello": {
+    "bytes": 768512,
+    "fetched_at": "2026-10-27T11:28:35Z",
+    "sha256": "a95a221416a14321bbac3a570dbabaff9ebb83c8707021a9d0496921a856f0b4",
+    "status": "ok",
+    "url": "https://api.apis.guru/v2/specs/trello.com/1.0/openapi.json"
+  },
+  "tvmaze": {
+    "bytes": 44025,
+    "fetched_at": "2026-10-27T11:28:27Z",
+    "sha256": "59cba5276858b2fc2fcade4a3cab9feb0886e51a3fa51337c0e9655d60d1157c",
+    "status": "ok",
+    "url": "https://api.apis.guru/v2/specs/tvmaze.com/1.0/openapi.json"
+  },
+  "vimeo": {
+    "bytes": 996070,
+    "fetched_at": "2026-10-27T11:28:33Z",
+    "sha256": "903a5ccd13df36451e3f3855c686cbc4f379b0a5767cbdb47421634af9a7fcc9",
+    "status": "ok",
+    "url": "https://api.apis.guru/v2/specs/vimeo.com/3.4/openapi.json"
+  },
+  "xkcd": {
+    "bytes": 2646,
+    "fetched_at": "2026-10-27T11:28:17Z",
+    "sha256": "7f82ca41360d184f0d72310092eac12df6d51527128c5a60b3d4fa2db43cfe7e",
+    "status": "ok",
+    "url": "https://api.apis.guru/v2/specs/xkcd.com/1.0.0/openapi.json"
+  }
+}

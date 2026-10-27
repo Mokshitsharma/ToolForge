@@ -1,0 +1,22 @@
+{"type": "spec_parse", "spec": "apis_guru", "file": "apis_guru.spec", "endpoints": 7, "auth_schemes": 0, "parse_ms": 9.8, "error": null}
+{"type": "spec_parse", "spec": "bitbucket", "file": "bitbucket.spec", "endpoints": 303, "auth_schemes": 0, "parse_ms": 554.9, "error": null}
+{"type": "spec_parse", "spec": "circleci", "file": "circleci.spec", "endpoints": 22, "auth_schemes": 0, "parse_ms": 14.2, "error": null}
+{"type": "spec_parse", "spec": "exchangerate_api", "file": "exchangerate_api.spec", "endpoints": 1, "auth_schemes": 0, "parse_ms": 0.8, "error": null}
+{"type": "spec_parse", "spec": "httpbin", "file": "httpbin.spec", "endpoints": 73, "auth_schemes": 0, "parse_ms": 4.1, "error": null}
+{"type": "spec_parse", "spec": "listennotes", "file": "listennotes.spec", "endpoints": 23, "auth_schemes": 0, "parse_ms": 28.6, "error": null}
+{"type": "spec_parse", "spec": "medium", "file": "medium.spec", "endpoints": 32, "auth_schemes": 0, "parse_ms": 5.1, "error": null}
+{"type": "spec_parse", "spec": "nasa_apod", "file": "nasa_apod.spec", "endpoints": 1, "auth_schemes": 0, "parse_ms": 0.7, "error": null}
+{"type": "spec_parse", "spec": "nytimes_article_search", "file": "nytimes_article_search.spec", "endpoints": 1, "auth_schemes": 0, "parse_ms": 1.1, "error": null}
+{"type": "spec_parse", "spec": "onepassword_events", "file": "onepassword_events.spec", "endpoints": 3, "auth_schemes": 0, "parse_ms": 3.2, "error": null}
+{"type": "spec_parse", "spec": "petstore3", "file": "petstore3.spec", "endpoints": 19, "auth_schemes": 0, "parse_ms": 7.8, "error": null}
+{"type": "spec_parse", "spec": "slack", "file": "slack.spec", "endpoints": 174, "auth_schemes": 0, "parse_ms": 148.0, "error": null}
+{"type": "spec_parse", "spec": "spotify", "file": "spotify.spec", "endpoints": 88, "auth_schemes": 0, "parse_ms": 117.4, "error": null}
+{"type": "spec_parse", "spec": "stripe", "file": "stripe.spec", "endpoints": 0, "auth_schemes": 0, "parse_ms": 2260.8, "error": "spec expands to too many nodes when $refs are inlined"}
+{"type": "spec_parse", "spec": "trello", "file": "trello.spec", "endpoints": 324, "auth_schemes": 0, "parse_ms": 56.4, "error": null}
+{"type": "spec_parse", "spec": "tvmaze", "file": "tvmaze.spec", "endpoints": 42, "auth_schemes": 0, "parse_ms": 8.2, "error": null}
+{"type": "spec_parse", "spec": "vimeo", "file": "vimeo.spec", "endpoints": 326, "auth_schemes": 0, "parse_ms": 396.8, "error": null}
+{"type": "spec_parse", "spec": "xkcd", "file": "xkcd.spec", "endpoints": 2, "auth_schemes": 0, "parse_ms": 2.0, "error": null}
+{"type": "audit", "file": "hostile_strings/server.py", "score": 100, "findings_high": 0, "findings_medium": 0, "findings_low": 0, "audit_ms": 18.9, "error": null}
+{"type": "audit", "file": "notes_bearer/server.py", "score": 100, "findings_high": 0, "findings_medium": 0, "findings_low": 0, "audit_ms": 16.7, "error": null}
+{"type": "audit", "file": "petstore/server.py", "score": 100, "findings_high": 0, "findings_medium": 0, "findings_low": 0, "audit_ms": 28.0, "error": null}
+{"type": "audit", "file": "weather_query/server.py", "score": 100, "findings_high": 0, "findings_medium": 0, "findings_low": 0, "audit_ms": 18.1, "error": null}

@@ -1,0 +1,40 @@
+{
+  "spec_parse_success": {
+    "value": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.1853019681378522,
+    "n": 18,
+    "k": 0
+  },
+  "spec_parse_ms": {
+    "value": 323.9888888888889,
+    "ci_low": 103.71555555555555,
+    "ci_high": 693.534861111111,
+    "n": 18
+  },
+  "spec_endpoint_count": {
+    "value": null,
+    "ci_low": null,
+    "ci_high": null,
+    "n": 0
+  },
+  "spec_count": {
+    "value": 18,
+    "ci_low": null,
+    "ci_high": null,
+    "n": 18
+  },
+  "test_pass_rate": {
+    "value": 1.0,
+    "ci_low": 0.9810681371027123,
+    "ci_high": 1.0,
+    "n": 193,
+    "k": 193
+  },
+  "test_total": {
+    "value": 193,
+    "ci_low": null,
+    "ci_high": null,
+    "n": 193
+  }
+}

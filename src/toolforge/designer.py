@@ -36,6 +36,22 @@ class Designer(Protocol):
     def design(self, api: ApiSpec, max_tools: int, feedback: list[str]) -> ToolPlan: ...
 
 
+class Usage:
+    """Token counts the provider reported, summed over every design call (benchmarks
+    read this; a designer that makes no LLM calls keeps it at zero)."""
+
+    def __init__(self) -> None:
+        self.calls = self.input_tokens = self.output_tokens = 0
+
+    def add(self, input_tokens: Any, output_tokens: Any) -> None:
+        self.calls += 1
+        self.input_tokens += int(input_tokens or 0)
+        self.output_tokens += int(output_tokens or 0)
+
+    def as_dict(self) -> dict[str, int]:
+        return {"calls": self.calls, "input_tokens": self.input_tokens, "output_tokens": self.output_tokens}
+
+
 def snake(text: str) -> str:
     text = re.sub(r"([a-z0-9])([A-Z])", r"\1_\2", text)
     text = re.sub(r"[^a-zA-Z0-9]+", "_", text).strip("_").lower()
@@ -48,6 +64,9 @@ def snake(text: str) -> str:
 
 
 class HeuristicDesigner:
+    def __init__(self) -> None:
+        self.usage = Usage()
+
     def design(self, api: ApiSpec, max_tools: int, feedback: list[str]) -> ToolPlan:
         # Reads before writes: a read-heavy server is the safer default when we must cut.
         ranked = sorted(api.endpoints, key=lambda e: (not e.read_only, e.path))
@@ -176,6 +195,7 @@ class GeminiDesigner:
 
         self.client = genai.Client()  # reads GEMINI_API_KEY or GOOGLE_API_KEY
         self.model = _model_for("gemini", model)
+        self.usage = Usage()
 
     def design(self, api: ApiSpec, max_tools: int, feedback: list[str]) -> ToolPlan:
         from google.genai import types
@@ -189,6 +209,11 @@ class GeminiDesigner:
                 response_schema=ToolPlan,
             ),
         )
+        meta = getattr(response, "usage_metadata", None)
+        self.usage.add(
+            getattr(meta, "prompt_token_count", 0),
+            (getattr(meta, "candidates_token_count", 0) or 0) + (getattr(meta, "thoughts_token_count", 0) or 0),
+        )
         if isinstance(response.parsed, ToolPlan):
             return response.parsed
         return ToolPlan.model_validate_json(response.text or "")  # raises ValueError
@@ -200,6 +225,7 @@ class GroqDesigner:
 
         self.client = Groq(max_retries=8)  # reads GROQ_API_KEY; retries wait out rate limits
         self.model = _model_for("groq", model)
+        self.usage = Usage()
 
     def design(self, api: ApiSpec, max_tools: int, feedback: list[str]) -> ToolPlan:
         response = self.client.chat.completions.create(
@@ -213,6 +239,8 @@ class GroqDesigner:
                 "json_schema": {"name": "tool_plan", "strict": True, "schema": strict_schema(ToolPlan)},
             },
         )
+        usage = getattr(response, "usage", None)
+        self.usage.add(getattr(usage, "prompt_tokens", 0), getattr(usage, "completion_tokens", 0))
         return ToolPlan.model_validate(json.loads(response.choices[0].message.content or ""))
 
 
@@ -222,6 +250,7 @@ class ClaudeDesigner:
 
         self.client = anthropic.Anthropic()
         self.model = _model_for("claude", model)
+        self.usage = Usage()
 
     def design(self, api: ApiSpec, max_tools: int, feedback: list[str]) -> ToolPlan:
         # Server-side fallback: if the model declines, the API retries on a fallback model
@@ -235,6 +264,8 @@ class ClaudeDesigner:
             betas=["server-side-fallback-2026-07-01"],
             fallbacks="default",
         )
+        usage = getattr(response, "usage", None)
+        self.usage.add(getattr(usage, "input_tokens", 0), getattr(usage, "output_tokens", 0))
         if response.stop_reason == "refusal":
             raise RuntimeError("the model declined to design tools for this spec")
         if response.stop_reason == "max_tokens" or response.parsed_output is None:

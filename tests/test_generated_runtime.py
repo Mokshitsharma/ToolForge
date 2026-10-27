@@ -82,9 +82,10 @@ def test_timeout_is_enforced(load, mock_api):
 
     mock_api.route("GET", "/slow", slow)
     ns = load(mock_api.url, TIMEOUT_S="0.3", MAX_RETRIES="0")
-    start = time.monotonic()
     out = ns["_request"]("GET", "/slow")
-    assert "ReadTimeout" in out["error"] and time.monotonic() - start < 2.5
+    # A ReadTimeout proves the 0.3 s limit fired before the 3 s response arrived; a
+    # wall-clock bound would only measure how loaded the test machine is.
+    assert "ReadTimeout" in out["error"]
 
 
 def test_get_retries_on_503_then_succeeds(load, mock_api):

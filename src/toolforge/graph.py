@@ -31,7 +31,7 @@ from .codegen import write_server
 from .designer import Designer, check_plan
 from .models import ApiSpec, TestReport, ToolPlan
 from .netsafe import UnsafeURLError, check_url
-from .spec_loader import load_document, load_spec, parse_spec
+from .spec_loader import load_document, parse_spec
 from .tester import Tester
 from .validator import validate_server
 
@@ -46,6 +46,7 @@ def root_error(exc: BaseException) -> str:
 class ForgeState(TypedDict, total=False):
     # inputs
     source: str
+    spec_url: str  # optional: original URL of a locally cached spec
     out_dir: str
     max_tools: int
     max_attempts: int
@@ -78,12 +79,15 @@ def build_graph(
     """`spec_cache` (a cache.TTLCache) memoizes parsing by (user, source, content hash)."""
 
     def read_spec(state: ForgeState) -> ForgeState:
+        # `spec_url`: where a locally cached copy of the spec came from, so relative
+        # server URLs ("/api/v3") resolve against the original host.
+        origin = state.get("spec_url") or state["source"]
         if spec_cache is None:
-            api = load_spec(state["source"])
+            api = parse_spec(load_document(state["source"]), origin)
         else:
             doc = load_document(state["source"])
-            key = (user, state["source"], content_hash(doc))
-            api = spec_cache.get_or_compute(key, lambda: parse_spec(doc, state["source"]))
+            key = (user, origin, content_hash(doc))
+            api = spec_cache.get_or_compute(key, lambda: parse_spec(doc, origin))
         return {
             "api": api.model_dump(),
             "attempts": 0,

@@ -1,0 +1,50 @@
+{
+  "server_name": "petstore",
+  "summary": "A small pet shop API used to test ToolForge.",
+  "tools": [
+    {
+      "name": "list_pets",
+      "op_key": "listPets",
+      "description": "List all pets",
+      "params": [
+        "limit",
+        "from",
+        "X-Request-Id"
+      ]
+    },
+    {
+      "name": "show_pet_by_id",
+      "op_key": "showPetById",
+      "description": "Info for a specific pet",
+      "params": [
+        "petId"
+      ]
+    },
+    {
+      "name": "create_pet",
+      "op_key": "createPet",
+      "description": "Create a pet",
+      "params": [
+        "name",
+        "tag",
+        "age"
+      ]
+    },
+    {
+      "name": "put_pets_bulk_tags",
+      "op_key": "put_pets_bulk_tags",
+      "description": "Replace tags on many pets",
+      "params": [
+        "body"
+      ]
+    },
+    {
+      "name": "delete_pet",
+      "op_key": "deletePet",
+      "description": "Delete a pet",
+      "params": [
+        "petId"
+      ]
+    }
+  ]
+}

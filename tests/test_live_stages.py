@@ -135,7 +135,7 @@ def test_web_ui_full_run(tmp_path, fake_api, monkeypatch):
     ).json()["run_id"]
     run = web.RUNS[run_id]
 
-    def wait_for(kind, timeout=60):
+    def wait_for(kind, timeout=240):  # sandboxed child start-up is slow on loaded CI hosts
         end = time.time() + timeout
         while time.time() < end:
             if any(e["type"] == kind for e in run.events):

@@ -1,0 +1,54 @@
+openapi: 3.0.0
+info:
+  title: Weather Now
+servers:
+  - url: http://weather.example.org/v2
+components:
+  securitySchemes:
+    key:
+      type: apiKey
+      in: query
+      name: appid
+paths:
+  /stations/{stationId}/observations:
+    parameters:
+      - name: stationId
+        in: path
+        schema: {type: string}
+    get:
+      summary: Latest observations for a station
+      parameters:
+        - name: units
+          in: query
+          schema: {type: string, enum: [metric, imperial]}
+        - name: Accept-Language
+          in: header
+          schema: {type: string}
+        - name: session
+          in: cookie
+          schema: {type: string}
+  /forecast:
+    get:
+      operationId: getForecast
+      description: |
+        Forecast for a point.
+        Uses the nearest grid cell.
+      parameters:
+        - name: lat
+          in: query
+          required: true
+          schema: {type: number}
+        - name: lon
+          in: query
+          required: true
+          schema: {type: number}
+        - name: days
+          in: query
+          schema: {type: integer}
+  /alerts:
+    get:
+      summary: Active weather alerts
+      parameters:
+        - name: callback_url
+          in: query
+          schema: {type: string, format: uri}

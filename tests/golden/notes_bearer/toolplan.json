@@ -1,0 +1,62 @@
+{
+  "server_name": "notes_service",
+  "summary": "Personal notes with tags.",
+  "tools": [
+    {
+      "name": "list_notes",
+      "op_key": "listNotes",
+      "description": "List notes, newest first",
+      "params": [
+        "page",
+        "status"
+      ]
+    },
+    {
+      "name": "get_note",
+      "op_key": "getNote",
+      "description": "Get one note",
+      "params": [
+        "noteId"
+      ]
+    },
+    {
+      "name": "create_note",
+      "op_key": "createNote",
+      "description": "Create a note",
+      "params": [
+        "title",
+        "body",
+        "pinned",
+        "tags"
+      ]
+    },
+    {
+      "name": "bulk_import",
+      "op_key": "bulkImport",
+      "description": "Import many notes",
+      "params": [
+        "body"
+      ]
+    },
+    {
+      "name": "update_note",
+      "op_key": "updateNote",
+      "description": "Change a note",
+      "params": [
+        "noteId",
+        "title",
+        "body",
+        "pinned",
+        "tags"
+      ]
+    },
+    {
+      "name": "delete_note",
+      "op_key": "deleteNote",
+      "description": "Delete a note for good",
+      "params": [
+        "noteId"
+      ]
+    }
+  ]
+}

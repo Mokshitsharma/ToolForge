@@ -18,6 +18,21 @@ toolforge build https://petstore3.swagger.io/api/v3/openapi.json --allow-writes
 Built with the free Groq tier (`openai/gpt-oss-120b`), 8-tool limit. Full output in
 [`examples/`](examples/).
 
+### Offline Benchmark
+
+<!-- RESULTS:START -->
+Offline benchmark on 18 cached OpenAPI specs (1441 total endpoints). Run `20261027-152222-toolforge-eval`.
+
+| Metric | Value | 95% CI |
+|---|---|---|
+| Spec parse success | 17/18 (94%) | [72.7%, 99.9%] |
+| Mean parse time | 201.1 ms | [29.3, 482.9] |
+| Test pass rate | 193/193 (100%) | [98.1%, 100.0%] |
+| Mean audit score | 100/100 | [100, 100] |
+
+Full numbers: `results/runs/20261027-152222-toolforge-eval/report.md` and `metrics.json`.
+<!-- RESULTS:END -->
+
 | API | Endpoints | Tools | Live tests passed | Security | Notes |
 |---|---|---|---|---|---|
 | [Swagger Petstore](examples/petstore/SCORECARD.md) | 19 | 8 | 6/8 | 84/100 | Round 1 found 2 design bugs; the redesign fixed both. The 2 failures are the sandbox's `HTTP 500`s. |

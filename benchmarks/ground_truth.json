@@ -1,0 +1,11 @@
+{
+  "_comment": "Hand-labelled tool-selection ground truth (labelled by the hardening agent on 2026-10-27, BEFORE any LLM designer output was produced or inspected). Rule: with a budget of 8 tools, the op_keys a general-purpose agent most needs for the API's common tasks; skip auth plumbing, admin, batch duplicates, uploads and narrow status checks. One labeller, no adjudication: treat as an approximate reference, not an objective truth.",
+  "max_tools": 8,
+  "labels": {
+    "petstore3": ["findPetsByStatus", "getPetById", "addPet", "updatePet", "deletePet", "getInventory", "placeOrder", "getOrderById"],
+    "tvmaze": ["get_user_follows_shows", "put_user_follows_shows_show_id", "delete_user_follows_shows_show_id", "get_user_episodes", "put_user_episodes_episode_id", "get_user_votes_shows", "put_user_votes_shows_show_id", "get_scrobble_shows_show_id"],
+    "circleci": ["get_me", "get_projects", "get_recent_builds", "get_project_username_project", "get_project_username_project_build_num", "post_project_username_project_tree_branch", "post_project_username_project_build_num_retry", "get_project_username_project_build_num_artifacts"],
+    "listennotes": ["search", "typeahead", "getBestPodcasts", "getPodcastById", "getEpisodeById", "getGenres", "getPodcastRecommendations", "getCuratedPodcasts"],
+    "spotify": ["search", "get-an-artist", "get-an-artists-top-tracks", "get-an-album", "get-track", "get-playlist", "get-a-list-of-current-users-playlists", "add-tracks-to-playlist"]
+  }
+}

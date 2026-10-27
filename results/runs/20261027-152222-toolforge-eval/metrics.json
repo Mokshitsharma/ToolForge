@@ -1,0 +1,53 @@
+{
+  "spec_parse_success": {
+    "value": 0.9444444444444444,
+    "ci_low": 0.7270564003266315,
+    "ci_high": 0.9985944438326306,
+    "n": 18,
+    "k": 17
+  },
+  "spec_parse_ms": {
+    "value": 201.10555555555555,
+    "ci_low": 29.275833333333335,
+    "ci_high": 482.8674999999999,
+    "n": 18
+  },
+  "spec_endpoint_count": {
+    "value": 84.76470588235294,
+    "ci_low": 34.46911764705882,
+    "ci_high": 144.52941176470588,
+    "n": 17
+  },
+  "spec_count": {
+    "value": 18,
+    "ci_low": null,
+    "ci_high": null,
+    "n": 18
+  },
+  "audit_score_mean": {
+    "value": 100.0,
+    "ci_low": 100.0,
+    "ci_high": 100.0,
+    "n": 4
+  },
+  "audit_zero_high_findings": {
+    "value": 1.0,
+    "ci_low": 0.3976353643835252,
+    "ci_high": 1.0,
+    "n": 4,
+    "k": 4
+  },
+  "test_pass_rate": {
+    "value": 1.0,
+    "ci_low": 0.9810681371027123,
+    "ci_high": 1.0,
+    "n": 193,
+    "k": 193
+  },
+  "test_total": {
+    "value": 193,
+    "ci_low": null,
+    "ci_high": null,
+    "n": 193
+  }
+}

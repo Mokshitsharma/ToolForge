@@ -1,0 +1,37 @@
+{
+  "openapi": "3.1.0",
+  "info": {"title": "Notes Service", "description": "Personal notes with tags.\nSecond line is ignored."},
+  "servers": [{"url": "https://{region}.notes.example.com/api", "variables": {"region": {"default": "eu"}}}],
+  "components": {
+    "securitySchemes": {"bearer": {"type": "http", "scheme": "bearer"}},
+    "schemas": {
+      "Tag": {"type": "object", "properties": {"name": {"type": "string"}, "parent": {"$ref": "#/components/schemas/Tag"}}},
+      "Note": {"type": "object", "required": ["title"], "properties": {
+        "title": {"type": "string", "description": "Short title"},
+        "body": {"type": ["string", "null"]},
+        "pinned": {"type": "boolean"},
+        "tags": {"type": "array", "items": {"$ref": "#/components/schemas/Tag"}}
+      }}
+    }
+  },
+  "paths": {
+    "/notes": {
+      "get": {"operationId": "listNotes", "summary": "List notes, newest first",
+        "parameters": [{"name": "page", "in": "query", "schema": {"type": "integer"}},
+                       {"name": "status", "in": "query", "schema": {"type": "string", "enum": ["open", "archived"]}}]},
+      "post": {"operationId": "createNote", "summary": "Create a note",
+        "requestBody": {"required": true, "content": {"application/json": {"schema": {"$ref": "#/components/schemas/Note"}}}}}
+    },
+    "/notes/{noteId}": {
+      "parameters": [{"name": "noteId", "in": "path", "required": true, "schema": {"type": "string"}}],
+      "get": {"operationId": "getNote", "summary": "Get one note"},
+      "patch": {"operationId": "updateNote", "summary": "Change a note",
+        "requestBody": {"content": {"application/merge-patch+json": {"schema": {"$ref": "#/components/schemas/Note"}}}}},
+      "delete": {"operationId": "deleteNote", "summary": "Delete a note for good"}
+    },
+    "/notes/bulk": {
+      "post": {"operationId": "bulkImport", "summary": "Import many notes",
+        "requestBody": {"content": {"application/json": {"schema": {"type": "array", "items": {"$ref": "#/components/schemas/Note"}}}}}}
+    }
+  }
+}

@@ -9,8 +9,13 @@ from __future__ import annotations
 
 import ast
 import asyncio
+import importlib.util
 import ipaddress
+import json
+import os
 import re
+import subprocess
+import sys
 import unicodedata
 from pathlib import Path
 from typing import Any
@@ -53,6 +58,8 @@ DANGEROUS_CALLS = {
     "yaml.unsafe_load", "shelve.open",
 }
 HTTP_CALLS = {"get", "post", "put", "patch", "delete", "head", "request"}
+DYNAMIC_IMPORTS = {"importlib.import_module", "importlib.__import__", "imp.load_source", "runpy.run_path", "runpy.run_module"}
+MAX_TOOLS = 50  # more than this bloats every agent's context and hurts tool choice
 SECRET_NAME = re.compile(r"(api_?key|token|secret|password|passwd|credential)", re.I)
 
 
@@ -89,12 +96,24 @@ def audit_source(source: str) -> list[tuple[str, str, str]]:
             out.append((sev, check, detail))
 
     for node in ast.walk(tree):
+        if isinstance(node, ast.Return) and node.value is not None and _dotted(node.value) == "os.environ":
+            add("high", "env-exposure", "returns os.environ (every secret in it) to the caller")
         if not isinstance(node, ast.Call):
             continue
         name = _dotted(node.func)
         if name in DANGEROUS_CALLS or name.startswith(("subprocess.", "os.exec", "os.spawn")):
             add("high", "dangerous-code", f"calls {name}() - servers must not run code or shell commands")
         kws = {k.arg: k.value for k in node.keywords if k.arg}
+        if name in DYNAMIC_IMPORTS:
+            add("high", "dynamic-import", f"calls {name}() - servers must not load code chosen at runtime")
+        shell = kws.get("shell")
+        if isinstance(shell, ast.Constant) and shell.value is True:
+            add("high", "shell-true", f"{name or 'call'}(shell=True) runs a shell command line")
+        if any(_dotted(a) in {"os.environ", "os.environ.items", "os.environ.copy"} or (
+            isinstance(a, ast.Call) and _dotted(a.func) in {"dict", "os.environ.copy", "os.environ.items"}
+            and any(_dotted(x) == "os.environ" for x in a.args)
+        ) for a in node.args) and name not in {"os.environ.get", "os.getenv", "dict"}:
+            add("high", "env-exposure", f"{name}() receives the whole environment (every secret in it)")
         verify = kws.get("verify")
         if isinstance(verify, ast.Constant) and verify.value is False:
             add("high", "tls-verification-disabled", f"{name or 'call'}(verify=False) accepts any certificate")
@@ -157,6 +176,18 @@ def audit_tools(tools: list[dict[str, Any]], source: str = "") -> AuditReport:
     if m and not re.match(r"http://(localhost|127\.0\.0\.1)", m.group(1)):
         add("medium", "insecure-transport", f"default base URL uses plain HTTP: {m.group(1)}")
 
+    names = [str(t.get("name", "")) for t in tools]
+    folded: dict[str, str] = {}
+    for n in names:
+        key = unicodedata.normalize("NFKC", n).casefold()
+        if key in folded:
+            add("medium", "tool-name-collision", f"{n!r} collides with {folded[key]!r}; clients may call the wrong tool", n)
+        folded.setdefault(key, n)
+        if not n.isascii():
+            add("medium", "non-ascii-tool-name", "non-ASCII characters in a tool name can impersonate another tool", n)
+    if len(tools) > MAX_TOOLS:
+        add("low", "too-many-tools", f"{len(tools)} tools (limit {MAX_TOOLS}) bloats every agent's context")
+
     writes = 0
     for tool in tools:
         name = tool.get("name", "?")
@@ -214,10 +245,45 @@ async def _fetch_tools(target: str) -> list[dict[str, Any]]:
         return await mcp_client.list_tools(session)
 
 
+_BANDIT_SEVERITY = {"HIGH": "high", "MEDIUM": "medium", "LOW": "low"}
+
+
+def bandit_findings(server_py: str, timeout: float = 120) -> list[AuditFinding]:
+    """Run bandit (if installed) on a server file; each issue becomes a finding named
+    `bandit-<test id>`. Skipped with TOOLFORGE_BANDIT=0 or when bandit is missing."""
+    if os.environ.get("TOOLFORGE_BANDIT", "1") == "0" or importlib.util.find_spec("bandit") is None:
+        return []
+    try:
+        proc = subprocess.run(  # noqa: S603 - fixed argv, no shell
+            [sys.executable, "-m", "bandit", "-q", "-f", "json", str(server_py)],
+            capture_output=True, text=True, timeout=timeout, encoding="utf-8", errors="replace",
+        )
+        results = json.loads(proc.stdout or "{}").get("results", [])
+    except (subprocess.TimeoutExpired, ValueError, OSError):
+        return [AuditFinding(severity="low", check="bandit-not-run", detail="bandit did not finish")]
+    return [
+        AuditFinding(
+            severity=_BANDIT_SEVERITY.get(r.get("issue_severity", ""), "low"),  # type: ignore[arg-type]
+            check=f"bandit-{r.get('test_id', '?')}",
+            detail=f"line {r.get('line_number')}: {str(r.get('issue_text', ''))[:200]}",
+        )
+        for r in results
+    ]
+
+
 def audit_server(target: str) -> AuditReport:
     """Audit a server file (`server.py`) or any stdio server command line."""
     tools = asyncio.run(_fetch_tools(target))
     source = ""
     if target.endswith(".py") and Path(target).exists():
         source = Path(target).read_text(encoding="utf-8", errors="replace")
-    return audit_tools(tools, source)
+    report = audit_tools(tools, source)
+    if source:
+        extra = bandit_findings(target)
+        if extra:
+            findings = report.findings + extra
+            order = {"high": 0, "medium": 1, "low": 2}
+            findings.sort(key=lambda f: (order[f.severity], f.check, f.tool))
+            score = max(0, 100 - sum(_PENALTY[f.severity] for f in findings))
+            report = AuditReport(score=score, findings=findings, tools=report.tools)
+    return report

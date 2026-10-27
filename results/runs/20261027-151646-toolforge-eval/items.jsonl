@@ -1,0 +1,18 @@
+{"type": "spec_parse", "spec": "apis_guru", "file": "apis_guru.spec", "endpoints": 0, "auth_schemes": 0, "parse_ms": 80.1, "error": "object of type 'AuthScheme' has no len()"}
+{"type": "spec_parse", "spec": "bitbucket", "file": "bitbucket.spec", "endpoints": 0, "auth_schemes": 0, "parse_ms": 466.0, "error": "object of type 'AuthScheme' has no len()"}
+{"type": "spec_parse", "spec": "circleci", "file": "circleci.spec", "endpoints": 0, "auth_schemes": 0, "parse_ms": 61.6, "error": "object of type 'AuthScheme' has no len()"}
+{"type": "spec_parse", "spec": "exchangerate_api", "file": "exchangerate_api.spec", "endpoints": 0, "auth_schemes": 0, "parse_ms": 8.4, "error": "object of type 'AuthScheme' has no len()"}
+{"type": "spec_parse", "spec": "httpbin", "file": "httpbin.spec", "endpoints": 0, "auth_schemes": 0, "parse_ms": 127.0, "error": "object of type 'AuthScheme' has no len()"}
+{"type": "spec_parse", "spec": "listennotes", "file": "listennotes.spec", "endpoints": 0, "auth_schemes": 0, "parse_ms": 133.2, "error": "object of type 'AuthScheme' has no len()"}
+{"type": "spec_parse", "spec": "medium", "file": "medium.spec", "endpoints": 0, "auth_schemes": 0, "parse_ms": 42.9, "error": "object of type 'AuthScheme' has no len()"}
+{"type": "spec_parse", "spec": "nasa_apod", "file": "nasa_apod.spec", "endpoints": 0, "auth_schemes": 0, "parse_ms": 85.3, "error": "object of type 'AuthScheme' has no len()"}
+{"type": "spec_parse", "spec": "nytimes_article_search", "file": "nytimes_article_search.spec", "endpoints": 0, "auth_schemes": 0, "parse_ms": 101.0, "error": "object of type 'AuthScheme' has no len()"}
+{"type": "spec_parse", "spec": "onepassword_events", "file": "onepassword_events.spec", "endpoints": 0, "auth_schemes": 0, "parse_ms": 77.4, "error": "object of type 'AuthScheme' has no len()"}
+{"type": "spec_parse", "spec": "petstore3", "file": "petstore3.spec", "endpoints": 0, "auth_schemes": 0, "parse_ms": 56.6, "error": "object of type 'AuthScheme' has no len()"}
+{"type": "spec_parse", "spec": "slack", "file": "slack.spec", "endpoints": 0, "auth_schemes": 0, "parse_ms": 359.0, "error": "object of type 'AuthScheme' has no len()"}
+{"type": "spec_parse", "spec": "spotify", "file": "spotify.spec", "endpoints": 0, "auth_schemes": 0, "parse_ms": 217.5, "error": "object of type 'AuthScheme' has no len()"}
+{"type": "spec_parse", "spec": "stripe", "file": "stripe.spec", "endpoints": 0, "auth_schemes": 0, "parse_ms": 3037.5, "error": "spec expands to too many nodes when $refs are inlined"}
+{"type": "spec_parse", "spec": "trello", "file": "trello.spec", "endpoints": 0, "auth_schemes": 0, "parse_ms": 205.3, "error": "object of type 'AuthScheme' has no len()"}
+{"type": "spec_parse", "spec": "tvmaze", "file": "tvmaze.spec", "endpoints": 0, "auth_schemes": 0, "parse_ms": 52.0, "error": "object of type 'AuthScheme' has no len()"}
+{"type": "spec_parse", "spec": "vimeo", "file": "vimeo.spec", "endpoints": 0, "auth_schemes": 0, "parse_ms": 709.3, "error": "object of type 'AuthScheme' has no len()"}
+{"type": "spec_parse", "spec": "xkcd", "file": "xkcd.spec", "endpoints": 0, "auth_schemes": 0, "parse_ms": 11.7, "error": "object of type 'AuthScheme' has no len()"}

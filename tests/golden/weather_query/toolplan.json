@@ -1,0 +1,34 @@
+{
+  "server_name": "weather_now",
+  "summary": "Tools for the Weather Now API",
+  "tools": [
+    {
+      "name": "get_alerts",
+      "op_key": "get_alerts",
+      "description": "Active weather alerts",
+      "params": [
+        "callback_url"
+      ]
+    },
+    {
+      "name": "get_forecast",
+      "op_key": "getForecast",
+      "description": "Forecast for a point.",
+      "params": [
+        "lat",
+        "lon",
+        "days"
+      ]
+    },
+    {
+      "name": "get_stations_stationid_observations",
+      "op_key": "get_stations_stationid_observations",
+      "description": "Latest observations for a station",
+      "params": [
+        "stationId",
+        "units",
+        "Accept-Language"
+      ]
+    }
+  ]
+}
