@@ -6,3 +6,31 @@ __pycache__/
 generated/
 dist/
 *.egg-info/
+.scratch/
+.coverage
+# Security hardening
+.env*
+!.env.example
+*.pem
+*.key
+serviceAccountKey.json
+google-services.json
+GoogleService-Info.plist
+firebase-applet-config.json
+venv/
+node_modules/
+build/
+.DS_Store
+*.db
+*.sqlite
+*.pt
+*.pkl
+*.joblib
+*.h5
+*.onnx
+*.zip
+.idea/
+.vscode/
+
+# private working notes
+brain/

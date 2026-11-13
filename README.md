@@ -1,5 +1,22 @@
-# ToolForge
+<!-- readme-refresh 2026-11 -->
+<div align="center">
 
+# 🛠️ ToolForge
+
+**Agents that turn an OpenAPI spec into a tested, security-audited MCP server**
+
+<img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" /> <img src="https://img.shields.io/badge/LangGraph-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white" alt="LangGraph" /> <img src="https://img.shields.io/badge/MCP-0B1628?style=for-the-badge" alt="MCP" /> <img src="https://img.shields.io/badge/Groq-F55036?style=for-the-badge" alt="Groq" /> <img src="https://img.shields.io/badge/Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Gemini" /> <img src="https://img.shields.io/badge/Claude-D97757?style=for-the-badge&logo=anthropic&logoColor=white" alt="Claude" />
+
+</div>
+
+## ✨ Highlights
+
+- A LangGraph state machine: an LLM designs the tools and a human approves the plan
+- A tester agent calls the live API with every tool; design problems loop back to the designer
+- Every build ends with a security audit and a scorecard
+- PokéAPI: 8/8 live tests and 100/100 security
+
+<!-- body -->
 **Agents that turn any OpenAPI spec into a working, live-tested, security-audited MCP server.**
 
 Thousands of APIs have no MCP server, and writing one by hand is repetitive. ToolForge
@@ -17,6 +34,27 @@ toolforge build https://petstore3.swagger.io/api/v3/openapi.json --allow-writes
 
 Built with the free Groq tier (`openai/gpt-oss-120b`), 8-tool limit. Full output in
 [`examples/`](examples/).
+
+### Offline Benchmark
+
+<!-- RESULTS:START -->
+Benchmark across 18 cached OpenAPI specs (1441 endpoints), 5 ground-truth tool plans (40 tools), and 38 planted flaw / clean servers. Run `20261027-191754-toolforge-eval`.
+
+| Category | Metric | Value | 95% Confidence Interval | Sample Size |
+|---|---|---|---|---|
+| Ingestion | Spec parse rate | 94% | [72.7%, 99.9%] | n = 18 specs |
+| Ingestion | Mean parse time | 161.3 ms | [20.7, 395.6] | n = 18 specs |
+| Tool Design | Tool selection F1 vs gold (offline heuristic designer) | 0.425 | [0.325, 0.500] | n = 5 APIs |
+| Tool Design | Tool selection Precision | 42% | [32.5%, 50.0%] | n = 5 APIs |
+| Tool Design | Tool selection Recall | 42% | [32.5%, 50.0%] | n = 5 APIs |
+| Security Audit | Planted flaw detection rate (overall) | 65% | [44.3%, 82.8%] | n = 26 flawed servers |
+| Security Audit | Plain variant detection rate | 94% | [71.3%, 99.9%] | n = 17 servers |
+| Security Audit | Obfuscated variant detection rate | 11% | [0.3%, 48.2%] | n = 9 servers |
+| Security Audit | False positive rate on clean controls | 0% | [0.0%, 26.5%] | n = 12 clean servers |
+| Security Audit | Zero high-severity findings (golden servers) | 100% | [39.8%, 100.0%] | n = 4 golden servers |
+
+Full numbers: `results/runs/20261027-191754-toolforge-eval/report.md` and `metrics.json`.
+<!-- RESULTS:END -->
 
 | API | Endpoints | Tools | Live tests passed | Security | Notes |
 |---|---|---|---|---|---|
@@ -110,7 +148,7 @@ localhost by default. Put authentication in front of it before exposing it (the
 ## Tests
 
 ```bash
-pytest          # 24 tests, offline: heuristic agents + a local fake API
+pytest          # 196 tests (193 passed, 3 skipped on 2026-11-06), offline: heuristic agents + a local fake API
 ```
 
 CI (`.github/workflows/ci.yml`) runs the suite on Python 3.11 to 3.13 and fails if any
@@ -122,3 +160,7 @@ example server's security score drops below 80.
 - Auth: API key (header or query) and bearer tokens. OAuth flows are not generated.
 - The tester runs tools in a separate process with timeouts, not a network sandbox. Use
   `--allow-writes` only against sandbox or test APIs.
+
+---
+
+<div align="center"><sub>Built by <a href="https://github.com/Mokshitsharma">Mokshit Sharma</a> · <a href="https://mokshitsharma27.vercel.app/">Portfolio</a> · <a href="https://www.linkedin.com/in/mokshit-sharma-75b5ab305">LinkedIn</a></sub></div>
