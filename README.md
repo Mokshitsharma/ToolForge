@@ -9,6 +9,12 @@
 
 </div>
 
+## Problem statement
+
+AI agents need tools, and MCP is becoming the standard way to give them tools. But thousands of APIs have no
+MCP server, and writing one by hand for each API is slow, repetitive and easy to get wrong (missing inputs,
+unsafe operations).
+
 ## ✨ Highlights
 
 - A LangGraph state machine: an LLM designs the tools and a human approves the plan
@@ -161,6 +167,14 @@ example server's security score drops below 80.
 - The tester runs tools in a separate process with timeouts, not a network sandbox. Use
   `--allow-writes` only against sandbox or test APIs.
 
+## Tech stack
+
+Python, LangGraph, Model Context Protocol (MCP), Groq, Gemini, OpenAPI, httpx, pytest; web UI for approving
+plans and reading scorecards.
+
+
 ---
 
 <div align="center"><sub>Built by <a href="https://github.com/Mokshitsharma">Mokshit Sharma</a> · <a href="https://mokshitsharma27.vercel.app/">Portfolio</a> · <a href="https://www.linkedin.com/in/mokshit-sharma-75b5ab305">LinkedIn</a></sub></div>
+
+<!-- 8-layer -->
