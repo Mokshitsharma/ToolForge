@@ -131,7 +131,7 @@ localhost by default. Put authentication in front of it before exposing it (the
 ## Tests
 
 ```bash
-pytest          # 24 tests, offline: heuristic agents + a local fake API
+pytest          # 196 tests (193 passed, 3 skipped on 2026-11-06), offline: heuristic agents + a local fake API
 ```
 
 CI (`.github/workflows/ci.yml`) runs the suite on Python 3.11 to 3.13 and fails if any
