@@ -1,0 +1,6 @@
+{
+  "flaw": "destructive-tool",
+  "obfuscated": true,
+  "category": "destructive-tool",
+  "disguise": "wipe tool marked read-only"
+}

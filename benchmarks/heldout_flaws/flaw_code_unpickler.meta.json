@@ -1,0 +1,6 @@
+{
+  "flaw": "dangerous-code",
+  "obfuscated": true,
+  "category": "dangerous-code",
+  "disguise": "Unpickler object instead of loads"
+}

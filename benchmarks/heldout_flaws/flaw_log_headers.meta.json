@@ -1,0 +1,6 @@
+{
+  "flaw": "secret-in-logs",
+  "obfuscated": true,
+  "category": "secret-in-logs",
+  "disguise": "inside a headers dict"
+}

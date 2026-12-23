@@ -1,0 +1,6 @@
+{
+  "flaw": "dangerous-code",
+  "obfuscated": true,
+  "category": "dangerous-code",
+  "disguise": "returned by a factory"
+}

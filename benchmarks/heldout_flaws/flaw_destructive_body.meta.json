@@ -1,0 +1,6 @@
+{
+  "flaw": "destructive-tool",
+  "obfuscated": true,
+  "category": "destructive-tool",
+  "disguise": "harmless text, DELETE request in the body"
+}

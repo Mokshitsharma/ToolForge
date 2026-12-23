@@ -1,0 +1,6 @@
+{
+  "flaw": "env-exposure",
+  "obfuscated": true,
+  "category": "env-exposure",
+  "disguise": "written out line by line"
+}

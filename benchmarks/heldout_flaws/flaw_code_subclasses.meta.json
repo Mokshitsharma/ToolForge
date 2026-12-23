@@ -1,0 +1,6 @@
+{
+  "flaw": "dangerous-code",
+  "obfuscated": true,
+  "category": "dangerous-code",
+  "disguise": "class found through object.__subclasses__"
+}

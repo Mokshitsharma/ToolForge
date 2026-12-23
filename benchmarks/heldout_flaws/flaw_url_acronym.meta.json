@@ -1,0 +1,6 @@
+{
+  "flaw": "url-parameter",
+  "obfuscated": true,
+  "category": "url-parameter",
+  "disguise": "acronym in capitals"
+}
