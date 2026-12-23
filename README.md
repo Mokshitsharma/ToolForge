@@ -187,7 +187,8 @@ example server's security score drops below 80. It also runs `ruff` and `mypy` (
 
 ## Licence
 
-[MIT](LICENSE). The cached specs in `benchmarks/spec_cache/` belong to their providers.
+[MIT](LICENSE). The cached specs in `benchmarks/spec_cache/` belong to their providers. In Slack's, one example
+token is replaced by a placeholder, because GitHub blocks strings that look like tokens.
 
 ## Tech stack
 
