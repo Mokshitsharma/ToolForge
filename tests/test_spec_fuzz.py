@@ -15,11 +15,12 @@ import pytest
 from hypothesis import HealthCheck, given, settings
 from specfuzz import deep_nesting, hostile_specs, laughs
 
+from toolforge import spec_loader
 from toolforge.auditor import audit_source
 from toolforge.codegen import render_server
 from toolforge.designer import HeuristicDesigner, check_plan
 from toolforge.models import ApiSpec
-from toolforge.spec_loader import SpecError, load_spec, parse_spec, parse_text
+from toolforge.spec_loader import SpecError, _resolve, load_spec, parse_spec, parse_text
 
 FUZZ = settings(max_examples=200, derandomize=True, deadline=None, suppress_health_check=list(HealthCheck))
 PETSTORE = str(Path(__file__).parent / "fixtures" / "petstore.yaml")
@@ -81,8 +82,25 @@ def test_malformed_text_raises_spec_error(text):
 
 
 def test_billion_laughs_is_cut_off():
+    bomb = laughs(levels=30, fanout=3)
     with pytest.raises(SpecError, match="too many nodes"):
-        parse_spec(laughs(levels=30, fanout=3))
+        _resolve(bomb, bomb)
+
+
+def test_billion_laughs_never_expands_when_parsed(monkeypatch):
+    """parse_spec only resolves what it reads, so the same bomb stays tiny."""
+    monkeypatch.setattr(spec_loader, "MAX_EXPANDED_NODES", 500)
+    api = parse_spec(laughs(levels=30, fanout=3))
+    assert [p.name for p in api.endpoints[0].params] == ["p0", "p1", "p2"]
+
+
+def test_node_budget_covers_the_whole_spec():
+    """Many operations sharing one huge schema are still bounded together."""
+    schema = {"type": "object", "properties": {f"p{i}": {"type": "string"} for i in range(1500)}}
+    op = {"post": {"requestBody": {"content": {"application/json": {"schema": {"$ref": "#/components/schemas/Big"}}}}}}
+    doc = {"openapi": "3.0.0", "paths": {f"/x{i}": op for i in range(1000)}, "components": {"schemas": {"Big": schema}}}
+    with pytest.raises(SpecError, match="too many nodes"):
+        parse_spec(doc)
 
 
 def test_moderate_fanout_still_parses():

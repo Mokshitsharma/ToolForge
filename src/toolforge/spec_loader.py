@@ -20,9 +20,16 @@ from .netsafe import MAX_SPEC_BYTES, fetch_text
 HTTP_METHODS = ("get", "post", "put", "patch", "delete")
 _TYPE_MAP = {"string", "integer", "number", "boolean", "array", "object"}
 # $ref inlining copies subtrees, so a small spec of refs-to-refs can expand
-# exponentially ("billion laughs"). Real specs we benchmarked stay far below this.
+# exponentially ("billion laughs"). parse_spec therefore resolves only the parts it reads,
+# to the depth it reads them, and this limit covers all of them together.
 MAX_EXPANDED_NODES = 2_000_000
 MAX_REF_DEPTH = 64
+# How many levels of objects and lists below each part are ever looked at.
+INFO_DEPTH = 1
+SERVERS_DEPTH = 4  # [server] -> variables -> variable -> default
+AUTH_DEPTH = 2  # scheme name -> scheme -> type/in/name
+PARAMS_DEPTH = 3  # [param] -> schema -> type/properties
+BODY_DEPTH = 6  # content -> media type -> schema -> properties -> property -> type/properties
 
 
 class SpecError(ValueError):
@@ -71,9 +78,12 @@ def _resolve(
     root: dict[str, Any],
     seen: frozenset[str] = frozenset(),
     budget: _Budget | None = None,
+    depth: int | None = None,
 ) -> Any:
     """Inline local `#/...` $refs. Cycles are cut off and replaced with a plain object.
-    Expansion is bounded (node budget and ref depth) so hostile specs fail fast."""
+    Expansion is bounded (node budget and ref depth) so hostile specs fail fast.
+    With `depth`, everything more than that many levels down is returned as it is,
+    $refs included; following a $ref does not use up a level."""
     budget = budget or _Budget(MAX_EXPANDED_NODES)
     budget.take()
     if isinstance(node, dict):
@@ -85,10 +95,15 @@ def _resolve(
             for part in ref[2:].split("/"):
                 part = part.replace("~1", "/").replace("~0", "~")
                 target = target.get(part, {}) if isinstance(target, dict) else {}
-            return _resolve(target, root, seen | {ref}, budget)
-        return {k: _resolve(v, root, seen, budget) for k, v in node.items()}
+            return _resolve(target, root, seen | {ref}, budget, depth)
+    if depth is not None:
+        if depth <= 0:
+            return node
+        depth -= 1
+    if isinstance(node, dict):
+        return {k: _resolve(v, root, seen, budget, depth) for k, v in node.items()}
     if isinstance(node, list):
-        return [_resolve(v, root, seen, budget) for v in node]
+        return [_resolve(v, root, seen, budget, depth) for v in node]
     return node
 
 
@@ -122,8 +137,8 @@ def _derive_op_key(method: str, path: str) -> str:
     return f"{method}_{slug}".lower()
 
 
-def _parse_auth(doc: dict[str, Any]) -> AuthScheme:
-    schemes = _d(_d(doc.get("components")).get("securitySchemes"))
+def _parse_auth(components: dict[str, Any]) -> AuthScheme:
+    schemes = _d(components.get("securitySchemes"))
     for scheme in schemes.values():
         scheme = _d(scheme)
         kind = scheme.get("type")
@@ -153,8 +168,7 @@ def _parse_params(raw_params: list[dict[str, Any]]) -> list[Param]:
     return params
 
 
-def _parse_body(op: dict[str, Any]) -> tuple[list[Param], bool]:
-    body = _d(op.get("requestBody"))
+def _parse_body(body: dict[str, Any]) -> tuple[list[Param], bool]:
     content = _d(body.get("content"))
     media = _d(content.get("application/json")) or next(
         (_d(v) for k, v in content.items() if isinstance(k, str) and k.endswith("+json") and _d(v)), None
@@ -216,16 +230,23 @@ def _parse_spec(doc: dict[str, Any], source: str) -> ApiSpec:
         raise SpecError(
             f"only OpenAPI 3.x is supported (got {version or doc.get('swagger') or 'unknown'})"
         )
-    doc = _resolve(doc, doc)
-    info = _d(doc.get("info"))
-    servers = _l(doc.get("servers"))
+    budget = _Budget(MAX_EXPANDED_NODES)
+
+    def resolve(node: Any, depth: int) -> Any:
+        return _resolve(node, doc, budget=budget, depth=depth)
+
+    info = _d(resolve(doc.get("info"), INFO_DEPTH))
+    servers = _l(resolve(doc.get("servers"), SERVERS_DEPTH))
+    components = _d(resolve(doc.get("components"), 1))
+    components["securitySchemes"] = resolve(components.get("securitySchemes"), AUTH_DEPTH)
     endpoints: list[Endpoint] = []
     used_keys: set[str] = set()
 
-    for path, item in _d(doc.get("paths")).items():
+    for path, item in _d(resolve(doc.get("paths"), 1)).items():
+        item = resolve(item, 1)
         if not isinstance(item, dict) or not isinstance(path, str):
             continue
-        shared = [p for p in _l(item.get("parameters")) if isinstance(p, dict)]
+        shared = [p for p in _l(resolve(item.get("parameters"), PARAMS_DEPTH)) if isinstance(p, dict)]
         for method in HTTP_METHODS:
             op = item.get(method)
             if not isinstance(op, dict):
@@ -235,11 +256,11 @@ def _parse_spec(doc: dict[str, Any], source: str) -> ApiSpec:
             merged.update(
                 {
                     (str(p.get("name")), str(p.get("in"))): p
-                    for p in _l(op.get("parameters"))
+                    for p in _l(resolve(op.get("parameters"), PARAMS_DEPTH))
                     if isinstance(p, dict)
                 }
             )
-            body_params, raw = _parse_body(op)
+            body_params, raw = _parse_body(_d(resolve(op.get("requestBody"), BODY_DEPTH)))
 
             key = _s(op.get("operationId")) or _derive_op_key(method, path)
             base, n = key, 2
@@ -265,7 +286,7 @@ def _parse_spec(doc: dict[str, Any], source: str) -> ApiSpec:
         title=_s(info.get("title")) or "api",
         description=_s(info.get("description")),
         base_url=_base_url(servers, source),
-        auth=_parse_auth(doc),
+        auth=_parse_auth(components),
         endpoints=endpoints,
     )
 
