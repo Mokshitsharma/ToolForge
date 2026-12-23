@@ -9,16 +9,16 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
-from typing import Any
+from typing import Any, get_args
 from urllib.parse import urljoin
 
 import yaml
 
-from .models import ApiSpec, AuthScheme, Endpoint, Param
+from .models import ApiSpec, AuthScheme, Endpoint, Param, ParamType
 from .netsafe import MAX_SPEC_BYTES, fetch_text
 
 HTTP_METHODS = ("get", "post", "put", "patch", "delete")
-_TYPE_MAP = {"string", "integer", "number", "boolean", "array", "object"}
+_PARAM_TYPES: tuple[ParamType, ...] = get_args(ParamType)
 # $ref inlining copies subtrees, so a small spec of refs-to-refs can expand
 # exponentially ("billion laughs"). parse_spec therefore resolves only the parts it reads,
 # to the depth it reads them, and this limit covers all of them together.
@@ -120,16 +120,13 @@ def _s(value: Any) -> str:
     return value.strip() if isinstance(value, str) else ""
 
 
-def _schema_type(schema: Any) -> str:
+def _schema_type(schema: Any) -> ParamType:
     schema = _d(schema)
     t = schema.get("type")
     if isinstance(t, list):  # OpenAPI 3.1 allows ["string", "null"]
         t = next((x for x in t if x != "null"), "string")
-    if isinstance(t, str) and t in _TYPE_MAP:
-        return t
-    if schema.get("properties"):
-        return "object"
-    return "string"
+    fallback: ParamType = "object" if schema.get("properties") else "string"
+    return next((known for known in _PARAM_TYPES if known == t), fallback)
 
 
 def _derive_op_key(method: str, path: str) -> str:
@@ -171,7 +168,7 @@ def _parse_params(raw_params: list[dict[str, Any]]) -> list[Param]:
 def _parse_body(body: dict[str, Any]) -> tuple[list[Param], bool]:
     content = _d(body.get("content"))
     media = _d(content.get("application/json")) or next(
-        (_d(v) for k, v in content.items() if isinstance(k, str) and k.endswith("+json") and _d(v)), None
+        (_d(v) for k, v in content.items() if isinstance(k, str) and k.endswith("+json") and _d(v)), {}
     )
     if not media:
         return [], False

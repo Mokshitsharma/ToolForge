@@ -5,6 +5,19 @@ on:
   pull_request:
 
 jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e ".[dev]"
+      - run: ruff check .
+      # The sandbox has separate POSIX and Windows code, so check both.
+      - run: mypy --platform linux
+      - run: mypy --platform win32
+
   test:
     runs-on: ${{ matrix.os }}
     strategy:

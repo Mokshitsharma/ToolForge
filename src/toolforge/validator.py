@@ -41,13 +41,16 @@ def validate_server(server_py: Path, plan: ToolPlan, api: ApiSpec) -> Validation
             errors.append(f"tool {tool.name!r} is missing from the server")
             continue
         ep = api.endpoint(tool.op_key)
-        n_required = sum(1 for p in ep.params if p.required and p.name in tool.params)  # type: ignore[union-attr]
+        if ep is None:
+            errors.append(f"tool {tool.name!r}: op_key {tool.op_key!r} is not in the spec")
+            continue
+        n_required = sum(1 for p in ep.params if p.required and p.name in tool.params)
         if len(got["required"]) != n_required:
             errors.append(
                 f"tool {tool.name!r}: expected {n_required} required args, got {len(got['required'])}"
             )
-        if got["read_only"] != ep.read_only:  # type: ignore[union-attr]
-            errors.append(f"tool {tool.name!r}: readOnlyHint does not match {ep.method}")  # type: ignore[union-attr]
+        if got["read_only"] != ep.read_only:
+            errors.append(f"tool {tool.name!r}: readOnlyHint does not match {ep.method}")
     extra = set(found) - {t.name for t in plan.tools}
     if extra:
         errors.append(f"unplanned tools on the server: {sorted(extra)}")

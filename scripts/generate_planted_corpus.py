@@ -1,7 +1,7 @@
 """Generate benchmarks/planted_flaws/ corpus with >=20 flawed servers and >=10 clean servers."""
 
-from pathlib import Path
 import json
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FLAWS_DIR = ROOT / "benchmarks" / "planted_flaws"

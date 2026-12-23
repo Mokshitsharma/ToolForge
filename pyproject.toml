@@ -3,6 +3,9 @@ name = "toolforge"
 version = "0.1.0"
 description = "Agents that turn any OpenAPI spec into a working, tested MCP server."
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Mokshit Sharma" }]
 requires-python = ">=3.11"
 dependencies = [
     "google-genai>=2.0",
@@ -19,7 +22,14 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+dev = [
+    "bandit>=1.7",
+    "hypothesis>=6",
+    "mypy>=1.13",
+    "pytest>=8",
+    "ruff>=0.9",
+    "types-PyYAML>=6",
+]
 
 [project.scripts]
 toolforge = "toolforge.cli:app"
@@ -35,7 +45,16 @@ packages = ["src/toolforge"]
 testpaths = ["tests"]
 pythonpath = ["src"]
 
+[tool.mypy]
+files = ["src/toolforge"]
+python_version = "3.11"
+check_untyped_defs = true
+warn_unused_ignores = true
+warn_redundant_casts = true
+no_implicit_optional = true
+
 [tool.ruff]
+extend-exclude = ["benchmarks"]  # planted servers: their exact text is the test data
 line-length = 120
 target-version = "py311"
 

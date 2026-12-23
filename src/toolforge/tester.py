@@ -17,6 +17,7 @@ from __future__ import annotations
 import asyncio
 import json
 import time
+from collections.abc import Callable
 from typing import Any, Protocol
 
 from . import mcp_client
@@ -184,11 +185,12 @@ class GroqTester:
             {"role": "system", "content": EXPLORE_PROMPT},
             {"role": "user", "content": f"Test these {len(tools)} tools now."},
         ]
+        create: Callable[..., Any] = self.client.chat.completions.create  # plain dicts, not the SDK's TypedDicts
         nudges = 0
         for _ in range(self.max_steps):
             _shrink_old_results(messages)
             response = await asyncio.to_thread(
-                self.client.chat.completions.create,
+                create,
                 model=self.model,
                 messages=messages,
                 tools=functions,

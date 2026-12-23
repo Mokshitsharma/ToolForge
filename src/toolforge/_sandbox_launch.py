@@ -22,6 +22,8 @@ import sys
 
 
 def _limit_posix(mem_mb: int, cpu_s: int) -> None:
+    if sys.platform == "win32":  # never called there; `resource` is POSIX-only
+        return
     import resource
 
     mem = mem_mb * 1024 * 1024
@@ -46,6 +48,8 @@ def _limit_posix(mem_mb: int, cpu_s: int) -> None:
 
 
 def _limit_windows(mem_mb: int, cpu_s: int) -> bool:
+    if sys.platform != "win32":  # never called there; WinDLL is Windows-only
+        return False
     import ctypes
     from ctypes import wintypes
 

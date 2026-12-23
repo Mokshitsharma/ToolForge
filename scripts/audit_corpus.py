@@ -169,11 +169,12 @@ def _checks_code(tools: list[dict], source: str) -> set[str]:
 
 def _build_and_audit(doc: dict) -> tuple[set[str], str, list[dict]]:
     """Heuristic design -> codegen -> sandboxed audit (the same path a real build uses)."""
+    import asyncio
+
     from toolforge.auditor import _fetch_tools, audit_server
     from toolforge.codegen import write_server
     from toolforge.designer import HeuristicDesigner
     from toolforge.spec_loader import parse_spec
-    import asyncio
 
     api = parse_spec(doc, "https://petstore.example.com/openapi.yaml")
     plan = HeuristicDesigner().design(api, 20, [])

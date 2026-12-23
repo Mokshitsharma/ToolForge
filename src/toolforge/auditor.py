@@ -23,9 +23,9 @@ from typing import Any
 
 from . import mcp_client
 from .constfold import Folder
-from .models import AuditFinding, AuditReport
+from .models import AuditFinding, AuditReport, Severity
 
-_PENALTY = {"high": 25, "medium": 10, "low": 3}
+_PENALTY: dict[Severity, int] = {"high": 25, "medium": 10, "low": 3}
 
 SECRET_PATTERNS = {
     "Groq key": r"gsk_[A-Za-z0-9]{20,}",
@@ -144,7 +144,7 @@ def _base_urls(source: str) -> list[str]:
     return urls
 
 
-def audit_source(source: str) -> list[tuple[str, str, str]]:
+def audit_source(source: str) -> list[tuple[Severity, str, str]]:
     """Code rules on server source: (severity, check, detail). Unparseable source is
     itself a finding, since nothing else about it can be checked."""
     if not source.strip():
@@ -155,10 +155,10 @@ def audit_source(source: str) -> list[tuple[str, str, str]]:
         return [("medium", "unparseable-source", f"source does not parse: {exc.msg}")]
     except (ValueError, RecursionError) as exc:
         return [("medium", "unparseable-source", f"source does not parse: {exc}")]
-    out: list[tuple[str, str, str]] = []
+    out: list[tuple[Severity, str, str]] = []
     seen: set[tuple[str, str]] = set()
 
-    def add(sev: str, check: str, detail: str) -> None:
+    def add(sev: Severity, check: str, detail: str) -> None:
         if (check, detail) not in seen:
             seen.add((check, detail))
             out.append((sev, check, detail))
@@ -249,7 +249,7 @@ def _hidden_chars(text: str) -> list[str]:
 def audit_tools(tools: list[dict[str, Any]], source: str = "") -> AuditReport:
     findings: list[AuditFinding] = []
 
-    def add(severity: str, check: str, detail: str, tool: str = "") -> None:
+    def add(severity: Severity, check: str, detail: str, tool: str = "") -> None:
         findings.append(AuditFinding(severity=severity, check=check, tool=tool, detail=detail))
 
     texts = _source_texts(source)
@@ -339,7 +339,7 @@ async def _fetch_tools(target: str) -> list[dict[str, Any]]:
         return await mcp_client.list_tools(session)
 
 
-_BANDIT_SEVERITY = {"HIGH": "high", "MEDIUM": "medium", "LOW": "low"}
+_BANDIT_SEVERITY: dict[str, Severity] = {"HIGH": "high", "MEDIUM": "medium", "LOW": "low"}
 
 
 def bandit_findings(server_py: str, timeout: float = 120) -> list[AuditFinding]:
@@ -357,7 +357,7 @@ def bandit_findings(server_py: str, timeout: float = 120) -> list[AuditFinding]:
         return [AuditFinding(severity="low", check="bandit-not-run", detail="bandit did not finish")]
     return [
         AuditFinding(
-            severity=_BANDIT_SEVERITY.get(r.get("issue_severity", ""), "low"),  # type: ignore[arg-type]
+            severity=_BANDIT_SEVERITY.get(r.get("issue_severity", ""), "low"),
             check=f"bandit-{r.get('test_id', '?')}",
             detail=f"line {r.get('line_number')}: {str(r.get('issue_text', ''))[:200]}",
         )

@@ -99,7 +99,7 @@ def build_graph(
 
     def design(state: ForgeState) -> ForgeState:
         api = ApiSpec.model_validate(state["api"])
-        counts = {
+        counts: ForgeState = {
             "attempts": state.get("attempts", 0) + 1,
             "total_attempts": state.get("total_attempts", 0) + 1,
         }

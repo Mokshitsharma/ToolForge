@@ -18,6 +18,7 @@ import copy
 import json
 import os
 import re
+from collections.abc import Callable
 from typing import Any, Protocol
 
 from pydantic import BaseModel
@@ -273,7 +274,7 @@ class ClaudeDesigner:
         return response.parsed_output
 
 
-_DESIGNERS = {"gemini": GeminiDesigner, "groq": GroqDesigner, "claude": ClaudeDesigner}
+_DESIGNERS: dict[str, Callable[[str | None], Designer]] = {"gemini": GeminiDesigner, "groq": GroqDesigner, "claude": ClaudeDesigner}
 
 
 def make_designer(kind: str, model: str | None = None) -> Designer:
