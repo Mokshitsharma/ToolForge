@@ -19,12 +19,11 @@ import json
 import os
 import runpy
 import sys
+from typing import Any
 
 
 def _limit_posix(mem_mb: int, cpu_s: int) -> None:
-    if sys.platform == "win32":  # never called there; `resource` is POSIX-only
-        return
-    import resource
+    resource: Any = importlib.import_module("resource")  # POSIX-only, so unknown to mypy on Windows
 
     mem = mem_mb * 1024 * 1024
     for name, value in (

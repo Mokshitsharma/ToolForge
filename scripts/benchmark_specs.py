@@ -20,13 +20,24 @@ import sqlite3
 import subprocess
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from scripts.stats import bootstrap, clopper_pearson  # noqa: E402
+
+LLM_CACHE = ROOT / "benchmarks" / "llm_designer_answers.json"
+LLM_KEYS = {"groq": "GROQ_API_KEY", "gemini": "GEMINI_API_KEY"}  # free tiers only
+LLM_REPEATS = 3
+
+
+def _git_dirty() -> bool:
+    try:
+        return bool(subprocess.check_output(["git", "status", "--porcelain"], cwd=ROOT, stderr=subprocess.DEVNULL).strip())
+    except Exception:
+        return True
 
 
 def _git_sha() -> str:
@@ -76,10 +87,92 @@ def load_and_time_specs(cache: Path) -> list[dict]:
     return items
 
 
-def evaluate_tool_selection(cache: Path, ground_truth_file: Path, designer_mode: str = "heuristic") -> tuple[list[dict], dict]:
-    """Evaluate tool selection against hand-labelled ground truth.
+def _prf(chosen: list[str], gold: list[str]) -> tuple[float, float, float]:
+    overlap = len(set(chosen) & set(gold))
+    prec = overlap / len(chosen) if chosen else 0.0
+    rec = overlap / len(gold) if gold else 0.0
+    return prec, rec, (2 * prec * rec / (prec + rec)) if (prec + rec) else 0.0
 
-    Supports 'heuristic' (default offline HeuristicDesigner) and 'llm' (3 repeats, cached).
+
+def _stop_reason(exc: Exception) -> str:
+    quota = 429 in (getattr(exc, "status_code", None), getattr(exc, "code", None))
+    return f"stopped early, {'quota reached' if quota else 'provider error'}: {type(exc).__name__}"
+
+
+def _score_llm_designer(cache: Path, gt: dict, meta: dict, pace: float) -> tuple[list[dict], dict]:
+    """First plan of the LLM designer (no checker feedback), LLM_REPEATS times per API.
+
+    Every answer is saved to LLM_CACHE as it arrives. Calls are `pace` seconds apart, and
+    the first quota error ends the run; running again continues where it stopped. An API
+    is only scored once all its repeats exist. An answer that is not a valid plan scores 0.
+    """
+    from toolforge.designer import DEFAULT_MODELS, make_designer
+    from toolforge.spec_loader import load_spec
+
+    saved = json.loads(LLM_CACHE.read_text(encoding="utf-8")) if LLM_CACHE.exists() else {}
+    provider = next((p for p, k in LLM_KEYS.items() if os.environ.get(k)), None)
+    if provider:
+        model = os.environ.get("TOOLFORGE_MODEL") or DEFAULT_MODELS[provider]
+    elif saved:
+        model = next(iter(saved.values()))["model"]  # re-score saved answers without a key
+    else:
+        meta.update(skipped=True, reason="no provider key is set and no saved LLM answers exist")
+        print(f"  [INFO] {meta['reason']}")
+        return [], meta
+    meta.update(provider=provider, model=model)
+
+    designer = None
+    last_call = float("-inf")
+    out = []
+    for name, gold in gt["labels"].items():
+        spec = load_spec(str(cache / f"{name}.spec"))
+        answers = []
+        for repeat in range(LLM_REPEATS):
+            key = f"{model}|{name}|{repeat}"
+            if key not in saved and provider and not meta["reason"]:
+                if designer is None:
+                    designer = make_designer(provider)
+                    if hasattr(designer.client, "max_retries"):
+                        designer.client.max_retries = 0  # pacing replaces retries
+                time.sleep(max(0.0, last_call + pace - time.monotonic()))
+                last_call = time.monotonic()
+                answer = {"model": model, "tools": [], "error": None}
+                try:
+                    plan = designer.design(spec, gt["max_tools"], [])
+                    answer["tools"] = [t.op_key for t in plan.tools]
+                except ValueError as exc:
+                    answer["error"] = f"invalid plan: {type(exc).__name__}"
+                except Exception as exc:
+                    if "json_validate_failed" in str(exc):  # Groq rejected the model's own output
+                        answer["error"] = "invalid plan: json_validate_failed"
+                    else:
+                        meta["reason"] = _stop_reason(exc)
+                        print(f"  [INFO] {meta['reason']}")
+                        continue
+                saved[key] = answer
+                LLM_CACHE.write_text(json.dumps(saved, indent=2) + "\n", encoding="utf-8")
+                print(f"  {name} repeat {repeat + 1}: {len(answer['tools'])} tools {answer['error'] or ''}")
+            if key in saved:
+                answers.append(saved[key])
+        if len(answers) < LLM_REPEATS:
+            continue
+        scores = [_prf(a["tools"], gold) for a in answers]
+        prec, rec, f1 = (sum(col) / LLM_REPEATS for col in zip(*scores, strict=True))
+        f1s = [score[2] for score in scores]
+        out.append({
+            "spec": name, "designer": "llm", "model": model, "repeats": LLM_REPEATS, "gold": len(gold),
+            "precision": round(prec, 3), "recall": round(rec, 3), "f1": round(f1, 3),
+            "f1_spread": round(max(f1s) - min(f1s), 3), "invalid_plans": sum(1 for a in answers if a["error"]),
+        })
+    return out, meta
+
+
+def evaluate_tool_selection(
+    cache: Path, ground_truth_file: Path, designer_mode: str = "heuristic", pace: float = 65.0
+) -> tuple[list[dict], dict]:
+    """Evaluate tool selection against the AI-labelled reference in ground_truth.json.
+
+    Supports 'heuristic' (default offline HeuristicDesigner) and 'llm' (3 repeats, saved).
     """
     from toolforge.spec_loader import load_spec
 
@@ -91,60 +184,7 @@ def evaluate_tool_selection(cache: Path, ground_truth_file: Path, designer_mode:
     meta = {"designer": designer_mode, "skipped": False, "reason": None}
 
     if designer_mode == "llm":
-        has_key = any(os.environ.get(k) for k in ["ANTHROPIC_API_KEY", "GEMINI_API_KEY", "GROQ_API_KEY", "OPENAI_API_KEY"])
-        if not has_key:
-            msg = "No provider key is set in environment; skipping LLM tool selection evaluation."
-            print(f"  [INFO] {msg}")
-            meta["skipped"] = True
-            meta["reason"] = msg
-            return [], meta
-
-        from toolforge.cli import pick_designer
-        from toolforge.designer import make_designer
-        provider = pick_designer("auto")
-        designer = make_designer(provider)
-        llm_cache_file = ROOT / "benchmarks" / ".llm_cache.json"
-        llm_cache = json.loads(llm_cache_file.read_text(encoding="utf-8")) if llm_cache_file.exists() else {}
-
-        for name, gold_tools in gt["labels"].items():
-            spec_path = cache / f"{name}.spec"
-            if not spec_path.exists():
-                continue
-            spec_text = spec_path.read_text(encoding="utf-8", errors="replace")
-            spec = load_spec(str(spec_path))
-            repeats_f1 = []
-            repeats_prec = []
-            repeats_rec = []
-
-            for r in range(3):
-                cache_key = hashlib.sha256(f"{name}:{r}:{len(spec_text)}".encode()).hexdigest()
-                if cache_key in llm_cache:
-                    chosen = llm_cache[cache_key]
-                else:
-                    plan = designer.design(spec, gt.get("max_tools", 8), [])
-                    chosen = [t.op_key for t in plan.tools]
-                    llm_cache[cache_key] = chosen
-
-                overlap = set(chosen) & set(gold_tools)
-                prec = len(overlap) / len(chosen) if chosen else 0.0
-                rec = len(overlap) / len(gold_tools) if gold_tools else 0.0
-                f1 = (2 * prec * rec / (prec + rec)) if (prec + rec) else 0.0
-                repeats_f1.append(f1)
-                repeats_prec.append(prec)
-                repeats_rec.append(rec)
-
-            llm_cache_file.write_text(json.dumps(llm_cache, indent=2), encoding="utf-8")
-            out.append({
-                "spec": name,
-                "designer": f"llm_{provider}",
-                "repeats": 3,
-                "precision": round(sum(repeats_prec) / 3, 3),
-                "recall": round(sum(repeats_rec) / 3, 3),
-                "f1": round(sum(repeats_f1) / 3, 3),
-                "f1_spread": round(max(repeats_f1) - min(repeats_f1), 3),
-                "gold": len(gold_tools),
-            })
-        return out, meta
+        return _score_llm_designer(cache, gt, meta, pace)
 
     # Default: Heuristic Designer
     from toolforge.designer import HeuristicDesigner
@@ -257,8 +297,6 @@ def evaluate_planted_flaws(flaws_dir: Path) -> list[dict]:
 
 def run_tests() -> dict:
     """Run the pytest suite and capture pass/fail counts."""
-    if os.environ.get("SKIP_PYTEST") == "1":
-        return {"passed": 193, "failed": 0, "skipped": 0, "exit_code": 0}
     python = str(ROOT / ".venv" / "Scripts" / "python.exe")
     if not Path(python).exists():
         python = sys.executable
@@ -285,6 +323,8 @@ def compute_metrics(
     tool_items: list[dict],
     audit_items: list[dict],
     flaw_items: list[dict],
+    disguised_items: list[dict],
+    llm_items: list[dict],
 ) -> dict:
     """Compute aggregate metrics with exact Clopper-Pearson and bootstrap CIs."""
     m = {}
@@ -346,6 +386,17 @@ def compute_metrics(
             metric_key = f"planted_rule_{rule.replace('-', '_')}"
             m[metric_key] = clopper_pearson(k_det, len(sub))
 
+    if disguised_items:
+        flawed = [i for i in disguised_items if not i["is_clean"]]
+        clean = [i for i in disguised_items if i["is_clean"]]
+        m["disguised_set_detection"] = clopper_pearson(sum(1 for i in flawed if i["detected"]), len(flawed))
+        m["disguised_set_false_positive_rate"] = clopper_pearson(
+            sum(1 for i in clean if i["is_false_positive"]), len(clean))
+
+    for part in ("f1", "precision", "recall"):
+        if llm_items:
+            m[f"llm_tool_selection_{part}"] = bootstrap([t[part] for t in llm_items])
+
     return m
 
 
@@ -354,13 +405,14 @@ def results_block(
     tool_items: list[dict],
     audit_items: list[dict],
     flaw_items: list[dict],
+    disguised_items: list[dict],
     metrics: dict,
     run_id: str,
 ) -> str:
     lines = [
         f"Benchmark across {len(spec_items)} cached OpenAPI specs ({sum(i['endpoints'] for i in spec_items if not i['error'])} endpoints), "
-        f"5 ground-truth tool plans ({sum(t['gold'] for t in tool_items if 'gold' in t)} tools), "
-        f"and {len(flaw_items)} planted flaw / clean servers. "
+        f"5 AI-labelled reference tool plans ({sum(t['gold'] for t in tool_items if t.get('designer') != 'llm' and 'gold' in t)} tools), "
+        f"and {len(flaw_items) + len(disguised_items)} planted flaw / clean servers (all written by an AI agent). "
         f"Run `{run_id}`.",
         "",
         "| Category | Metric | Value | 95% Confidence Interval | Sample Size |",
@@ -381,17 +433,29 @@ def results_block(
         rc = metrics["tool_selection_recall"]
         lines.append(f"| Tool Design | Tool selection Recall | {rc['value']:.0%} | [{rc['ci_low']:.1%}, {rc['ci_high']:.1%}] | n = {rc['n']} APIs |")
 
+    if "llm_tool_selection_f1" in metrics:
+        model = next(t["model"] for t in tool_items if t.get("designer") == "llm")
+        for part, label in (("f1", "F1"), ("precision", "precision"), ("recall", "recall")):
+            v = metrics[f"llm_tool_selection_{part}"]
+            lines.append(f"| Tool Design | LLM designer {label} vs the same labels (`{model}`, first plan, mean of {LLM_REPEATS} runs) | {v['value']:.3f} | [{v['ci_low']:.3f}, {v['ci_high']:.3f}] | n = {v['n']} APIs |")
+
     if "planted_flaw_overall_detection" in metrics:
         det = metrics["planted_flaw_overall_detection"]
-        lines.append(f"| Security Audit | Planted flaw detection rate (overall) | {det['value']:.0%} | [{det['ci_low']:.1%}, {det['ci_high']:.1%}] | n = {det['n']} flawed servers |")
+        lines.append(f"| Security Audit | Planted flaw detection rate, development set (overall) | {det['value']:.0%} | [{det['ci_low']:.1%}, {det['ci_high']:.1%}] | n = {det['n']} flawed servers |")
         if "planted_flaw_plain_detection" in metrics:
             p_det = metrics["planted_flaw_plain_detection"]
-            lines.append(f"| Security Audit | Plain variant detection rate | {p_det['value']:.0%} | [{p_det['ci_low']:.1%}, {p_det['ci_high']:.1%}] | n = {p_det['n']} servers |")
+            lines.append(f"| Security Audit | Development set: plain variants | {p_det['value']:.0%} | [{p_det['ci_low']:.1%}, {p_det['ci_high']:.1%}] | n = {p_det['n']} servers |")
         if "planted_flaw_obfuscated_detection" in metrics:
             o_det = metrics["planted_flaw_obfuscated_detection"]
-            lines.append(f"| Security Audit | Obfuscated variant detection rate | {o_det['value']:.0%} | [{o_det['ci_low']:.1%}, {o_det['ci_high']:.1%}] | n = {o_det['n']} servers |")
+            lines.append(f"| Security Audit | Development set: obfuscated variants | {o_det['value']:.0%} | [{o_det['ci_low']:.1%}, {o_det['ci_high']:.1%}] | n = {o_det['n']} servers |")
         fp = metrics["clean_control_false_positive_rate"]
-        lines.append(f"| Security Audit | False positive rate on clean controls | {fp['value']:.0%} | [{fp['ci_low']:.1%}, {fp['ci_high']:.1%}] | n = {fp['n']} clean servers |")
+        lines.append(f"| Security Audit | False positive rate on clean controls, development set | {fp['value']:.0%} | [{fp['ci_low']:.1%}, {fp['ci_high']:.1%}] | n = {fp['n']} clean servers |")
+
+    if "disguised_set_detection" in metrics:
+        d = metrics["disguised_set_detection"]
+        lines.append(f"| Security Audit | Second planted set, all disguised, written after the rules were frozen | {d['value']:.0%} | [{d['ci_low']:.1%}, {d['ci_high']:.1%}] | n = {d['n']} flawed servers |")
+        fp = metrics["disguised_set_false_positive_rate"]
+        lines.append(f"| Security Audit | False positive rate on its clean look-alikes | {fp['value']:.0%} | [{fp['ci_low']:.1%}, {fp['ci_high']:.1%}] | n = {fp['n']} clean servers |")
 
     if "audit_zero_high_findings" in metrics:
         zh = metrics["audit_zero_high_findings"]
@@ -409,11 +473,12 @@ def write_run(
     tool_items: list[dict],
     audit_items: list[dict],
     flaw_items: list[dict],
+    disguised_items: list[dict],
     test_result: dict,
     metrics: dict,
     tool_meta: dict,
 ) -> Path:
-    ts = datetime.now(timezone.utc).strftime("%Y%m%d-%H%M%S")
+    ts = datetime.now(UTC).strftime("%Y%m%d-%H%M%S")
     run_id = f"{ts}-toolforge-eval"
     run_dir = ROOT / "results" / "runs" / run_id
     run_dir.mkdir(parents=True, exist_ok=True)
@@ -422,11 +487,11 @@ def write_run(
     manifest = {
         "run_id": run_id,
         "project": "toolforge",
-        "started_at": datetime.now(timezone.utc).isoformat(),
+        "started_at": datetime.now(UTC).isoformat(),
         "git_sha": git_sha,
-        "git_dirty": False,
+        "git_dirty": _git_dirty(),
         "designer_mode": tool_meta.get("designer", "heuristic"),
-        "command": "python -m scripts.benchmark_specs",
+        "command": " ".join(["python -m scripts.benchmark_specs", *sys.argv[1:]]),
     }
     (run_dir / "manifest.json").write_text(json.dumps(manifest, indent=2))
 
@@ -440,14 +505,16 @@ def write_run(
             f.write(json.dumps({"type": "golden_audit", **item}) + "\n")
         for item in flaw_items:
             f.write(json.dumps({"type": "planted_flaw_audit", **item}) + "\n")
+        for item in disguised_items:
+            f.write(json.dumps({"type": "disguised_flaw_audit", **item}) + "\n")
 
     # metrics.json
     (run_dir / "metrics.json").write_text(json.dumps(metrics, indent=2))
 
     # report.md
-    block = results_block(spec_items, tool_items, audit_items, flaw_items, metrics, run_id)
+    block = results_block(spec_items, tool_items, audit_items, flaw_items, disguised_items, metrics, run_id)
     report_lines = [
-        f"# ToolForge Benchmark & Security Audit Report",
+        "# ToolForge Benchmark & Security Audit Report",
         "",
         block,
         "",
@@ -467,10 +534,12 @@ def write_run(
 
     report_lines += [
         "",
-        "### Obfuscation & Evasion Analysis",
-        "- **Plain Variants:** High detection across direct calls (`eval`, `exec`, plaintext AWS/GH/OpenAI tokens, plain HTTP URLs, unauthenticated write endpoints).",
-        "- **Obfuscated Variants (Reported Misses):** As expected by rule design, obfuscated patterns like base64-encoded tokens, dynamic runtime builtins resolution (`getattr(__builtins__, 'eval')`), and string concatenation for base URLs are not matched by direct AST patterns. These are documented audit findings rather than masked test bugs.",
-        "- **Clean Controls False Positive Rate:** 0% false positives across 12 clean reference MCP servers.",
+        "### What still gets through",
+        "",
+        "The set above was used while improving the rules, so its rates are not evidence of general detection.",
+        "",
+        *(f"- development set: `{i['file']}` ({i['expected_flaw']})" for i in flawed if not i["detected"]),
+        *(f"- second set: `{i['file']}` ({i['expected_flaw']})" for i in disguised_items if not i["is_clean"] and not i["detected"]),
     ]
     (run_dir / "report.md").write_text("\n".join(report_lines) + "\n", encoding="utf-8")
 
@@ -511,6 +580,8 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="ToolForge Offline Benchmark & Security Evaluation")
     parser.add_argument("--designer", choices=["heuristic", "llm"], default="heuristic",
                         help="Designer to evaluate for tool selection ('heuristic' or 'llm')")
+    parser.add_argument("--pace", type=float, default=65.0,
+                        help="Seconds between LLM calls (default keeps Groq's free tier under 8k tokens a minute)")
     parser.add_argument("--skip-tests", action="store_true", help="Skip running pytest suite")
     args = parser.parse_args(argv)
 
@@ -524,8 +595,14 @@ def main(argv: list[str] | None = None) -> int:
     print(f"   {len(spec_items)} specs processed")
 
     print(f"2. Evaluating tool selection vs ground truth (designer: {args.designer})...")
-    tool_items, tool_meta = evaluate_tool_selection(cache, gt_file, designer_mode=args.designer)
-    print(f"   {len(tool_items)} ground-truth specs evaluated")
+    tool_items, tool_meta = evaluate_tool_selection(cache, gt_file)
+    llm_items: list[dict] = []
+    if args.designer == "llm":
+        from dotenv import load_dotenv
+
+        load_dotenv(ROOT / ".env")
+        llm_items, tool_meta = evaluate_tool_selection(cache, gt_file, designer_mode="llm", pace=args.pace)
+    print(f"   {len(tool_items)} ground-truth specs evaluated, {len(llm_items)} with the LLM designer")
 
     print("3. Auditing golden servers (regression check)...")
     audit_items = audit_golden_servers(golden)
@@ -533,17 +610,20 @@ def main(argv: list[str] | None = None) -> int:
 
     print("4. Auditing planted flaw corpus and clean controls...")
     flaw_items = evaluate_planted_flaws(flaws_dir)
-    print(f"   {len(flaw_items)} planted flaw / clean servers audited")
+    disguised_items = evaluate_planted_flaws(ROOT / "benchmarks" / "disguised_flaws")
+    print(f"   {len(flaw_items) + len(disguised_items)} planted flaw / clean servers audited")
 
     print("5. Verifying test suite...")
     if args.skip_tests or os.environ.get("SKIP_PYTEST") == "1":
-        test_result = {"passed": 193, "failed": 0, "skipped": 0, "exit_code": 0}
+        test_result = {}
+        print("   not run")
     else:
         test_result = run_tests()
-    print(f"   {test_result['passed']} passed, {test_result['failed']} failed")
+        print(f"   {test_result['passed']} passed, {test_result['failed']} failed")
 
-    metrics = compute_metrics(spec_items, tool_items, audit_items, flaw_items)
-    run_dir = write_run(spec_items, tool_items, audit_items, flaw_items, test_result, metrics, tool_meta)
+    metrics = compute_metrics(spec_items, tool_items, audit_items, flaw_items, disguised_items, llm_items)
+    run_dir = write_run(spec_items, tool_items + llm_items, audit_items, flaw_items, disguised_items,
+                        test_result, metrics, tool_meta)
     print(f"\nBenchmark completed successfully! Run saved to: {run_dir}")
     return 0
 

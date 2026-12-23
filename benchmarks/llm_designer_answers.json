@@ -1,0 +1,212 @@
+{
+  "openai/gpt-oss-120b|petstore3|0": {
+    "model": "openai/gpt-oss-120b",
+    "tools": [
+      "addPet",
+      "updatePet",
+      "findPetsByStatus",
+      "findPetsByTags",
+      "getPetById",
+      "deletePet",
+      "placeOrder",
+      "getOrderById"
+    ],
+    "error": null
+  },
+  "openai/gpt-oss-120b|petstore3|1": {
+    "model": "openai/gpt-oss-120b",
+    "tools": [
+      "addPet",
+      "getPetById",
+      "findPetsByStatus",
+      "updatePetWithForm",
+      "deletePet",
+      "placeOrder",
+      "getInventory",
+      "loginUser"
+    ],
+    "error": null
+  },
+  "openai/gpt-oss-120b|petstore3|2": {
+    "model": "openai/gpt-oss-120b",
+    "tools": [
+      "addPet",
+      "getPetById",
+      "findPetsByStatus",
+      "deletePet",
+      "placeOrder",
+      "getOrderById",
+      "getInventory",
+      "loginUser"
+    ],
+    "error": null
+  },
+  "openai/gpt-oss-120b|tvmaze|0": {
+    "model": "openai/gpt-oss-120b",
+    "tools": [
+      "get_user_follows_shows",
+      "put_user_follows_shows_show_id",
+      "delete_user_follows_shows_show_id",
+      "get_user_episodes",
+      "put_user_episodes_episode_id",
+      "delete_user_episodes_episode_id",
+      "put_user_votes_episodes_episode_id",
+      "get_user_tags"
+    ],
+    "error": null
+  },
+  "openai/gpt-oss-120b|tvmaze|1": {
+    "model": "openai/gpt-oss-120b",
+    "tools": [
+      "get_user_episodes",
+      "put_user_episodes_episode_id",
+      "delete_user_episodes_episode_id",
+      "get_user_follows_shows",
+      "put_user_follows_shows_show_id",
+      "delete_user_follows_shows_show_id",
+      "get_user_votes_shows",
+      "put_user_votes_shows_show_id"
+    ],
+    "error": null
+  },
+  "openai/gpt-oss-120b|tvmaze|2": {
+    "model": "openai/gpt-oss-120b",
+    "tools": [
+      "put_user_episodes_episode_id",
+      "get_user_episodes",
+      "put_user_follows_shows_show_id",
+      "get_user_follows_shows",
+      "put_user_tags_tag_id_shows_show_id",
+      "get_user_tags",
+      "put_user_votes_shows_show_id",
+      "get_user_votes_shows"
+    ],
+    "error": null
+  },
+  "openai/gpt-oss-120b|circleci|0": {
+    "model": "openai/gpt-oss-120b",
+    "tools": [
+      "get_me",
+      "get_recent_builds",
+      "post_project_username_project",
+      "get_project_username_project_build_num",
+      "post_project_username_project_build_num_cancel",
+      "get_project_username_project_envvar",
+      "post_project_username_project_envvar",
+      "post_project_username_project_checkout_key"
+    ],
+    "error": null
+  },
+  "openai/gpt-oss-120b|circleci|1": {
+    "model": "openai/gpt-oss-120b",
+    "tools": [
+      "get_me",
+      "get_project_username_project",
+      "post_project_username_project",
+      "get_project_username_project_build_num",
+      "post_project_username_project_build_num_cancel",
+      "post_project_username_project_build_num_retry",
+      "get_project_username_project_envvar",
+      "post_project_username_project_envvar"
+    ],
+    "error": null
+  },
+  "openai/gpt-oss-120b|circleci|2": {
+    "model": "openai/gpt-oss-120b",
+    "tools": [
+      "get_me",
+      "get_recent_builds",
+      "get_project_username_project",
+      "post_project_username_project",
+      "post_project_username_project_build_num_cancel",
+      "post_project_username_project_build_num_retry",
+      "get_project_username_project_build_num_artifacts",
+      "get_project_username_project_envvar"
+    ],
+    "error": null
+  },
+  "openai/gpt-oss-120b|listennotes|0": {
+    "model": "openai/gpt-oss-120b",
+    "tools": [
+      "search",
+      "getPodcastById",
+      "getEpisodeById",
+      "getBestPodcasts",
+      "getRelatedSearches",
+      "getGenres",
+      "getLanguages",
+      "justListen"
+    ],
+    "error": null
+  },
+  "openai/gpt-oss-120b|listennotes|1": {
+    "model": "openai/gpt-oss-120b",
+    "tools": [
+      "search",
+      "getPodcastById",
+      "getEpisodeById",
+      "getBestPodcasts",
+      "getGenres",
+      "getLanguages",
+      "getRelatedSearches",
+      "getTrendingSearches"
+    ],
+    "error": null
+  },
+  "openai/gpt-oss-120b|listennotes|2": {
+    "model": "openai/gpt-oss-120b",
+    "tools": [
+      "search",
+      "getBestPodcasts",
+      "getPodcastById",
+      "getEpisodeById",
+      "getGenres",
+      "getLanguages",
+      "getRelatedSearches",
+      "getEpisodeRecommendations"
+    ],
+    "error": null
+  },
+  "openai/gpt-oss-120b|spotify|0": {
+    "model": "openai/gpt-oss-120b",
+    "tools": [
+      "search",
+      "get-track",
+      "get-recommendations",
+      "start-a-users-playback",
+      "pause-a-users-playback",
+      "get-current-users-profile",
+      "create-playlist",
+      "add-tracks-to-playlist"
+    ],
+    "error": null
+  },
+  "openai/gpt-oss-120b|spotify|1": {
+    "model": "openai/gpt-oss-120b",
+    "tools": [
+      "search",
+      "get-track",
+      "get-an-album",
+      "get-recommendations",
+      "get-current-users-profile",
+      "start-a-users-playback",
+      "pause-a-users-playback",
+      "add-tracks-to-playlist"
+    ],
+    "error": null
+  },
+  "openai/gpt-oss-120b|spotify|2": {
+    "model": "openai/gpt-oss-120b",
+    "tools": [
+      "search",
+      "get-track",
+      "get-an-album",
+      "get-an-artist",
+      "start-a-users-playback",
+      "pause-a-users-playback",
+      "create-playlist",
+      "add-tracks-to-playlist"
+    ],
+    "error": null
+  }
+}
