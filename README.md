@@ -1,5 +1,28 @@
-# ToolForge
+<!-- readme-refresh 2026-11 -->
+<div align="center">
 
+# 🛠️ ToolForge
+
+**Agents that turn an OpenAPI spec into a tested, security-audited MCP server**
+
+<img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" /> <img src="https://img.shields.io/badge/LangGraph-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white" alt="LangGraph" /> <img src="https://img.shields.io/badge/MCP-0B1628?style=for-the-badge" alt="MCP" /> <img src="https://img.shields.io/badge/Groq-F55036?style=for-the-badge" alt="Groq" /> <img src="https://img.shields.io/badge/Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Gemini" /> <img src="https://img.shields.io/badge/Claude-D97757?style=for-the-badge&logo=anthropic&logoColor=white" alt="Claude" />
+
+</div>
+
+## Problem statement
+
+AI agents need tools, and MCP is becoming the standard way to give them tools. But thousands of APIs have no
+MCP server, and writing one by hand for each API is slow, repetitive and easy to get wrong (missing inputs,
+unsafe operations).
+
+## ✨ Highlights
+
+- A LangGraph state machine: an LLM designs the tools and a human approves the plan
+- A tester agent calls the live API with every tool; design problems loop back to the designer
+- Every build ends with a security audit and a scorecard
+- PokéAPI: 8/8 live tests and 97/100 security
+
+<!-- body -->
 **Agents that turn any OpenAPI spec into a working, live-tested, security-audited MCP server.**
 
 Thousands of APIs have no MCP server, and writing one by hand is repetitive. ToolForge
@@ -52,9 +75,12 @@ Full numbers: `results/runs/20261223-052457-toolforge-eval/report.md` and `metri
 
 | API | Endpoints | Tools | Live tests passed | Security | Notes |
 |---|---|---|---|---|---|
-| [Swagger Petstore](examples/petstore/SCORECARD.md) | 19 | 8 | 6/8 | 84/100 | Round 1 found 2 design bugs; the redesign fixed both. The 2 failures are the sandbox's `HTTP 500`s. |
-| [PokéAPI](examples/pokeapi/SCORECARD.md) | 102 | 8 | 8/8 | 100/100 | Large spec: endpoint list compacted to fit the free-tier context budget. |
-| [xkcd](examples/xkcd/SCORECARD.md) | 2 | 2 | 2/2 | 90/100 | Audit flags the spec's plain-`http://` base URL. |
+| [Swagger Petstore](examples/petstore/SCORECARD.md) | 19 | 8 | 6/8 | 81/100 | Round 1 found 2 design bugs; the redesign fixed both. The 2 failures are the sandbox's `HTTP 500`s. |
+| [PokéAPI](examples/pokeapi/SCORECARD.md) | 102 | 8 | 8/8 | 97/100 | Large spec: endpoint list compacted to fit the free-tier context budget. |
+| [xkcd](examples/xkcd/SCORECARD.md) | 2 | 2 | 2/2 | 87/100 | Audit flags the spec's plain-`http://` base URL. |
+
+Security scores were re-measured on 23 December 2026 with the current auditor, which also reports
+that the generated servers follow redirects. The linked scorecards show the original runs (84, 100 and 90).
 
 ## How it works
 
@@ -162,3 +188,15 @@ example server's security score drops below 80. It also runs `ruff` and `mypy` (
 ## Licence
 
 [MIT](LICENSE). The cached specs in `benchmarks/spec_cache/` belong to their providers.
+
+## Tech stack
+
+Python, LangGraph, Model Context Protocol (MCP), Groq, Gemini, OpenAPI, httpx, pytest; web UI for approving
+plans and reading scorecards.
+
+
+---
+
+<div align="center"><sub>Built by <a href="https://github.com/Mokshitsharma">Mokshit Sharma</a> · <a href="https://mokshitsharma27.vercel.app/">Portfolio</a> · <a href="https://www.linkedin.com/in/mokshit-sharma-75b5ab305">LinkedIn</a></sub></div>
+
+<!-- 8-layer -->

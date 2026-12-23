@@ -32,3 +32,6 @@ build/
 *.zip
 .idea/
 .vscode/
+
+# private working notes
+brain/
