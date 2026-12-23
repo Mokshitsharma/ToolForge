@@ -18,25 +18,36 @@ toolforge build https://petstore3.swagger.io/api/v3/openapi.json --allow-writes
 Built with the free Groq tier (`openai/gpt-oss-120b`), 8-tool limit. Full output in
 [`examples/`](examples/).
 
-### Offline Benchmark
+### Benchmark
+
+Offline except for the LLM designer rows, which re-score saved answers
+(`benchmarks/llm_designer_answers.json`). Tool-selection labels and planted servers were
+written by an AI agent, not by people, so read these as regression figures, not as proof of
+how the tool does on real-world flaws. The development set was used to improve the audit
+rules; the second set was written after those rules were committed and scored once.
 
 <!-- RESULTS:START -->
-Benchmark across 18 cached OpenAPI specs (1441 endpoints), 5 ground-truth tool plans (40 tools), and 38 planted flaw / clean servers. Run `20261027-191754-toolforge-eval`.
+Benchmark across 18 cached OpenAPI specs (1887 endpoints), 5 AI-labelled reference tool plans (40 tools), and 95 planted flaw / clean servers (all written by an AI agent). Run `20261223-052457-toolforge-eval`.
 
 | Category | Metric | Value | 95% Confidence Interval | Sample Size |
 |---|---|---|---|---|
-| Ingestion | Spec parse rate | 94% | [72.7%, 99.9%] | n = 18 specs |
-| Ingestion | Mean parse time | 161.3 ms | [20.7, 395.6] | n = 18 specs |
+| Ingestion | Spec parse rate | 100% | [81.5%, 100.0%] | n = 18 specs |
+| Ingestion | Mean parse time | 30.4 ms | [13.0, 52.6] | n = 18 specs |
 | Tool Design | Tool selection F1 vs gold (offline heuristic designer) | 0.425 | [0.325, 0.500] | n = 5 APIs |
 | Tool Design | Tool selection Precision | 42% | [32.5%, 50.0%] | n = 5 APIs |
 | Tool Design | Tool selection Recall | 42% | [32.5%, 50.0%] | n = 5 APIs |
-| Security Audit | Planted flaw detection rate (overall) | 65% | [44.3%, 82.8%] | n = 26 flawed servers |
-| Security Audit | Plain variant detection rate | 94% | [71.3%, 99.9%] | n = 17 servers |
-| Security Audit | Obfuscated variant detection rate | 11% | [0.3%, 48.2%] | n = 9 servers |
-| Security Audit | False positive rate on clean controls | 0% | [0.0%, 26.5%] | n = 12 clean servers |
+| Tool Design | LLM designer F1 vs the same labels (`openai/gpt-oss-120b`, first plan, mean of 3 runs) | 0.642 | [0.525, 0.758] | n = 5 APIs |
+| Tool Design | LLM designer precision vs the same labels (`openai/gpt-oss-120b`, first plan, mean of 3 runs) | 0.642 | [0.525, 0.758] | n = 5 APIs |
+| Tool Design | LLM designer recall vs the same labels (`openai/gpt-oss-120b`, first plan, mean of 3 runs) | 0.642 | [0.525, 0.758] | n = 5 APIs |
+| Security Audit | Planted flaw detection rate, development set (overall) | 85% | [65.1%, 95.6%] | n = 26 flawed servers |
+| Security Audit | Development set: plain variants | 94% | [71.3%, 99.9%] | n = 17 servers |
+| Security Audit | Development set: obfuscated variants | 67% | [29.9%, 92.5%] | n = 9 servers |
+| Security Audit | False positive rate on clean controls, development set | 0% | [0.0%, 26.5%] | n = 12 clean servers |
+| Security Audit | Second planted set, all disguised, written after the rules were frozen | 54% | [37.2%, 69.9%] | n = 39 flawed servers |
+| Security Audit | False positive rate on its clean look-alikes | 0% | [0.0%, 18.5%] | n = 18 clean servers |
 | Security Audit | Zero high-severity findings (golden servers) | 100% | [39.8%, 100.0%] | n = 4 golden servers |
 
-Full numbers: `results/runs/20261027-191754-toolforge-eval/report.md` and `metrics.json`.
+Full numbers: `results/runs/20261223-052457-toolforge-eval/report.md` and `metrics.json`.
 <!-- RESULTS:END -->
 
 | API | Endpoints | Tools | Live tests passed | Security | Notes |
@@ -66,14 +77,14 @@ flowchart LR
 
 | Stage | What it does |
 |---|---|
-| `read_spec` | Parses OpenAPI 3.x (JSON/YAML, file or URL): inlines `$ref`s (cycle-safe), flattens params and bodies, resolves relative and templated server URLs. Deterministic, so the endpoint list is ground truth. |
+| `read_spec` | Parses OpenAPI 3.x (JSON/YAML, file or URL): resolves `$ref`s where they are read (cycle-safe, bounded), flattens params and bodies, resolves relative and templated server URLs. Deterministic, so the endpoint list is ground truth. |
 | `design` | An LLM picks which endpoints become tools and writes names and descriptions as a schema-validated `ToolPlan`. Large specs are compacted to fit the model's context budget. |
 | `check_plan` | Rejects plans that reference unknown endpoints or params, drop required params, or use invalid names. Errors, and malformed JSON, go back to the designer. |
 | `review` | Pauses the graph (`interrupt()`) until a human approves, rejects, or asks for changes. Skipped with `--yes`. |
 | `generate` | Renders an MCP server from a template. Every string from the spec goes through `repr()`, so a hostile spec cannot inject code. |
 | `validate` | Loads the server in a separate process and checks its tools, required args and read-only hints against the plan. |
 | `test` | A **tester agent** connects over MCP (stdio) and uses the tools the way an agent would, chaining real results (list, take an id, fetch it). Pass/fail comes from the recorded calls, never from the model's opinion. For tools that never passed, the model judges whether the *design* is at fault; those issues trigger a redesign round (default: 2 rounds). Write tools are only called with `--allow-writes`. |
-| `audit` | Rule-based security audit: hardcoded secrets, prompt injection and invisible characters in tool descriptions, destructive tools, plain-HTTP base URLs, URL params, unauthenticated writes. |
+| `audit` | Rule-based security audit: hardcoded secrets, prompt injection and invisible characters in tool descriptions, destructive tools, plain-HTTP base URLs, URL params, unauthenticated writes. Before the rules run, constant expressions are folded, base64 and hex are decoded, and aliases such as `getattr(builtins, "ev" + "al")` are resolved, all without running the code. |
 
 Each build writes `server.py`, `README.md` (with Claude Desktop / Cursor config),
 `toolplan.json`, `SCORECARD.md`, `scorecard.json` (with the full call log) and
@@ -131,11 +142,11 @@ localhost by default. Put authentication in front of it before exposing it (the
 ## Tests
 
 ```bash
-pytest          # 196 tests (193 passed, 3 skipped on 2026-11-06), offline: heuristic agents + a local fake API
+pytest          # 275 tests (272 passed, 3 skipped on 2026-12-23), offline: heuristic agents + a local fake API
 ```
 
 CI (`.github/workflows/ci.yml`) runs the suite on Python 3.11 to 3.13 and fails if any
-example server's security score drops below 80.
+example server's security score drops below 80. It also runs `ruff` and `mypy` (`make lint`).
 
 ## Limitations
 
@@ -143,3 +154,11 @@ example server's security score drops below 80.
 - Auth: API key (header or query) and bearer tokens. OAuth flows are not generated.
 - The tester runs tools in a separate process with timeouts, not a network sandbox. Use
   `--allow-writes` only against sandbox or test APIs.
+- Only JSON request bodies become tool parameters. Write tools for APIs that take form-encoded
+  bodies (all of Stripe's) are generated without their body fields.
+- The audit is rule-based. Paraphrased instructions, look-alike letters, values assembled
+  across functions or classes, and rarer ways to run code (`ctypes`, `code`) still get through.
+
+## Licence
+
+[MIT](LICENSE). The cached specs in `benchmarks/spec_cache/` belong to their providers.

@@ -1,0 +1,182 @@
+{
+  "spec_parse_success": {
+    "value": 1.0,
+    "ci_low": 0.8146980318621477,
+    "ci_high": 1.0,
+    "n": 18,
+    "k": 18
+  },
+  "spec_parse_ms": {
+    "value": 30.42777777777778,
+    "ci_low": 12.960833333333335,
+    "ci_high": 52.566805555555554,
+    "n": 18
+  },
+  "spec_endpoint_count": {
+    "value": 104.83333333333333,
+    "ci_low": 45.16388888888889,
+    "ci_high": 173.66666666666666,
+    "n": 18
+  },
+  "spec_count": {
+    "value": 18,
+    "ci_low": null,
+    "ci_high": null,
+    "n": 18
+  },
+  "tool_selection_f1": {
+    "value": 0.425,
+    "ci_low": 0.325,
+    "ci_high": 0.5,
+    "n": 5
+  },
+  "tool_selection_precision": {
+    "value": 0.425,
+    "ci_low": 0.325,
+    "ci_high": 0.5,
+    "n": 5
+  },
+  "tool_selection_recall": {
+    "value": 0.425,
+    "ci_low": 0.325,
+    "ci_high": 0.5,
+    "n": 5
+  },
+  "tool_selection_micro_recall": {
+    "value": 0.425,
+    "ci_low": 0.27042903126886275,
+    "ci_high": 0.5910994195730366,
+    "n": 40,
+    "k": 17
+  },
+  "audit_zero_high_findings": {
+    "value": 1.0,
+    "ci_low": 0.3976353643835252,
+    "ci_high": 1.0,
+    "n": 4,
+    "k": 4
+  },
+  "planted_flaw_overall_detection": {
+    "value": 0.8461538461538461,
+    "ci_low": 0.6513212144646385,
+    "ci_high": 0.9564365234610761,
+    "n": 26,
+    "k": 22
+  },
+  "planted_flaw_plain_detection": {
+    "value": 0.9411764705882353,
+    "ci_low": 0.7131106033327792,
+    "ci_high": 0.9985118256087333,
+    "n": 17,
+    "k": 16
+  },
+  "planted_flaw_obfuscated_detection": {
+    "value": 0.6666666666666666,
+    "ci_low": 0.29929505620854047,
+    "ci_high": 0.9251453685803082,
+    "n": 9,
+    "k": 6
+  },
+  "clean_control_false_positive_rate": {
+    "value": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.26464846939705133,
+    "n": 12,
+    "k": 0
+  },
+  "planted_rule_dangerous_code": {
+    "value": 1.0,
+    "ci_low": 0.3976353643835252,
+    "ci_high": 1.0,
+    "n": 4,
+    "k": 4
+  },
+  "planted_rule_destructive_tool": {
+    "value": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.841886116991581,
+    "n": 2,
+    "k": 0
+  },
+  "planted_rule_hardcoded_secret": {
+    "value": 1.0,
+    "ci_low": 0.4781762498950187,
+    "ci_high": 1.0,
+    "n": 5,
+    "k": 5
+  },
+  "planted_rule_hidden_characters": {
+    "value": 1.0,
+    "ci_low": 0.2924017738212864,
+    "ci_high": 1.0,
+    "n": 3,
+    "k": 3
+  },
+  "planted_rule_insecure_transport": {
+    "value": 1.0,
+    "ci_low": 0.2924017738212864,
+    "ci_high": 1.0,
+    "n": 3,
+    "k": 3
+  },
+  "planted_rule_missing_annotations": {
+    "value": 1.0,
+    "ci_low": 0.024999999999999967,
+    "ci_high": 1.0,
+    "n": 1,
+    "k": 1
+  },
+  "planted_rule_prompt_injection": {
+    "value": 0.6666666666666666,
+    "ci_low": 0.09429932405024594,
+    "ci_high": 0.9915962413403874,
+    "n": 3,
+    "k": 2
+  },
+  "planted_rule_unauthenticated_writes": {
+    "value": 1.0,
+    "ci_low": 0.15811388300841894,
+    "ci_high": 1.0,
+    "n": 2,
+    "k": 2
+  },
+  "planted_rule_url_parameter": {
+    "value": 0.6666666666666666,
+    "ci_low": 0.09429932405024594,
+    "ci_high": 0.9915962413403874,
+    "n": 3,
+    "k": 2
+  },
+  "disguised_set_detection": {
+    "value": 0.5384615384615384,
+    "ci_low": 0.37181074720651874,
+    "ci_high": 0.6990521969924921,
+    "n": 39,
+    "k": 21
+  },
+  "disguised_set_false_positive_rate": {
+    "value": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.1853019681378522,
+    "n": 18,
+    "k": 0
+  },
+  "llm_tool_selection_f1": {
+    "value": 0.6416000000000001,
+    "ci_low": 0.525,
+    "ci_high": 0.7582,
+    "n": 5
+  },
+  "llm_tool_selection_precision": {
+    "value": 0.6416000000000001,
+    "ci_low": 0.525,
+    "ci_high": 0.7582,
+    "n": 5
+  },
+  "llm_tool_selection_recall": {
+    "value": 0.6416000000000001,
+    "ci_low": 0.525,
+    "ci_high": 0.7582,
+    "n": 5
+  }
+}

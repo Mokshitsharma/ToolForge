@@ -1,0 +1,9 @@
+{
+  "run_id": "20261223-052457-toolforge-eval",
+  "project": "toolforge",
+  "started_at": "2026-12-23T05:24:57.468193+00:00",
+  "git_sha": "0e32e8e1eb5bb7a475501068f3136f3e37f15044",
+  "git_dirty": true,
+  "designer_mode": "llm",
+  "command": "python -m scripts.benchmark_specs --designer llm --skip-tests"
+}
