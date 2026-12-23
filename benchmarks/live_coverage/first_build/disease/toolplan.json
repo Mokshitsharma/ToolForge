@@ -1,0 +1,66 @@
+{
+  "server_name": "disease_sh",
+  "summary": "Provides COVID-19 and influenza statistics, historical data, vaccine coverage, mobility, and variant information for global, country, state, and regional queries.",
+  "tools": [
+    {
+      "name": "fetch_global_covid_stats",
+      "op_key": "get_v3_covid_19_all",
+      "description": "Fetches worldwide COVID-19 totals (cases, deaths, recovered, etc.) for today, yesterday and two days ago.",
+      "params": []
+    },
+    {
+      "name": "fetch_country_covid_stats",
+      "op_key": "get_v3_covid_19_countries_country",
+      "description": "Retrieves COVID-19 totals for a specific country identified by name, ISO2, ISO3, or ID.",
+      "params": [
+        "country"
+      ]
+    },
+    {
+      "name": "fetch_us_state_covid_stats",
+      "op_key": "get_v3_covid_19_states_states",
+      "description": "Gets COVID-19 totals for one or more US states; provide state names separated by commas.",
+      "params": [
+        "states"
+      ]
+    },
+    {
+      "name": "fetch_country_covid_history",
+      "op_key": "get_v3_covid_19_historical_country",
+      "description": "Provides time series COVID-19 data for a given country, including daily cases, deaths, and recoveries.",
+      "params": [
+        "country"
+      ]
+    },
+    {
+      "name": "fetch_country_vaccine_coverage",
+      "op_key": "get_v3_covid_19_vaccine_coverage_countries_country",
+      "description": "Returns the total COVID-19 vaccine doses administered for a specified country, with optional timeline data.",
+      "params": [
+        "country"
+      ]
+    },
+    {
+      "name": "fetch_country_apple_mobility",
+      "op_key": "get_v3_covid_19_apple_countries_country",
+      "description": "Obtains Apple mobility data for a country, indicating changes in driving, walking, and transit trends.",
+      "params": [
+        "country"
+      ]
+    },
+    {
+      "name": "fetch_country_variant_data",
+      "op_key": "get_v3_covid_19_variants_countries_country",
+      "description": "Fetches ECDC-reported COVID-19 variant data for a specific country.",
+      "params": [
+        "country"
+      ]
+    },
+    {
+      "name": "fetch_global_vaccine_coverage",
+      "op_key": "get_v3_covid_19_vaccine_coverage",
+      "description": "Gets global cumulative COVID-19 vaccine dose counts, optionally as a full timeline.",
+      "params": []
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "server_name": "apis_guru",
+  "summary": "Access the APIs.guru catalogue to discover providers, list APIs, and retrieve OpenAPI specifications.",
+  "tools": [
+    {
+      "name": "list_apis",
+      "op_key": "listAPIs",
+      "description": "Return the full list of APIs available in the APIs.guru catalogue. Use when you need to browse or search across all APIs.",
+      "params": []
+    },
+    {
+      "name": "get_metrics",
+      "op_key": "getMetrics",
+      "description": "Fetch basic usage metrics for the APIs.guru service, such as total APIs and providers. Use for monitoring or reporting purposes.",
+      "params": []
+    },
+    {
+      "name": "list_providers",
+      "op_key": "getProviders",
+      "description": "Retrieve a list of all providers in the catalogue. Use to let a user choose a provider before fetching its APIs.",
+      "params": []
+    },
+    {
+      "name": "get_provider_apis",
+      "op_key": "getProvider",
+      "description": "List all APIs offered by a specific provider. Requires the provider name as a path parameter.",
+      "params": [
+        "provider"
+      ]
+    },
+    {
+      "name": "list_services",
+      "op_key": "getServices",
+      "description": "List all service names for a given provider, useful before requesting a service‑specific API spec.",
+      "params": [
+        "provider"
+      ]
+    },
+    {
+      "name": "get_api_spec",
+      "op_key": "getAPI",
+      "description": "Retrieve the OpenAPI specification JSON for a particular API from a provider. Requires provider and api identifiers.",
+      "params": [
+        "provider",
+        "api"
+      ]
+    },
+    {
+      "name": "get_service_api_spec",
+      "op_key": "getServiceAPI",
+      "description": "Retrieve the OpenAPI spec for a specific service version of an API. Requires provider, service, and api identifiers.",
+      "params": [
+        "provider",
+        "service",
+        "api"
+      ]
+    }
+  ]
+}

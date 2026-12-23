@@ -1,0 +1,63 @@
+{
+  "server_name": "tvmaze_user",
+  "summary": "Allows an agent to manage a premium TVmaze user's watch history, follows, tags, and votes.",
+  "tools": [
+    {
+      "name": "start_authentication",
+      "op_key": "post_auth_start",
+      "description": "Initiates an authentication request for the user. Optionally send an email or email confirmation link. No data is changed on the account.",
+      "params": []
+    },
+    {
+      "name": "mark_episode",
+      "op_key": "put_user_episodes_episode_id",
+      "description": "Marks a specific episode as watched, acquired, or skipped for the authenticated user. Use the episode_id path parameter; optional fields like type and marked_at can be provided in the request body.",
+      "params": [
+        "episode_id"
+      ]
+    },
+    {
+      "name": "list_marked_episodes",
+      "op_key": "get_user_episodes",
+      "description": "Retrieves the list of episodes the user has marked (watched, acquired, or skipped). Returns episode entries; no parameters needed.",
+      "params": []
+    },
+    {
+      "name": "follow_show",
+      "op_key": "put_user_follows_shows_show_id",
+      "description": "Adds the specified show to the user's followed shows. Provide the show_id path parameter.",
+      "params": [
+        "show_id"
+      ]
+    },
+    {
+      "name": "list_followed_shows",
+      "op_key": "get_user_follows_shows",
+      "description": "Lists all shows the user is currently following. No parameters needed.",
+      "params": []
+    },
+    {
+      "name": "tag_show",
+      "op_key": "put_user_tags_tag_id_shows_show_id",
+      "description": "Assigns an existing tag to a show for the user. Requires both tag_id and show_id path parameters.",
+      "params": [
+        "tag_id",
+        "show_id"
+      ]
+    },
+    {
+      "name": "list_tags",
+      "op_key": "get_user_tags",
+      "description": "Returns all tags created by the user.",
+      "params": []
+    },
+    {
+      "name": "vote_episode",
+      "op_key": "put_user_votes_episodes_episode_id",
+      "description": "Records a vote for a specific episode on behalf of the user. Requires episode_id; optional vote value and timestamp can be sent in the body.",
+      "params": [
+        "episode_id"
+      ]
+    }
+  ]
+}

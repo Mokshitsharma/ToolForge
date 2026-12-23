@@ -1,0 +1,54 @@
+{
+  "server_name": "spaceflight_news",
+  "summary": "Provides access to Spaceflight News articles, blogs, reports and API information.",
+  "tools": [
+    {
+      "name": "list_articles",
+      "op_key": "articles_list",
+      "description": "Searches for spaceflight news articles. Use optional filters like search terms, date ranges, or featured flag. Returns paginated results (default 10 per page, use limit and offset up to 10,000).",
+      "params": []
+    },
+    {
+      "name": "get_article",
+      "op_key": "articles_retrieve",
+      "description": "Retrieves a single article by its integer ID.",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "name": "list_blogs",
+      "op_key": "blogs_list",
+      "description": "Lists blog posts about spaceflight. Supports optional filters similar to articles and pagination via limit and offset.",
+      "params": []
+    },
+    {
+      "name": "get_blog",
+      "op_key": "blogs_retrieve",
+      "description": "Fetches a specific blog post given its integer ID.",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "name": "get_info",
+      "op_key": "info_retrieve",
+      "description": "Gets basic API information such as version and endpoint overview. No parameters needed.",
+      "params": []
+    },
+    {
+      "name": "list_reports",
+      "op_key": "reports_list",
+      "description": "Lists reports (e.g., launch reports). Supports optional search filters and pagination with limit and offset.",
+      "params": []
+    },
+    {
+      "name": "get_report",
+      "op_key": "reports_retrieve",
+      "description": "Retrieves a specific report by its integer ID.",
+      "params": [
+        "id"
+      ]
+    }
+  ]
+}

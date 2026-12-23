@@ -1,0 +1,118 @@
+{
+  "written": "2026-12-23, before the first live run",
+  "how_to_read": "One case per read-only tool. `expect` lists regular expressions that must all match the tool's answer. `$from` takes a value from the answer of an earlier tool of the same server; `$http` looks an id up outside the server, only where no tool of the server lists such ids.",
+  "apis": {
+    "jikan": {
+      "spec": "https://raw.githubusercontent.com/jikan-me/jikan-rest/master/storage/api-docs/api-docs.json",
+      "cases": {
+        "search_anime": {"args": {}, "expect": ["\"mal_id\"", "\"title\""]},
+        "get_anime_full": {"args": {"id": 1}, "expect": ["Cowboy Bebop", "\"synopsis\""]},
+        "get_random_anime": {"args": {}, "expect": ["\"mal_id\"", "\"title\""]},
+        "get_top_anime": {"args": {}, "expect": ["\"mal_id\"", "\"rank\""]},
+        "get_user_profile": {"args": {"username": "Nekomata1037"}, "expect": ["(?i)nekomata1037", "\"joined\""]},
+        "get_user_animelist": {"args": {"username": "Nekomata1037"}, "expect": ["\"anime\"", "\"title\""]},
+        "get_schedule": {"args": {}, "expect": ["\"mal_id\"", "\"broadcast\""]},
+        "watch_recent_episodes": {"args": {}, "expect": ["\"episodes\"", "\"title\""]}
+      }
+    },
+    "frankfurter": {
+      "spec": "https://api.frankfurter.dev/v1/openapi.json",
+      "cases": {
+        "get_latest_rates": {"args": {}, "expect": ["\"base\": ?\"EUR\"", "\"USD\": ?[0-9.]+"]},
+        "get_historical_rates": {"args": {"date": "2024-01-15"}, "expect": ["2024-01-15", "\"USD\": ?[0-9.]+"]},
+        "get_rate_period": {"args": {"start_date": "2024-01-15", "end_date": "2024-01-19"}, "expect": ["2024-01-16", "2024-01-19", "\"USD\": ?[0-9.]+"]},
+        "list_currencies": {"args": {}, "expect": ["\"INR\": ?\"Indian Rupee\""]}
+      }
+    },
+    "spaceflight": {
+      "spec": "https://api.spaceflightnewsapi.net/v4/schema/?format=json",
+      "cases": {
+        "list_articles": {"args": {}, "expect": ["\"results\"", "\"news_site\""]},
+        "get_article": {"args": {"id": {"$from": "list_articles", "regex": "\"id\": ?(\\d+)", "type": "int"}}, "expect": ["\"title\"", "\"news_site\""]},
+        "list_blogs": {"args": {}, "expect": ["\"results\"", "\"news_site\""]},
+        "get_blog": {"args": {"id": {"$from": "list_blogs", "regex": "\"id\": ?(\\d+)", "type": "int"}}, "expect": ["\"title\"", "\"news_site\""]},
+        "get_info": {"args": {}, "expect": ["\"version\""]},
+        "list_reports": {"args": {}, "expect": ["\"results\"", "\"news_site\""]},
+        "get_report": {"args": {"id": {"$from": "list_reports", "regex": "\"id\": ?(\\d+)", "type": "int"}}, "expect": ["\"title\"", "\"news_site\""]}
+      }
+    },
+    "tvmaze": {
+      "spec": "https://api.apis.guru/v2/specs/tvmaze.com/1.0/openapi.json",
+      "cases": {
+        "list_marked_episodes": {"args": {}, "expect": ["\"episode_id\""]},
+        "list_followed_shows": {"args": {}, "expect": ["\"show_id\""]},
+        "list_tags": {"args": {}, "expect": ["\"name\""]}
+      }
+    },
+    "exchangerate": {
+      "spec": "https://api.apis.guru/v2/specs/exchangerate-api.com/4/openapi.json",
+      "cases": {
+        "get_latest_rates": {"args": {"base_currency": "USD"}, "expect": ["\"base\": ?\"USD\"", "\"INR\": ?[0-9.]+"]}
+      }
+    },
+    "apisguru": {
+      "spec": "https://api.apis.guru/v2/specs/apis.guru/2.2.0/openapi.json",
+      "cases": {
+        "list_apis": {"args": {}, "expect": ["\"preferred\"", "\"versions\""]},
+        "get_metrics": {"args": {}, "expect": ["\"numAPIs\": ?\\d+"]},
+        "list_providers": {"args": {}, "expect": ["googleapis\\.com|adyen\\.com"]},
+        "get_provider_apis": {"args": {"provider": "xkcd.com"}, "expect": ["xkcd", "\"versions\"|swaggerUrl"]},
+        "list_services": {"args": {"provider": "googleapis.com"}, "expect": ["youtube|calendar|abusiveexperiencereport"]},
+        "get_api_spec": {"args": {"provider": "xkcd.com", "api": "1.0.0"}, "expect": ["xkcd", "swaggerUrl|\"openapi\""]},
+        "get_service_api_spec": {"args": {"provider": "googleapis.com", "service": "youtube", "api": "v3"}, "expect": ["(?i)youtube", "swaggerUrl|\"openapi\""]}
+      }
+    },
+    "disease": {
+      "spec": "https://disease.sh/apidocs/swagger_v3.json",
+      "cases": {
+        "fetch_global_covid_stats": {"args": {}, "expect": ["\"cases\": ?\\d+", "\"deaths\": ?\\d+"]},
+        "fetch_country_covid_stats": {"args": {"country": "India"}, "expect": ["\"country\": ?\"India\"", "\"cases\": ?\\d+"]},
+        "fetch_us_state_covid_stats": {"args": {"states": "California"}, "expect": ["\"state\": ?\"California\"", "\"cases\": ?\\d+"]},
+        "fetch_country_covid_history": {"args": {"country": "India"}, "expect": ["\"country\": ?\"India\"", "\"timeline\""]},
+        "fetch_country_vaccine_coverage": {"args": {"country": "India"}, "expect": ["\"country\": ?\"India\"", "\"timeline\""]},
+        "fetch_country_apple_mobility": {"args": {"country": "Germany"}, "expect": ["Germany", "driving"]},
+        "fetch_country_variant_data": {"args": {"country": "Germany"}, "expect": ["Germany", "variant"]},
+        "fetch_global_vaccine_coverage": {"args": {}, "expect": ["\\d+/\\d+/\\d+\"?: ?\\d+"]}
+      }
+    },
+    "weathergov": {
+      "spec": "https://api.weather.gov/openapi.json",
+      "cases": {
+        "get_point_info": {"args": {"latitude": 39.7456, "longitude": -97.0892}, "expect": ["\"gridId\": ?\"TOP\"", "\"gridX\": ?\\d+"]},
+        "get_gridpoint_forecast": {"args": {
+          "wfo": {"$from": "get_point_info", "regex": "\"gridId\": ?\"(\\w+)\"", "type": "str"},
+          "x": {"$from": "get_point_info", "regex": "\"gridX\": ?(\\d+)", "type": "int"},
+          "y": {"$from": "get_point_info", "regex": "\"gridY\": ?(\\d+)", "type": "int"}}, "expect": ["\"periods\"", "\"temperature\""]},
+        "get_active_alerts": {"args": {}, "expect": ["FeatureCollection", "\"severity\""]},
+        "get_zone_forecast": {"args": {"type": "forecast", "zone_id": "KSZ009"}, "expect": ["KSZ009", "\"periods\""]},
+        "get_latest_station_observation": {"args": {"station_id": "KTOP"}, "expect": ["KTOP", "\"temperature\""]},
+        "get_zone_observations": {"args": {"zone_id": "KSZ009"}, "expect": ["\"temperature\"", "\"station\""]},
+        "get_product": {"args": {"product_id": {"$http": "https://api.weather.gov/products/types/AFD/locations/TOP", "regex": "\"id\": ?\"([0-9a-f-]{36})\"", "type": "str"}}, "expect": ["\"productText\"", "\"productCode\": ?\"AFD\""]}
+      }
+    },
+    "gbif": {
+      "spec": "https://techdocs.gbif.org/openapi/checklistbank.json",
+      "cases": {
+        "parse_name": {"args": {"name": ["Puma concolor (Linnaeus, 1771)"]}, "expect": ["\"genusOrAbove\": ?\"Puma\"", "concolor"]},
+        "get_name_usage": {"args": {"usage_key": 2435099}, "expect": ["Puma concolor"]},
+        "get_name_synonyms": {"args": {"usage_key": 2435099, "arg1": {"limit": 5}}, "expect": ["\"results\"", "\"limit\": ?5", "\"scientificName\""]},
+        "search_names": {"args": {"arg0": {"q": "Puma concolor"}, "limit": 5}, "expect": ["\"limit\": ?5", "Puma concolor"]},
+        "suggest_names": {"args": {"arg0": {"q": "Puma con"}}, "expect": ["Puma con"]},
+        "match_name": {"args": {"scientific_name": "Puma concolor"}, "expect": ["Puma concolor", "\"matchType\": ?\"EXACT\""]},
+        "get_name_media": {"args": {"usage_key": 2435099, "arg1": {"limit": 5}}, "expect": ["\"results\"", "\"limit\": ?5"]}
+      }
+    },
+    "openlibrary": {
+      "spec": "https://openlibrary.org/openapi.json",
+      "cases": {
+        "search_books": {"args": {"q": "the lord of the rings", "limit": 5}, "expect": ["(?i)lord of the rings", "\"author_name\""]},
+        "get_edition_covers": {"args": {"olid": "OL7353617M"}, "expect": ["\\d"]},
+        "get_work_covers": {"args": {"olid": "OL45804W"}, "expect": ["\\d"]},
+        "get_author_photos": {"args": {"olid": "OL23919A"}, "expect": ["\\d"]},
+        "get_subject": {"args": {"key": "fantasy"}, "expect": ["(?i)fantasy", "\"works\""]},
+        "get_reading_goal": {"args": {}, "expect": ["\"goal\""]},
+        "list_languages": {"args": {"limit": 5}, "expect": ["/languages/"]}
+      }
+    }
+  }
+}

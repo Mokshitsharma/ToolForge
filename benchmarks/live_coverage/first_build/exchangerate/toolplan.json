@@ -1,0 +1,14 @@
+{
+  "server_name": "exchange_rate_api",
+  "summary": "Provides latest currency exchange rates for a given base currency.",
+  "tools": [
+    {
+      "name": "get_latest_rates",
+      "op_key": "get_latest_base_currency",
+      "description": "Retrieves the current exchange rates for all supported currencies using the specified base currency. Use when you need up-to-date conversion values. Returns a map of currency codes to rates.",
+      "params": [
+        "base_currency"
+      ]
+    }
+  ]
+}

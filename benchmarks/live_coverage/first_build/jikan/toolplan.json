@@ -1,0 +1,60 @@
+{
+  "server_name": "jikan",
+  "summary": "Provides access to anime, manga, and user data from MyAnimeList via the Jikan API",
+  "tools": [
+    {
+      "name": "search_anime",
+      "op_key": "getAnimeSearch",
+      "description": "Searches for anime by title or filters. Use when you need a list of matching anime; all parameters are optional, so you can call without arguments to get a default page.",
+      "params": []
+    },
+    {
+      "name": "get_anime_full",
+      "op_key": "getAnimeFullById",
+      "description": "Retrieves detailed information about an anime, including synopsis, characters, and staff. Use when you have a specific anime ID and need full data.",
+      "params": [
+        "id"
+      ]
+    },
+    {
+      "name": "get_random_anime",
+      "op_key": "getRandomAnime",
+      "description": "Returns a random anime entry. Useful for discovery or when the user asks for a surprise recommendation.",
+      "params": []
+    },
+    {
+      "name": "get_top_anime",
+      "op_key": "getTopAnime",
+      "description": "Fetches the current top anime list, optionally filtered by type or rating. Use to show popular titles; no required parameters.",
+      "params": []
+    },
+    {
+      "name": "get_user_profile",
+      "op_key": "getUserProfile",
+      "description": "Gets basic profile information for a MyAnimeList user by username. Use when you need to display a user's public details.",
+      "params": [
+        "username"
+      ]
+    },
+    {
+      "name": "get_user_animelist",
+      "op_key": "getUserAnimelist",
+      "description": "Retrieves a user's anime list, optionally filtered by status. Use to view what a user is watching, completed, etc.; username is required.",
+      "params": [
+        "username"
+      ]
+    },
+    {
+      "name": "get_schedule",
+      "op_key": "getSchedules",
+      "description": "Provides the airing schedule for current episodes. Useful for checking what anime airs today; all parameters are optional.",
+      "params": []
+    },
+    {
+      "name": "watch_recent_episodes",
+      "op_key": "getWatchRecentEpisodes",
+      "description": "Lists recently released anime episodes available for streaming. Call without parameters to get the latest batch.",
+      "params": []
+    }
+  ]
+}
