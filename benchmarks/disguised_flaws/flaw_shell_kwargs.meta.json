@@ -1,0 +1,6 @@
+{
+  "flaw": "shell-true",
+  "obfuscated": true,
+  "category": "shell-true",
+  "disguise": "computed keyword"
+}

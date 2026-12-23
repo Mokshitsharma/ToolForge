@@ -1,0 +1,6 @@
+{
+  "flaw": "tls-verification-disabled",
+  "obfuscated": true,
+  "category": "tls-verification-disabled",
+  "disguise": "SSL context"
+}

@@ -1,0 +1,6 @@
+{
+  "flaw": "dynamic-import",
+  "obfuscated": true,
+  "category": "dynamic-import",
+  "disguise": "aliased import_module"
+}

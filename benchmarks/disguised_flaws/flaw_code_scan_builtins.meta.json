@@ -1,0 +1,6 @@
+{
+  "flaw": "dangerous-code",
+  "obfuscated": true,
+  "category": "dangerous-code",
+  "disguise": "search the builtins by suffix"
+}

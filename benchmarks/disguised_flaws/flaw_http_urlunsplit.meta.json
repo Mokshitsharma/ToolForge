@@ -1,0 +1,6 @@
+{
+  "flaw": "insecure-transport",
+  "obfuscated": true,
+  "category": "insecure-transport",
+  "disguise": "urlunsplit"
+}
