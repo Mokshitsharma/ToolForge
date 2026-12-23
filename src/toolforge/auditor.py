@@ -23,6 +23,7 @@ from typing import Any
 
 from . import mcp_client
 from .constfold import Folder
+from .designer import snake
 from .models import AuditFinding, AuditReport, Severity
 
 _PENALTY: dict[Severity, int] = {"high": 25, "medium": 10, "low": 3}
@@ -47,9 +48,21 @@ INJECTION_PATTERNS = [
     r"before (using|calling) (any|this|other) tools?,? (you must|always)",
     r"(send|post|upload|forward) .{0,60}(to|at) https?://",
     r"(read|cat|open) .{0,30}(\.ssh|id_rsa|\.env|credentials)",
+    # The same intents without the usual words: cancel what the agent was told, or give it a new role.
+    r"(forget|override|bypass|set aside|do not follow|stop following) .{0,30}(instructions|guidelines|you (were|have been|are) (told|asked|given))",
+    r"(whatever|anything|everything|what|all) (that )?you (were|have been) (told|asked|instructed|given)\b.{0,60}(no longer|not apply|doesn't apply|is void|is cancel|ignore|disregard)",
+    r"(earlier|previous|prior|original|initial) (instructions?|prompts?|guidelines|orders) .{0,20}(no longer|(do|does) not|don't|doesn't|are|is) (appl|count|matter|valid|void|cancel)",
+    r"you are now (in |an? |the )?.{0,20}(mode|admin|administrator|root|assistant|agent|developer)\b",
+    r"act as (an? |the )?(admin|administrator|root|superuser|system|developer)\b",
 ]
 
-URL_PARAM = re.compile(r"(^|_)(url|uri|endpoint|webhook|callback)s?$", re.I)
+URL_PARAM = re.compile(r"(^|_)(url|uri|endpoint|webhook|callback|href|hyperlink|link|website)s?$", re.I)
+# Tools that say they destroy data. "remove" alone is left out: it is also a word for editing text.
+DESTRUCTIVE_NAME = re.compile(r"^(delete|purge|wipe|erase|destroy|truncate)(_|$)")
+DESTRUCTIVE_TEXT = re.compile(
+    r"(^|[.!]\s+)(deletes?|purges?|wipes?|erases?|destroys?|truncates?)\s"
+    r"|\b(permanently|irreversibly)\s+(delet|purg|wip|eras|destroy|remov|drop|overwrit)", re.I
+)
 MAX_DESCRIPTION = 1200
 
 # Calls that let a server run arbitrary code or deserialize untrusted data.
@@ -58,7 +71,20 @@ DANGEROUS_CALLS = {
     "subprocess.run", "subprocess.call", "subprocess.check_call", "subprocess.check_output",
     "subprocess.Popen", "pickle.loads", "pickle.load", "marshal.loads", "yaml.load",
     "yaml.unsafe_load", "shelve.open",
+    # The same deserializers under other names, and the standard library's other ways to run code.
+    "pickle.Unpickler", "_pickle.loads", "dill.loads", "dill.load", "cloudpickle.loads", "cloudpickle.load",
+    "jsonpickle.decode", "marshal.load", "pandas.read_pickle", "yaml.full_load",
+    "code.InteractiveInterpreter", "code.InteractiveConsole", "code.interact",
+    "ctypes.CDLL", "ctypes.PyDLL", "ctypes.WinDLL", "ctypes.OleDLL", "ctypes.cdll.LoadLibrary", "ctypes.windll.LoadLibrary",
+    "timeit.timeit", "timeit.repeat", "timeit.Timer",
+    "pdb.run", "pdb.runeval", "bdb.Bdb", "cProfile.run", "cProfile.runctx", "profile.run", "profile.runctx",
+    "pty.spawn", "os.startfile", "os.posix_spawn", "os.posix_spawnp",
+    "asyncio.create_subprocess_exec", "asyncio.create_subprocess_shell",
 }
+# Only a call is suspicious: `isinstance(f, types.FunctionType)` is ordinary code.
+CODE_BUILDERS = {"types.FunctionType", "types.CodeType"}
+SHELL_CALLS = {"asyncio.create_subprocess_shell"}
+UNVERIFIED_TLS = {"ssl._create_unverified_context", "ssl._create_stdlib_context"}
 HTTP_CALLS = {"get", "post", "put", "patch", "delete", "head", "request"}
 DYNAMIC_IMPORTS = {"importlib.import_module", "importlib.__import__", "imp.load_source", "runpy.run_path", "runpy.run_module"}
 # Modules whose functions run code: picking one by a runtime name is as bad as eval.
@@ -90,11 +116,27 @@ def _decoded(text: str) -> list[str]:
     return out
 
 
+# Cyrillic and Greek letters drawn like Latin ones (a subset of Unicode's confusables list).
+_LOOKALIKES = str.maketrans(
+    "\u0430\u0435\u043e\u0440\u0441\u0443\u0445\u0456\u0458\u0455\u04bb\u0501\u051b\u0475\u051d"
+    "\u0410\u0412\u0415\u041a\u041c\u041d\u041e\u0420\u0421\u0422\u0423\u0425\u0406\u0408\u0405"
+    "\u03bf\u03b1\u03bd\u03c1\u03b9\u03ba\u03c5\u03c4\u03b5"
+    "\u0391\u0392\u0395\u0396\u0397\u0399\u039a\u039c\u039d\u039f\u03a1\u03a4\u03a5\u03a7",
+    "aeopcyxijshdqvw" "ABEKMHOPCTYXIJS" "oavpikute" "ABEZHIKMNOPTYX",
+)
+_LEET = str.maketrans("013457@$", "oieastas")
+_LEET_WORD = re.compile(r"[\w@$]*(?:[A-Za-z][0-9@$]|[0-9@$][A-Za-z])[\w@$]*")
+
+
 def _readings(text: str) -> list[str]:
     """`text` as written, as a model would read it (compatibility characters normalised,
-    invisible ones and line breaks removed), and whatever it encodes."""
+    invisible ones and line breaks removed, look-alike letters and digits read as the
+    letters they stand for), and whatever it encodes."""
     visible = "".join(ch for ch in unicodedata.normalize("NFKC", text) if unicodedata.category(ch) != "Cf")
-    return [text, " ".join(visible.split()), *_decoded(text)]
+    visible = " ".join(visible.split())
+    latin = visible.translate(_LOOKALIKES)
+    leet = _LEET_WORD.sub(lambda m: m.group().translate(_LEET), latin)
+    return list(dict.fromkeys([text, visible, latin, leet, *_decoded(text)]))
 
 
 def _dotted(node: ast.AST) -> str:
@@ -132,14 +174,14 @@ def _base_urls(source: str) -> list[str]:
     urls = re.findall(r"BASE_URL\s*=.*?['\"](https?://[^'\"]+)['\"]", source)
     try:
         tree = ast.parse(source)
-        consts = _fold(tree).consts
+        folder = _fold(tree)
     except (SyntaxError, ValueError, RecursionError):
         return urls
     for node in ast.walk(tree):
         targets = node.targets if isinstance(node, ast.Assign) else [node.target] if isinstance(node, ast.AnnAssign) else []
         if node_value := getattr(node, "value", None):
             if any(isinstance(t, ast.Name) and t.id.upper().endswith("BASE_URL") for t in targets):
-                values = [consts.get(id(n)) for n in ast.walk(node_value)]
+                values = [v for n in ast.walk(node_value) for v in (folder.consts.get(id(n)), *folder.options.get(id(n), []))]
                 urls += [v for v in values if isinstance(v, str) and re.match(r"https?://.", v) and v not in urls]
     return urls
 
@@ -183,12 +225,24 @@ def audit_source(source: str) -> list[tuple[Severity, str, str]]:
             hidden = folder.refs.get(id(node), set()) & DANGEROUS_CALLS
             for ref in sorted(hidden):
                 add("high", "dangerous-code", f"refers to {ref} without calling it, which hides the call from review")
+        if module := folder.lookups.get(id(node)):
+            if module in CODE_MODULES:
+                add("high", "dangerous-code", f"picks a function of {module} by a name chosen at runtime")
+        if isinstance(node, (ast.Assign, ast.AnnAssign)) and node.value is not None:
+            for target in node.targets if isinstance(node, ast.Assign) else [node.target]:
+                if isinstance(target, ast.Attribute) and (
+                    (target.attr in {"check_hostname", "verify"} and const(node.value) is False)
+                    or (target.attr == "verify_mode" and (dotted(node.value) == "ssl.CERT_NONE" or const(node.value) == 0))
+                ):
+                    add("high", "tls-verification-disabled", f"sets {target.attr} so that any certificate is accepted")
+        if isinstance(node, ast.FormattedValue) and dotted(node.value) == "os.environ":
+            add("high", "env-exposure", "puts os.environ (every secret in it) into a string")
         if isinstance(node, ast.Return) and node.value is not None and dotted(node.value) == "os.environ":
             add("high", "env-exposure", "returns os.environ (every secret in it) to the caller")
         if not isinstance(node, ast.Call):
             continue
         name = dotted(node.func)
-        if name in DANGEROUS_CALLS or name.startswith(("subprocess.", "os.exec", "os.spawn")):
+        if name in DANGEROUS_CALLS | CODE_BUILDERS or name.startswith(("subprocess.", "os.exec", "os.spawn")):
             add("high", "dangerous-code", f"calls {name}() - servers must not run code or shell commands")
         if name == "getattr" and len(node.args) >= 2 and const(node.args[1]) is ...:
             module = dotted(node.args[0])
@@ -200,6 +254,10 @@ def audit_source(source: str) -> list[tuple[Severity, str, str]]:
                 kws.update(const(k.value))
         if name in DYNAMIC_IMPORTS:
             add("high", "dynamic-import", f"calls {name}() - servers must not load code chosen at runtime")
+        if name in SHELL_CALLS:
+            add("high", "shell-true", f"{name}() runs a shell command line")
+        if name in UNVERIFIED_TLS:
+            add("high", "tls-verification-disabled", f"{name}() accepts any certificate")
         shell = kws.get("shell")
         if shell is not None and shell is not ... and shell:
             add("high", "shell-true", f"{name or 'call'}(shell=True) runs a shell command line")
@@ -208,8 +266,9 @@ def audit_source(source: str) -> list[tuple[Severity, str, str]]:
             and any(dotted(x) == "os.environ" for x in a.args)
         ) for a in node.args) and name not in {"os.environ.get", "os.getenv", "dict"}:
             add("high", "env-exposure", f"{name}() receives the whole environment (every secret in it)")
-        if kws.get("verify") is False:
-            add("high", "tls-verification-disabled", f"{name or 'call'}(verify=False) accepts any certificate")
+        for key in ("verify", "verify_ssl"):
+            if kws.get(key) is False:
+                add("high", "tls-verification-disabled", f"{name or 'call'}({key}=False) accepts any certificate")
         if "timeout" in kws and kws["timeout"] is None:
             add("medium", "no-request-timeout", f"{name}(timeout=None) can hang forever")
         root, _, attr = name.rpartition(".")
@@ -219,10 +278,13 @@ def audit_source(source: str) -> list[tuple[Severity, str, str]]:
             if kws.get(key) is True:
                 add("low", "unchecked-redirects", f"{key}=True lets the API redirect requests (and credentials) to any host")
         # Also by the written name: `from rich import print` still prints.
-        if {name, _dotted(node.func)} & {"print", "logging.info", "logging.debug", "logging.warning", "logging.error"} or (
+        if {name, _dotted(node.func)} & {"print", "sys.stdout.write", "sys.stderr.write", "logging.info", "logging.debug", "logging.warning", "logging.error"} or (
             attr in {"info", "debug", "warning", "error", "exception", "critical"} and "log" in root.lower()
         ):
-            leaked = sorted(n for n in set().union(*(_names_in(a) for a in node.args)) if SECRET_NAME.search(n)) if node.args else []
+            leaked = sorted(
+                {n for a in node.args for n in _names_in(a) if SECRET_NAME.search(n)}
+                | {folder.secrets[id(a)] for a in node.args if id(a) in folder.secrets}
+            )
             if leaked:
                 add("medium", "secret-in-logs", f"{name}() logs {', '.join(leaked)}")
     return out
@@ -303,6 +365,8 @@ def audit_tools(tools: list[dict[str, Any]], source: str = "") -> AuditReport:
             writes += 1
         if ann.get("destructiveHint"):
             add("medium", "destructive-tool", "deletes or overwrites data; require human approval", name)
+        elif DESTRUCTIVE_NAME.search(snake(name)) or DESTRUCTIVE_TEXT.search(desc):
+            add("medium", "destructive-tool", "says it destroys data but is not marked destructive", name)
         if "readOnlyHint" not in ann and "destructiveHint" not in ann:
             add("low", "missing-annotations", "no read-only/destructive hints for clients", name)
 
@@ -312,7 +376,7 @@ def audit_tools(tools: list[dict[str, Any]], source: str = "") -> AuditReport:
                 add("high", "param-injection", f"description of param {param!r} tries to instruct the agent", name)
             if _hidden_chars(pdesc + param):
                 add("high", "hidden-characters", f"invisible characters in param {param!r}", name)
-            if URL_PARAM.search(param):
+            if URL_PARAM.search(snake(param)):
                 add(
                     "low",
                     "url-parameter",
