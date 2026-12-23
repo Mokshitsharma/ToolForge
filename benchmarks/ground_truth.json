@@ -1,5 +1,5 @@
 {
-  "_comment": "Hand-labelled tool-selection ground truth (labelled by the hardening agent on 2026-10-27, BEFORE any LLM designer output was produced or inspected). Rule: with a budget of 8 tools, the op_keys a general-purpose agent most needs for the API's common tasks; skip auth plumbing, admin, batch duplicates, uploads and narrow status checks. One labeller, no adjudication: treat as an approximate reference, not an objective truth.",
+  "_comment": "Tool-selection reference labels written by an AI agent (not by a person) on 2026-10-27, BEFORE any LLM designer output was produced or inspected. No human has reviewed them. Rule: with a budget of 8 tools, the op_keys a general-purpose agent most needs for the API's common tasks; skip auth plumbing, admin, batch duplicates, uploads and narrow status checks. One labeller, no adjudication: treat as an approximate reference, not an objective truth.",
   "max_tools": 8,
   "labels": {
     "petstore3": ["findPetsByStatus", "getPetById", "addPet", "updatePet", "deletePet", "getInventory", "placeOrder", "getOrderById"],

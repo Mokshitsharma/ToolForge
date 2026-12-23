@@ -1,6 +1,6 @@
 # Ground Truth Tool Selection Review
 
-> Hand-labelled tool-selection ground truth for the 5 reference APIs in the benchmark.
+> Tool-selection reference labels for the 5 reference APIs in the benchmark. They were written by an AI agent, not by a person, and no human has reviewed them.
 > Budget: up to 8 tools per API. Labels were selected based on operations a general-purpose agent most needs for core tasks.
 > Note: Labels are kept fixed as reference ground truth without modification.
 
