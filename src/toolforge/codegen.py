@@ -60,21 +60,28 @@ def _render_tool(tool: ToolDesign, ep: Endpoint) -> str:
     # Python needs required args before optional ones.
     chosen.sort(key=lambda p: not p.required)
     taken: set[str] = set()
-    idents = {p.name: py_ident(p.name, taken) for p in chosen}
+    # Keyed by location too: a path and a body parameter may share one name.
+    idents = {(p.location, p.name): py_ident(p.name, taken) for p in chosen}
+    path_idents = {name: ident for (loc, name), ident in idents.items() if loc == "path"}
 
     sig = []
     for p in chosen:
         t = _PY_TYPES[p.type]
-        sig.append(f"{idents[p.name]}: {t}" if p.required else f"{idents[p.name]}: {t} | None = None")
+        ident = idents[p.location, p.name]
+        sig.append(f"{ident}: {t}" if p.required else f"{ident}: {t} | None = None")
 
     by_loc: dict[str, list[tuple[str, str]]] = {"query": [], "header": [], "body": []}
     for p in chosen:
         if p.location in by_loc:
-            by_loc[p.location].append((p.name, idents[p.name]))
+            by_loc[p.location].append((p.name, idents[p.location, p.name]))
 
-    call = [repr(ep.method), _path_expr(ep.path, idents)]
+    call = [repr(ep.method), _path_expr(ep.path, path_idents)]
     if by_loc["query"]:
-        call.append(f"params={_dict_expr(by_loc['query'])}")
+        # OpenAPI's default for an object in the query is one parameter per property.
+        exploded = {p.name for p in chosen if p.location == "query" and p.exploded}
+        named = [item for item in by_loc["query"] if item[0] not in exploded]
+        spread = [f"**({ident} or {{}})" for name, ident in by_loc["query"] if name in exploded]
+        call.append("params={" + ", ".join([*(f"{name!r}: {ident}" for name, ident in named), *spread]) + "}")
     if by_loc["header"]:
         call.append(f"headers={_dict_expr(by_loc['header'])}")
     if by_loc["body"]:
@@ -85,7 +92,7 @@ def _render_tool(tool: ToolDesign, ep: Endpoint) -> str:
 
     doc = tool.description.strip()
     arg_docs = [
-        f"    {idents[p.name]}: {p.description or p.type}" for p in chosen if p.description
+        f"    {idents[p.location, p.name]}: {p.description or p.type}" for p in chosen if p.description
     ]
     if arg_docs:
         doc += "\n\nArgs:\n" + "\n".join(arg_docs)

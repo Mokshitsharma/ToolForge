@@ -160,6 +160,8 @@ def _parse_params(raw_params: list[dict[str, Any]]) -> list[Param]:
                 type=_schema_type(p.get("schema")),
                 required=bool(p.get("required")) or loc == "path",
                 description=_s(p.get("description")),
+                exploded=loc == "query" and _schema_type(p.get("schema")) == "object"
+                and p.get("style", "form") == "form" and p.get("explode", True) is not False,
             )
         )
     return params
@@ -202,10 +204,10 @@ def _parse_body(body: dict[str, Any]) -> tuple[list[Param], bool]:
 def _base_url(servers: list[Any], source: str) -> str:
     """First server URL, with {variables} filled from their defaults and relative URLs
     (common in real specs, e.g. "/api/v3") resolved against where the spec came from."""
-    if not servers or not isinstance(servers[0], dict):
-        return ""
-    url = _s(servers[0].get("url"))
-    for name, var in _d(servers[0].get("variables")).items():
+    # No `servers` means one server with the URL "/" (OpenAPI 3, section 4.7.1).
+    server = _d(servers[0]) if servers else {}
+    url = _s(server.get("url"))
+    for name, var in _d(server.get("variables")).items():
         url = url.replace("{" + str(name) + "}", str(_d(var).get("default", "")))
     if source.startswith(("http://", "https://")) and not url.startswith(("http://", "https://")):
         url = urljoin(source, url or "/")

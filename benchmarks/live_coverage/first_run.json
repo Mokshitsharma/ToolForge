@@ -1,0 +1,730 @@
+{
+  "run_at": "2026-12-23T09:46:29+00:00",
+  "servers": "benchmarks/live_coverage/first_build",
+  "apis": {
+    "jikan": [
+      {
+        "tool": "search_anime",
+        "args": {},
+        "status": "fail",
+        "answer": "MCPError: Request 'tools/call' timed out"
+      },
+      {
+        "tool": "get_anime_full",
+        "args": {
+          "id": 1
+        },
+        "status": "fail",
+        "answer": "MCPError: Request 'tools/call' timed out"
+      },
+      {
+        "tool": "get_random_anime",
+        "args": {},
+        "status": "fail",
+        "answer": "MCPError: Request 'tools/call' timed out"
+      },
+      {
+        "tool": "get_top_anime",
+        "args": {},
+        "status": "fail",
+        "missing": [
+          "\"mal_id\"",
+          "\"rank\""
+        ],
+        "seconds": 0.17,
+        "chars": 75,
+        "answer": "{\n  \"error\": \"circuit open: the API failed repeatedly; try again shortly\"\n}"
+      },
+      {
+        "tool": "get_user_profile",
+        "args": {
+          "username": "Nekomata1037"
+        },
+        "status": "fail",
+        "missing": [
+          "(?i)nekomata1037",
+          "\"joined\""
+        ],
+        "seconds": 0.02,
+        "chars": 75,
+        "answer": "{\n  \"error\": \"circuit open: the API failed repeatedly; try again shortly\"\n}"
+      },
+      {
+        "tool": "get_user_animelist",
+        "args": {
+          "username": "Nekomata1037"
+        },
+        "status": "fail",
+        "missing": [
+          "\"anime\"",
+          "\"title\""
+        ],
+        "seconds": 0.01,
+        "chars": 75,
+        "answer": "{\n  \"error\": \"circuit open: the API failed repeatedly; try again shortly\"\n}"
+      },
+      {
+        "tool": "get_schedule",
+        "args": {},
+        "status": "fail",
+        "missing": [
+          "\"mal_id\"",
+          "\"broadcast\""
+        ],
+        "seconds": 0.01,
+        "chars": 75,
+        "answer": "{\n  \"error\": \"circuit open: the API failed repeatedly; try again shortly\"\n}"
+      },
+      {
+        "tool": "watch_recent_episodes",
+        "args": {},
+        "status": "fail",
+        "missing": [
+          "\"episodes\"",
+          "\"title\""
+        ],
+        "seconds": 0.02,
+        "chars": 75,
+        "answer": "{\n  \"error\": \"circuit open: the API failed repeatedly; try again shortly\"\n}"
+      }
+    ],
+    "frankfurter": [
+      {
+        "tool": "get_latest_rates",
+        "args": {},
+        "status": "pass",
+        "missing": [],
+        "seconds": 3.49,
+        "chars": 632,
+        "answer": "{\n  \"amount\": 1.0,\n  \"base\": \"EUR\",\n  \"date\": \"2026-12-22\",\n  \"rates\": {\n    \"AUD\": 1.6458,\n    \"BRL\": 6.0686,\n    \"CAD\": 1.5345,\n    \"CHF\": 0.9247,\n    \"CNY\": 7.1692,\n    \"CZK\": 24.435,\n    \"DKK\": 7.4757,\n    \"GBP\": 0.83609,\n    \"HKD\": 8.3749,\n    \"HUF\": 366.55,\n    \"IDR\": 19702.15,\n    \"ILS\": 3.58"
+      },
+      {
+        "tool": "get_historical_rates",
+        "args": {
+          "date": "2024-01-15"
+        },
+        "status": "pass",
+        "missing": [],
+        "seconds": 1.82,
+        "chars": 651,
+        "answer": "{\n  \"amount\": 1.0,\n  \"base\": \"EUR\",\n  \"date\": \"2024-01-15\",\n  \"rates\": {\n    \"AUD\": 1.6449,\n    \"BGN\": 1.9558,\n    \"BRL\": 5.3333,\n    \"CAD\": 1.4695,\n    \"CHF\": 0.9351,\n    \"CNY\": 7.8529,\n    \"CZK\": 24.714,\n    \"DKK\": 7.459,\n    \"GBP\": 0.86075,\n    \"HKD\": 8.5599,\n    \"HUF\": 379.68,\n    \"IDR\": 17031.6"
+      },
+      {
+        "tool": "get_rate_period",
+        "args": {
+          "start_date": "2024-01-15",
+          "end_date": "2024-01-19"
+        },
+        "status": "pass",
+        "missing": [],
+        "seconds": 2.05,
+        "chars": 3410,
+        "answer": "{\n  \"amount\": 1.0,\n  \"base\": \"EUR\",\n  \"start_date\": \"2024-01-15\",\n  \"end_date\": \"2024-01-19\",\n  \"rates\": {\n    \"2024-01-15\": {\n      \"AUD\": 1.6449,\n      \"BGN\": 1.9558,\n      \"BRL\": 5.3333,\n      \"CAD\": 1.4695,\n      \"CHF\": 0.9351,\n      \"CNY\": 7.8529,\n      \"CZK\": 24.714,\n      \"DKK\": 7.459,\n      "
+      },
+      {
+        "tool": "list_currencies",
+        "args": {},
+        "status": "pass",
+        "missing": [],
+        "seconds": 1.49,
+        "chars": 822,
+        "answer": "{\n  \"AUD\": \"Australian Dollar\",\n  \"BRL\": \"Brazilian Real\",\n  \"CAD\": \"Canadian Dollar\",\n  \"CHF\": \"Swiss Franc\",\n  \"CNY\": \"Chinese Renminbi Yuan\",\n  \"CZK\": \"Czech Koruna\",\n  \"DKK\": \"Danish Krone\",\n  \"EUR\": \"Euro\",\n  \"GBP\": \"British Pound\",\n  \"HKD\": \"Hong Kong Dollar\",\n  \"HUF\": \"Hungarian Forint\",\n  \"I"
+      }
+    ],
+    "spaceflight": [
+      {
+        "tool": "list_articles",
+        "args": {},
+        "status": "fail",
+        "missing": [
+          "\"results\"",
+          "\"news_site\""
+        ],
+        "seconds": 1.22,
+        "chars": 48,
+        "answer": "{\n  \"error\": \"blocked: host not allowed: None\"\n}"
+      },
+      {
+        "tool": "get_article",
+        "status": "fail",
+        "answer": "LookupError: no value for \"id\": ?(\\d+) from list_articles"
+      },
+      {
+        "tool": "list_blogs",
+        "args": {},
+        "status": "fail",
+        "missing": [
+          "\"results\"",
+          "\"news_site\""
+        ],
+        "seconds": 1.13,
+        "chars": 48,
+        "answer": "{\n  \"error\": \"blocked: host not allowed: None\"\n}"
+      },
+      {
+        "tool": "get_blog",
+        "status": "fail",
+        "answer": "LookupError: no value for \"id\": ?(\\d+) from list_blogs"
+      },
+      {
+        "tool": "get_info",
+        "args": {},
+        "status": "fail",
+        "missing": [
+          "\"version\""
+        ],
+        "seconds": 0.74,
+        "chars": 48,
+        "answer": "{\n  \"error\": \"blocked: host not allowed: None\"\n}"
+      },
+      {
+        "tool": "list_reports",
+        "args": {},
+        "status": "fail",
+        "missing": [
+          "\"results\"",
+          "\"news_site\""
+        ],
+        "seconds": 0.74,
+        "chars": 48,
+        "answer": "{\n  \"error\": \"blocked: host not allowed: None\"\n}"
+      },
+      {
+        "tool": "get_report",
+        "status": "fail",
+        "answer": "LookupError: no value for \"id\": ?(\\d+) from list_reports"
+      }
+    ],
+    "tvmaze": [
+      {
+        "tool": "list_marked_episodes",
+        "status": "fail",
+        "answer": "server did not start: ExceptionGroup"
+      },
+      {
+        "tool": "list_followed_shows",
+        "status": "fail",
+        "answer": "server did not start: ExceptionGroup"
+      },
+      {
+        "tool": "list_tags",
+        "status": "fail",
+        "answer": "server did not start: ExceptionGroup"
+      },
+      {
+        "tool": "start_authentication",
+        "status": "not called (write tool)"
+      },
+      {
+        "tool": "mark_episode",
+        "status": "not called (write tool)"
+      },
+      {
+        "tool": "follow_show",
+        "status": "not called (write tool)"
+      },
+      {
+        "tool": "tag_show",
+        "status": "not called (write tool)"
+      },
+      {
+        "tool": "vote_episode",
+        "status": "not called (write tool)"
+      }
+    ],
+    "exchangerate": [
+      {
+        "tool": "get_latest_rates",
+        "args": {
+          "base_currency": "USD"
+        },
+        "status": "pass",
+        "missing": [],
+        "seconds": 1.98,
+        "chars": 3256,
+        "answer": "{\n  \"provider\": \"https://www.exchangerate-api.com\",\n  \"WARNING_UPGRADE_TO_V6\": \"https://www.exchangerate-api.com/docs/free\",\n  \"terms\": \"https://www.exchangerate-api.com/terms\",\n  \"base\": \"USD\",\n  \"date\": \"2026-12-23\",\n  \"time_last_updated\": 1797984001,\n  \"rates\": {\n    \"USD\": 1,\n    \"AED\": 3.67,\n  "
+      }
+    ],
+    "apisguru": [
+      {
+        "tool": "list_apis",
+        "args": {},
+        "status": "fail",
+        "missing": [
+          "\"preferred\"",
+          "\"versions\""
+        ],
+        "seconds": 3.73,
+        "chars": 54,
+        "answer": "{\n  \"error\": \"response is larger than 2000000 bytes\"\n}"
+      },
+      {
+        "tool": "get_metrics",
+        "args": {},
+        "status": "pass",
+        "missing": [],
+        "seconds": 1.47,
+        "chars": 990,
+        "answer": "{\n  \"numSpecs\": 3992,\n  \"numAPIs\": 2529,\n  \"numEndpoints\": 108837,\n  \"unreachable\": 166,\n  \"invalid\": 688,\n  \"unofficial\": 25,\n  \"fixes\": 84860,\n  \"fixedPct\": 23,\n  \"datasets\": [\n    {\n      \"title\": \"providerCount\",\n      \"data\": {\n        \"adyen.com\": 89,\n        \"amadeus.com\": 32,\n        \"amazon"
+      },
+      {
+        "tool": "list_providers",
+        "args": {},
+        "status": "pass",
+        "missing": [],
+        "seconds": 1.68,
+        "chars": 14057,
+        "answer": "{\n  \"data\": [\n    \"1forge.com\",\n    \"1password.com\",\n    \"1password.local\",\n    \"6-dot-authentiqio.appspot.com\",\n    \"ably.io\",\n    \"ably.net\",\n    \"abstractapi.com\",\n    \"adafruit.com\",\n    \"adobe.com\",\n    \"adyen.com\",\n    \"afterbanks.com\",\n    \"agco-ats.com\",\n    \"aiception.com\",\n    \"airbyte.loc"
+      },
+      {
+        "tool": "get_provider_apis",
+        "args": {
+          "provider": "xkcd.com"
+        },
+        "status": "pass",
+        "missing": [],
+        "seconds": 1.32,
+        "chars": 1211,
+        "answer": "{\n  \"apis\": {\n    \"xkcd.com\": {\n      \"added\": \"2015-11-26T00:19:00.000Z\",\n      \"info\": {\n        \"description\": \"Webcomic of romance, sarcasm, math, and language.\",\n        \"title\": \"XKCD\",\n        \"version\": \"1.0.0\",\n        \"x-apisguru-categories\": [\n          \"media\"\n        ],\n        \"x-logo\""
+      },
+      {
+        "tool": "list_services",
+        "args": {
+          "provider": "googleapis.com"
+        },
+        "status": "pass",
+        "missing": [],
+        "seconds": 2.01,
+        "chars": 5720,
+        "answer": "{\n  \"data\": [\n    \"abusiveexperiencereport\",\n    \"acceleratedmobilepageurl\",\n    \"accessapproval\",\n    \"accesscontextmanager\",\n    \"acmedns\",\n    \"adexchangebuyer\",\n    \"adexchangebuyer2\",\n    \"adexperiencereport\",\n    \"admin\",\n    \"admob\",\n    \"adsense\",\n    \"adsensehost\",\n    \"advisorynotification"
+      },
+      {
+        "tool": "get_api_spec",
+        "args": {
+          "provider": "xkcd.com",
+          "api": "1.0.0"
+        },
+        "status": "pass",
+        "missing": [],
+        "seconds": 1.39,
+        "chars": 1039,
+        "answer": "{\n  \"added\": \"2015-11-26T00:19:00.000Z\",\n  \"info\": {\n    \"description\": \"Webcomic of romance, sarcasm, math, and language.\",\n    \"title\": \"XKCD\",\n    \"version\": \"1.0.0\",\n    \"x-apisguru-categories\": [\n      \"media\"\n    ],\n    \"x-logo\": {\n      \"url\": \"https://api.apis.guru/v2/cache/logo/http_imgs.xk"
+      },
+      {
+        "tool": "get_service_api_spec",
+        "args": {
+          "provider": "googleapis.com",
+          "service": "youtube",
+          "api": "v3"
+        },
+        "status": "fail",
+        "missing": [
+          "(?i)youtube",
+          "swaggerUrl|\"openapi\""
+        ],
+        "seconds": 2.33,
+        "chars": 2145,
+        "answer": "{\n  \"error\": \"HTTP 404\",\n  \"body\": \"<!doctype html>\\n<html lang=\\\"en\\\">\\n  <head>\\n    <meta charset=\\\"UTF-8\\\" />\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1.0\\\" />\\n    <link rel=\\\"icon\\\" href=\\\"https://www.cloudflare.com/favicon.ico\\\" />\\n    <title>Not Found</title>"
+      }
+    ],
+    "disease": [
+      {
+        "tool": "fetch_global_covid_stats",
+        "args": {},
+        "status": "fail",
+        "missing": [
+          "\"cases\": ?\\d+",
+          "\"deaths\": ?\\d+"
+        ],
+        "seconds": 1.04,
+        "chars": 48,
+        "answer": "{\n  \"error\": \"blocked: host not allowed: None\"\n}"
+      },
+      {
+        "tool": "fetch_country_covid_stats",
+        "args": {
+          "country": "India"
+        },
+        "status": "fail",
+        "missing": [
+          "\"country\": ?\"India\"",
+          "\"cases\": ?\\d+"
+        ],
+        "seconds": 0.82,
+        "chars": 48,
+        "answer": "{\n  \"error\": \"blocked: host not allowed: None\"\n}"
+      },
+      {
+        "tool": "fetch_us_state_covid_stats",
+        "args": {
+          "states": "California"
+        },
+        "status": "fail",
+        "missing": [
+          "\"state\": ?\"California\"",
+          "\"cases\": ?\\d+"
+        ],
+        "seconds": 0.93,
+        "chars": 48,
+        "answer": "{\n  \"error\": \"blocked: host not allowed: None\"\n}"
+      },
+      {
+        "tool": "fetch_country_covid_history",
+        "args": {
+          "country": "India"
+        },
+        "status": "fail",
+        "missing": [
+          "\"country\": ?\"India\"",
+          "\"timeline\""
+        ],
+        "seconds": 1.14,
+        "chars": 48,
+        "answer": "{\n  \"error\": \"blocked: host not allowed: None\"\n}"
+      },
+      {
+        "tool": "fetch_country_vaccine_coverage",
+        "args": {
+          "country": "India"
+        },
+        "status": "fail",
+        "missing": [
+          "\"country\": ?\"India\"",
+          "\"timeline\""
+        ],
+        "seconds": 0.85,
+        "chars": 48,
+        "answer": "{\n  \"error\": \"blocked: host not allowed: None\"\n}"
+      },
+      {
+        "tool": "fetch_country_apple_mobility",
+        "args": {
+          "country": "Germany"
+        },
+        "status": "fail",
+        "missing": [
+          "Germany",
+          "driving"
+        ],
+        "seconds": 1.18,
+        "chars": 48,
+        "answer": "{\n  \"error\": \"blocked: host not allowed: None\"\n}"
+      },
+      {
+        "tool": "fetch_country_variant_data",
+        "args": {
+          "country": "Germany"
+        },
+        "status": "fail",
+        "missing": [
+          "Germany",
+          "variant"
+        ],
+        "seconds": 0.71,
+        "chars": 48,
+        "answer": "{\n  \"error\": \"blocked: host not allowed: None\"\n}"
+      },
+      {
+        "tool": "fetch_global_vaccine_coverage",
+        "args": {},
+        "status": "fail",
+        "missing": [
+          "\\d+/\\d+/\\d+\"?: ?\\d+"
+        ],
+        "seconds": 1.12,
+        "chars": 48,
+        "answer": "{\n  \"error\": \"blocked: host not allowed: None\"\n}"
+      }
+    ],
+    "weathergov": [
+      {
+        "tool": "get_point_info",
+        "args": {
+          "latitude": 39.7456,
+          "longitude": -97.0892
+        },
+        "status": "pass",
+        "missing": [],
+        "seconds": 1.69,
+        "chars": 3292,
+        "answer": "{\n  \"@context\": [\n    \"https://geojson.org/geojson-ld/geojson-context.jsonld\",\n    {\n      \"@version\": \"1.1\",\n      \"wx\": \"https://api.weather.gov/ontology#\",\n      \"s\": \"https://schema.org/\",\n      \"geo\": \"http://www.opengis.net/ont/geosparql#\",\n      \"unit\": \"http://codes.wmo.int/common/unit/\",\n  "
+      },
+      {
+        "tool": "get_gridpoint_forecast",
+        "args": {
+          "wfo": "TOP",
+          "x": 32,
+          "y": 81
+        },
+        "status": "pass",
+        "missing": [],
+        "seconds": 1.13,
+        "chars": 10833,
+        "answer": "{\n  \"@context\": [\n    \"https://geojson.org/geojson-ld/geojson-context.jsonld\",\n    {\n      \"@version\": \"1.1\",\n      \"wx\": \"https://api.weather.gov/ontology#\",\n      \"geo\": \"http://www.opengis.net/ont/geosparql#\",\n      \"unit\": \"http://codes.wmo.int/common/unit/\",\n      \"@vocab\": \"https://api.weather"
+      },
+      {
+        "tool": "get_active_alerts",
+        "args": {},
+        "status": "fail",
+        "missing": [
+          "FeatureCollection",
+          "\"severity\""
+        ],
+        "seconds": 6.52,
+        "chars": 54,
+        "answer": "{\n  \"error\": \"response is larger than 2000000 bytes\"\n}"
+      },
+      {
+        "tool": "get_zone_forecast",
+        "args": {
+          "type": "forecast",
+          "zone_id": "KSZ009"
+        },
+        "status": "pass",
+        "missing": [],
+        "seconds": 1.81,
+        "chars": 6687,
+        "answer": "{\n  \"@context\": {\n    \"@version\": \"1.1\"\n  },\n  \"type\": \"Feature\",\n  \"geometry\": {\n    \"type\": \"Polygon\",\n    \"coordinates\": [\n      [\n        [\n          -96.9161,\n          40.001511\n        ],\n        [\n          -96.9916,\n          40.001511\n        ],\n        [\n          -97.029999,\n          40"
+      },
+      {
+        "tool": "get_latest_station_observation",
+        "args": {
+          "station_id": "KTOP"
+        },
+        "status": "pass",
+        "missing": [],
+        "seconds": 1.58,
+        "chars": 3870,
+        "answer": "{\n  \"@context\": [\n    \"https://geojson.org/geojson-ld/geojson-context.jsonld\",\n    {\n      \"@version\": \"1.1\",\n      \"wx\": \"https://api.weather.gov/ontology#\",\n      \"s\": \"https://schema.org/\",\n      \"geo\": \"http://www.opengis.net/ont/geosparql#\",\n      \"unit\": \"http://codes.wmo.int/common/unit/\",\n  "
+      },
+      {
+        "tool": "get_zone_observations",
+        "args": {
+          "zone_id": "KSZ009"
+        },
+        "status": "fail",
+        "missing": [
+          "\"temperature\"",
+          "\"station\""
+        ],
+        "seconds": 3.63,
+        "chars": 54,
+        "answer": "{\n  \"error\": \"response is larger than 2000000 bytes\"\n}"
+      },
+      {
+        "tool": "get_product",
+        "args": {
+          "product_id": "da681ff7-8c92-4d44-9059-ad92a5890272"
+        },
+        "status": "pass",
+        "missing": [],
+        "seconds": 1.31,
+        "chars": 3634,
+        "answer": "{\n  \"@context\": {\n    \"@version\": \"1.1\",\n    \"@vocab\": \"https://api.weather.gov/ontology#\"\n  },\n  \"@id\": \"https://api.weather.gov/products/da681ff7-8c92-4d44-9059-ad92a5890272\",\n  \"id\": \"da681ff7-8c92-4d44-9059-ad92a5890272\",\n  \"wmoCollectiveId\": \"FXUS63\",\n  \"issuingOffice\": \"KTOP\",\n  \"issuanceTime\""
+      }
+    ],
+    "gbif": [
+      {
+        "tool": "parse_name",
+        "args": {
+          "name": [
+            "Puma concolor (Linnaeus, 1771)"
+          ]
+        },
+        "status": "pass",
+        "missing": [],
+        "seconds": 2.15,
+        "chars": 426,
+        "answer": "{\n  \"scientificName\": \"Puma concolor (Linnaeus\",\n  \"type\": \"SCIENTIFIC\",\n  \"genusOrAbove\": \"Puma\",\n  \"specificEpithet\": \"concolor\",\n  \"parsed\": true,\n  \"parsedPartially\": true,\n  \"canonicalName\": \"Puma concolor\",\n  \"canonicalNameWithMarker\": \"Puma concolor\",\n  \"canonicalNameComplete\": \"Puma concolor"
+      },
+      {
+        "tool": "parse_names_batch",
+        "status": "not called (write tool)"
+      },
+      {
+        "tool": "get_name_usage",
+        "args": {
+          "usage_key": 2435099
+        },
+        "status": "pass",
+        "missing": [],
+        "seconds": 2.09,
+        "chars": 1168,
+        "answer": "{\n  \"key\": 2435099,\n  \"nubKey\": 2435099,\n  \"nameKey\": 9541887,\n  \"taxonID\": \"gbif:2435099\",\n  \"sourceTaxonKey\": 172721713,\n  \"kingdom\": \"Animalia\",\n  \"phylum\": \"Chordata\",\n  \"order\": \"Carnivora\",\n  \"family\": \"Felidae\",\n  \"genus\": \"Puma\",\n  \"species\": \"Puma concolor\",\n  \"kingdomKey\": 1,\n  \"phylumKey\""
+      },
+      {
+        "tool": "get_name_synonyms",
+        "args": {
+          "usage_key": 2435099,
+          "arg1": {
+            "limit": 5
+          }
+        },
+        "status": "fail",
+        "missing": [
+          "\"limit\": ?5"
+        ],
+        "seconds": 2.04,
+        "chars": 7627,
+        "answer": "{\n  \"offset\": 0,\n  \"limit\": 20,\n  \"endOfRecords\": true,\n  \"results\": [\n    {\n      \"key\": 11932800,\n      \"nubKey\": 11932800,\n      \"nameKey\": 69938374,\n      \"taxonID\": \"gbif:11932800\",\n      \"sourceTaxonKey\": 193951443,\n      \"kingdom\": \"Animalia\",\n      \"phylum\": \"Chordata\",\n      \"order\": \"Carni"
+      },
+      {
+        "tool": "search_names",
+        "args": {
+          "arg0": {
+            "q": "Puma concolor"
+          },
+          "limit": 5
+        },
+        "status": "fail",
+        "missing": [
+          "\"limit\": ?5",
+          "Puma concolor"
+        ],
+        "seconds": 2.28,
+        "chars": 20250,
+        "answer": "{\n  \"truncated\": true,\n  \"preview\": \"{\\\"offset\\\": 0, \\\"limit\\\": 5, \\\"endOfRecords\\\": false, \\\"count\\\": 48217312, \\\"results\\\": [{\\\"key\\\": 0, \\\"nameKey\\\": 130332213, \\\"datasetKey\\\": \\\"d7dddbf4-2cf0-4f39-9b2a-bb099caae36c\\\", \\\"constituentKey\\\": \\\"d7dddbf4-2cf0-4f39-9b2a-bb099caae36c\\\", \\\"nubKey\\\": 0, \\"
+      },
+      {
+        "tool": "suggest_names",
+        "args": {
+          "arg0": {
+            "q": "Puma con"
+          }
+        },
+        "status": "fail",
+        "missing": [
+          "Puma con"
+        ],
+        "seconds": 1.67,
+        "chars": 6654,
+        "answer": "{\n  \"key\": 0,\n  \"nameKey\": 130332213,\n  \"kingdom\": \"incertae sedis\",\n  \"kingdomKey\": 0,\n  \"nubKey\": 0,\n  \"scientificName\": \"incertae sedis\",\n  \"canonicalName\": \"incertae sedis\",\n  \"rank\": \"KINGDOM\",\n  \"status\": \"DOUBTFUL\",\n  \"synonym\": false,\n  \"higherClassificationMap\": {}\n}\n{\n  \"key\": 1,\n  \"nameKe"
+      },
+      {
+        "tool": "match_name",
+        "args": {
+          "scientific_name": "Puma concolor"
+        },
+        "status": "pass",
+        "missing": [],
+        "seconds": 1.4,
+        "chars": 1476,
+        "answer": "{\n  \"usage\": {\n    \"key\": \"2435099\",\n    \"name\": \"Puma concolor (Linnaeus, 1771)\",\n    \"canonicalName\": \"Puma concolor\",\n    \"authorship\": \"(Linnaeus, 1771)\",\n    \"rank\": \"SPECIES\",\n    \"code\": \"ZOOLOGICAL\",\n    \"status\": \"ACCEPTED\",\n    \"genericName\": \"Puma\",\n    \"specificEpithet\": \"concolor\",\n    "
+      },
+      {
+        "tool": "get_name_media",
+        "args": {
+          "usage_key": 2435099,
+          "arg1": {
+            "limit": 5
+          }
+        },
+        "status": "fail",
+        "missing": [
+          "\"limit\": ?5"
+        ],
+        "seconds": 1.6,
+        "chars": 2667,
+        "answer": "{\n  \"offset\": 0,\n  \"limit\": 20,\n  \"endOfRecords\": true,\n  \"results\": [\n    {\n      \"type\": \"StillImage\",\n      \"format\": \"image/png\",\n      \"references\": \"https://doi.org/10.5281/zenodo.5235323\",\n      \"title\": \"Figure 12. Localities of Puma concolor at the Museu Paraense Emilio Goeldi.\",\n      \"des"
+      }
+    ],
+    "openlibrary": [
+      {
+        "tool": "search_books",
+        "args": {
+          "q": "the lord of the rings",
+          "limit": 5
+        },
+        "status": "fail",
+        "missing": [
+          "(?i)lord of the rings",
+          "\"author_name\""
+        ],
+        "seconds": 0.79,
+        "chars": 48,
+        "answer": "{\n  \"error\": \"blocked: host not allowed: None\"\n}"
+      },
+      {
+        "tool": "get_edition_covers",
+        "args": {
+          "olid": "OL7353617M"
+        },
+        "status": "fail",
+        "missing": [
+          "\\d"
+        ],
+        "seconds": 0.89,
+        "chars": 48,
+        "answer": "{\n  \"error\": \"blocked: host not allowed: None\"\n}"
+      },
+      {
+        "tool": "get_work_covers",
+        "args": {
+          "olid": "OL45804W"
+        },
+        "status": "fail",
+        "missing": [
+          "\\d"
+        ],
+        "seconds": 1.13,
+        "chars": 48,
+        "answer": "{\n  \"error\": \"blocked: host not allowed: None\"\n}"
+      },
+      {
+        "tool": "get_author_photos",
+        "args": {
+          "olid": "OL23919A"
+        },
+        "status": "fail",
+        "missing": [
+          "\\d"
+        ],
+        "seconds": 0.71,
+        "chars": 48,
+        "answer": "{\n  \"error\": \"blocked: host not allowed: None\"\n}"
+      },
+      {
+        "tool": "get_subject",
+        "args": {
+          "key": "fantasy"
+        },
+        "status": "fail",
+        "missing": [
+          "(?i)fantasy",
+          "\"works\""
+        ],
+        "seconds": 0.75,
+        "chars": 48,
+        "answer": "{\n  \"error\": \"blocked: host not allowed: None\"\n}"
+      },
+      {
+        "tool": "get_reading_goal",
+        "args": {},
+        "status": "fail",
+        "missing": [
+          "\"goal\""
+        ],
+        "seconds": 0.73,
+        "chars": 48,
+        "answer": "{\n  \"error\": \"blocked: host not allowed: None\"\n}"
+      },
+      {
+        "tool": "update_reading_goal",
+        "status": "not called (write tool)"
+      },
+      {
+        "tool": "list_languages",
+        "args": {
+          "limit": 5
+        },
+        "status": "fail",
+        "missing": [
+          "/languages/"
+        ],
+        "seconds": 1.0,
+        "chars": 48,
+        "answer": "{\n  \"error\": \"blocked: host not allowed: None\"\n}"
+      }
+    ]
+  }
+}

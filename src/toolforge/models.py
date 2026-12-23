@@ -16,6 +16,7 @@ class Param(BaseModel):
     type: ParamType = "string"
     required: bool = False
     description: str = ""
+    exploded: bool = False  # a query object sent as one parameter per property
 
 
 class Endpoint(BaseModel):
