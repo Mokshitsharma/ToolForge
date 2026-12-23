@@ -73,6 +73,24 @@ Benchmark across 18 cached OpenAPI specs (1887 endpoints), 5 AI-labelled referen
 Full numbers: `results/runs/20261223-052457-toolforge-eval/report.md` and `metrics.json`.
 <!-- RESULTS:END -->
 
+**Newer audit rules (23 December 2026, after the table above).** The rules were extended using the 39 disguised flaws, so all
+39 are now caught and that set no longer says anything. On a third set, committed before the change and scored once
+([score](benchmarks/heldout_flaws/score.json)), the audit catches **22 of 30** disguised flaws (73%, 95% CI 54-88%) with 0 false
+alarms on 20 clean look-alikes. The same AI agent wrote the third set and the rules, so expect less on other people's servers.
+
+**Live calls on ten more public APIs** ([arguments and expected answers](benchmarks/live_coverage/cases.json) written before the
+first run). Servers came from the LLM designer and were not edited by hand. Read-only tools only.
+
+| Run | Calls that returned the expected data |
+|---|---|
+| [First](benchmarks/live_coverage/first_run.json) | 18 of 59 |
+| [After three generator fixes](benchmarks/live_coverage/second_run.json), same designs | **38 of 59** |
+
+Eight of the ten APIs now answer at least one tool. Most of the 21 remaining failures: Jikan did not respond at all that day (8), tools
+that need a login (7), and answers over the 2 MB limit (3). The calls that work are not proof that a tool is useful.
+
+The three example servers in this repository:
+
 | API | Endpoints | Tools | Live tests passed | Security | Notes |
 |---|---|---|---|---|---|
 | [Swagger Petstore](examples/petstore/SCORECARD.md) | 19 | 8 | 6/8 | 81/100 | Round 1 found 2 design bugs; the redesign fixed both. The 2 failures are the sandbox's `HTTP 500`s. |
@@ -168,7 +186,7 @@ localhost by default. Put authentication in front of it before exposing it (the
 ## Tests
 
 ```bash
-pytest          # 275 tests (272 passed, 3 skipped on 2026-12-23), offline: heuristic agents + a local fake API
+pytest          # 330 tests (327 passed, 3 skipped on 2026-12-23), offline: heuristic agents + a local fake API
 ```
 
 CI (`.github/workflows/ci.yml`) runs the suite on Python 3.11 to 3.13 and fails if any
@@ -182,8 +200,8 @@ example server's security score drops below 80. It also runs `ruff` and `mypy` (
   `--allow-writes` only against sandbox or test APIs.
 - Only JSON request bodies become tool parameters. Write tools for APIs that take form-encoded
   bodies (all of Stripe's) are generated without their body fields.
-- The audit is rule-based. Paraphrased instructions, look-alike letters, values assembled
-  across functions or classes, and rarer ways to run code (`ctypes`, `code`) still get through.
+- The audit is rule-based. Reworded or spaced-out instructions, HTML-entity or ROT13 text, `getattr` chains, code loaded
+  from a file, and deletes described only in the request body still get through.
 
 ## Licence
 

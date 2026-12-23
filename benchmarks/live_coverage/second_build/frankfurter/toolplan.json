@@ -1,0 +1,35 @@
+{
+  "server_name": "frankfurter",
+  "summary": "retrieve current and historical foreign exchange rates",
+  "tools": [
+    {
+      "name": "get_latest_rates",
+      "op_key": "get_latest",
+      "description": "Fetch the latest foreign exchange rates. Returns rates for all currencies relative to EUR by default; you can add optional base or symbols via query parameters if needed, but they are not required for basic usage.",
+      "params": []
+    },
+    {
+      "name": "get_historical_rates",
+      "op_key": "get_date",
+      "description": "Retrieve exchange rates for a specific past date. Provide the date in YYYY-MM-DD format; the base currency defaults to EUR unless overridden.",
+      "params": [
+        "date"
+      ]
+    },
+    {
+      "name": "get_rate_period",
+      "op_key": "get_start_date_end_date",
+      "description": "Get exchange rates for each day in a date range. Supply start_date and end_date in YYYY-MM-DD format; the response includes daily rates for the period.",
+      "params": [
+        "start_date",
+        "end_date"
+      ]
+    },
+    {
+      "name": "list_currencies",
+      "op_key": "get_currencies",
+      "description": "List all supported currency codes and their full names.",
+      "params": []
+    }
+  ]
+}

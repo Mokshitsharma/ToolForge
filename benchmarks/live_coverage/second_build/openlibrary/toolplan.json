@@ -1,0 +1,71 @@
+{
+  "server_name": "open_library",
+  "summary": "Provides agents with search and lookup capabilities for books, authors, works, subjects, and reading goals via the Open Library API",
+  "tools": [
+    {
+      "name": "search_books",
+      "op_key": "search_json_search_json_get",
+      "description": "Searches the Open Library catalog for works matching a query string. Use the q parameter for keywords and optionally limit, offset, or page to control pagination.",
+      "params": [
+        "q",
+        "limit",
+        "offset",
+        "page"
+      ]
+    },
+    {
+      "name": "get_edition_covers",
+      "op_key": "edition_covers_books__olid__covers_json_get",
+      "description": "Retrieves cover image information for a specific edition identified by its Open Library ID (OLID).",
+      "params": [
+        "olid"
+      ]
+    },
+    {
+      "name": "get_work_covers",
+      "op_key": "work_covers_works__olid__covers_json_get",
+      "description": "Gets cover image data for a work identified by its Open Library ID (OLID).",
+      "params": [
+        "olid"
+      ]
+    },
+    {
+      "name": "get_author_photos",
+      "op_key": "author_photos_authors__olid__photos_json_get",
+      "description": "Fetches available photos for an author using the author's Open Library ID (OLID).",
+      "params": [
+        "olid"
+      ]
+    },
+    {
+      "name": "get_subject",
+      "op_key": "subject_json_subjects__key__json_get",
+      "description": "Retrieves metadata for a subject key, including optional details about works and facets.",
+      "params": [
+        "key"
+      ]
+    },
+    {
+      "name": "get_reading_goal",
+      "op_key": "get_reading_goals_endpoint_reading_goal_json_get",
+      "description": "Gets the user's reading goal for a given year; omit the year to retrieve the current goal.",
+      "params": [
+        "year"
+      ]
+    },
+    {
+      "name": "update_reading_goal",
+      "op_key": "update_reading_goal_endpoint_reading_goal_json_post",
+      "description": "Updates the user's reading goal. This operation modifies stored data; no parameters are required as the request body contains the new goal information.",
+      "params": []
+    },
+    {
+      "name": "list_languages",
+      "op_key": "list_languages_languages_json_get",
+      "description": "Lists available languages in the Open Library system; optionally limit the number of results.",
+      "params": [
+        "limit"
+      ]
+    }
+  ]
+}

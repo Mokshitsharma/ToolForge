@@ -1,0 +1,76 @@
+{
+  "server_name": "species_api",
+  "summary": "Provides taxonomic lookup, parsing, and search of species names from GBIF Checklist Bank.",
+  "tools": [
+    {
+      "name": "parse_name",
+      "op_key": "parseName",
+      "description": "Parses a single scientific name string and returns its components. Use when you have a raw name to interpret. Returns parsed parts without modifying any data.",
+      "params": [
+        "name"
+      ]
+    },
+    {
+      "name": "parse_names_batch",
+      "op_key": "parseName_1",
+      "description": "Parses a list of scientific names supplied in the request body. Useful for bulk name interpretation. No data is changed on the server.",
+      "params": [
+        "body"
+      ]
+    },
+    {
+      "name": "get_name_usage",
+      "op_key": "getNameUsage",
+      "description": "Retrieves the full name usage record for a given usageKey. Use to obtain taxonomic details, classification, and metadata for a specific species entry.",
+      "params": [
+        "usageKey"
+      ]
+    },
+    {
+      "name": "get_name_synonyms",
+      "op_key": "getNameUsageSynonyms",
+      "description": "Fetches synonyms for a name usage identified by usageKey (and required arg1). Use when you need alternative scientific names associated with the primary usage.",
+      "params": [
+        "usageKey",
+        "arg1"
+      ]
+    },
+    {
+      "name": "search_names",
+      "op_key": "searchNames",
+      "description": "Performs a full‑text search over name usages. Provide the main query (arg0) and optionally limit/offset for pagination. Returns matching usages with basic info.",
+      "params": [
+        "arg0",
+        "limit",
+        "offset"
+      ]
+    },
+    {
+      "name": "suggest_names",
+      "op_key": "suggestNames",
+      "description": "Provides autocomplete suggestions for a partial name (arg0). Useful for interactive name lookup interfaces. Returns a short list of candidate names.",
+      "params": [
+        "arg0"
+      ]
+    },
+    {
+      "name": "match_name",
+      "op_key": "matchNames",
+      "description": "Runs the fuzzy name matching service. Supply a scientificName and optionally taxonRank and strict mode to get the best matching usageKey. No data is altered.",
+      "params": [
+        "scientificName",
+        "taxonRank",
+        "strict"
+      ]
+    },
+    {
+      "name": "get_name_media",
+      "op_key": "getNameUsageMedia",
+      "description": "Retrieves media items (images, videos, etc.) linked to a name usage identified by usageKey (and required arg1). Use to obtain visual resources for a species.",
+      "params": [
+        "usageKey",
+        "arg1"
+      ]
+    }
+  ]
+}

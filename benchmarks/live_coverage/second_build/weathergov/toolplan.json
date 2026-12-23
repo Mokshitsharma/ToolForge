@@ -1,0 +1,64 @@
+{
+  "server_name": "weather_gov",
+  "summary": "Provides weather forecasts, alerts, observations, and product data from the National Weather Service.",
+  "tools": [
+    {
+      "name": "get_point_info",
+      "op_key": "point",
+      "description": "Retrieves location metadata for a given latitude and longitude, including the forecast office and gridpoint identifiers. Use when you need to translate coordinates to a forecast grid.",
+      "params": [
+        "latitude",
+        "longitude"
+      ]
+    },
+    {
+      "name": "get_gridpoint_forecast",
+      "op_key": "gridpoint_forecast",
+      "description": "Gets the 7‑day forecast for a specific gridpoint identified by office (wfo) and X,Y coordinates. Use after obtaining gridpoint from point endpoint. Returns daily forecast periods.",
+      "params": [
+        "wfo",
+        "x",
+        "y"
+      ]
+    },
+    {
+      "name": "get_active_alerts",
+      "op_key": "alerts_active",
+      "description": "Returns currently active weather alerts, optionally filterable by status, message type, event, etc. Use to check for ongoing warnings for a region.",
+      "params": []
+    },
+    {
+      "name": "get_zone_forecast",
+      "op_key": "zone_forecast",
+      "description": "Provides the forecast for a specific zone (e.g., county or marine zone) identified by its type and zoneId. Useful for area‑based forecasts.",
+      "params": [
+        "type",
+        "zoneId"
+      ]
+    },
+    {
+      "name": "get_latest_station_observation",
+      "op_key": "station_observation_latest",
+      "description": "Fetches the most recent observation from a weather station identified by stationId. Use for real‑time temperature, wind, and other conditions.",
+      "params": [
+        "stationId"
+      ]
+    },
+    {
+      "name": "get_zone_observations",
+      "op_key": "zone_obs",
+      "description": "Retrieves recent observations for a forecast zone, with optional time range. Use to get recent conditions across a zone.",
+      "params": [
+        "zoneId"
+      ]
+    },
+    {
+      "name": "get_product",
+      "op_key": "product",
+      "description": "Downloads a specific NWS product (e.g., text forecast) by its productId. Use when you need the raw product content.",
+      "params": [
+        "productId"
+      ]
+    }
+  ]
+}
