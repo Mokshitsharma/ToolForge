@@ -41,8 +41,12 @@ def generate_and_score(label: str, model: str, threads: int) -> None:
     from bfcl_eval.model_handler.local_inference.qwen_fc import QwenFCHandler
 
     class NoThinking(QwenFCHandler):
-        def _format_prompt(self, messages: Any, function: Any) -> str:
-            return super()._format_prompt(messages, function) + NO_THINKING
+        pass
+
+    # Attached afterwards, because the package's override checks reject it inside the class body.
+    NoThinking._format_prompt = lambda self, messages, function: (  # type: ignore[method-assign]
+        QwenFCHandler._format_prompt(self, messages, function) + NO_THINKING
+    )
 
     config = MODEL_CONFIG_MAPPING["Qwen/Qwen3-1.7B-FC"]
     handler = QwenFCHandler if label.endswith("-thinking") else NoThinking

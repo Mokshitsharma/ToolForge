@@ -6,7 +6,7 @@ import json
 
 import pytest
 
-from finetune import bfcl
+from finetune import bench, bfcl
 
 
 def test_paired_counts_and_exact_p_value():
@@ -51,3 +51,9 @@ def test_disagreement_with_the_official_count_is_an_error(tmp_path, monkeypatch)
     _write(tmp_path, "base", set(), correct=1)
     with pytest.raises(ValueError, match="do not match"):
         bfcl.outcomes("base")
+
+
+def test_serving_summary():
+    result = bench.summary([0.1] * 95 + [1.0] * 5, [10] * 100, wall=5.0)
+    assert (result["p50_ms"], result["p95_ms"]) == (100, 1000)
+    assert result["requests_per_second"] == 20 and result["output_tokens_per_second"] == 200

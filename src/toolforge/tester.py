@@ -1,10 +1,12 @@
 """Tester agent: connects to a generated server over MCP and uses its tools the way a
 real agent would, then reports which tools work and what is wrong with the rest.
 
-Two implementations:
+Three implementations:
   * GroqTester      - an LLM explores the tools with function calling, chaining real
                       results (list pets -> take an id -> get that pet), then reviews
                       each tool's design.
+  * LocalTester     - the same loop with a model on your own machine, such as the
+                      fine-tuned one from `finetune/`, behind an OpenAI-compatible server.
   * HeuristicTester - offline and deterministic: calls each tool once with arguments
                       synthesized from its JSON schema.
 
@@ -16,9 +18,13 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import time
 from collections.abc import Callable
+from types import SimpleNamespace
 from typing import Any, Protocol
+
+import httpx
 
 from . import mcp_client
 from .designer import DEFAULT_MODELS, strict_schema
@@ -261,6 +267,33 @@ class GroqTester:
         ]
 
 
+class _LocalClient:
+    """The one call the tester needs from an OpenAI-compatible server (vLLM, llama.cpp...)."""
+
+    def __init__(self, base_url: str, timeout: float = 300) -> None:
+        self.url = base_url.rstrip("/") + "/chat/completions"
+        self.timeout = timeout
+        self.chat = SimpleNamespace(completions=self)
+
+    def create(self, **request: Any) -> Any:
+        # The model is trained with thinking off; servers that don't know the option ignore it.
+        request["chat_template_kwargs"] = {"enable_thinking": False}
+        request.setdefault("temperature", 0)
+        response = httpx.post(self.url, json=request, timeout=self.timeout)
+        response.raise_for_status()
+        body = response.json()
+        for choice in body["choices"]:
+            choice["message"].setdefault("tool_calls", None)
+        return json.loads(json.dumps(body), object_hook=lambda d: SimpleNamespace(**d))
+
+
+class LocalTester(GroqTester):
+    def __init__(self, model: str | None = None, max_steps: int = 24) -> None:
+        self.client = _LocalClient(os.environ.get("TOOLFORGE_LOCAL_URL", "http://127.0.0.1:1053/v1"))  # type: ignore[assignment]
+        self.model = model or os.environ.get("TOOLFORGE_LOCAL_MODEL", "toolforge-1.7b")
+        self.max_steps = max_steps
+
+
 def make_tester(kind: str, model: str | None = None) -> Tester | None:
     if kind == "none":
         return None
@@ -268,4 +301,6 @@ def make_tester(kind: str, model: str | None = None) -> Tester | None:
         return HeuristicTester()
     if kind == "groq":
         return GroqTester(model)
-    raise ValueError(f"unknown tester {kind!r}; use groq, heuristic or none")
+    if kind == "local":
+        return LocalTester(model)
+    raise ValueError(f"unknown tester {kind!r}; use groq, local, heuristic or none")

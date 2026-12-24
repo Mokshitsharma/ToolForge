@@ -88,7 +88,7 @@ def build(
     spec: str = typer.Argument(..., help="Path or URL of an OpenAPI 3.x spec (JSON or YAML)"),
     out: str = typer.Option("", "--out", "-o", help="Output directory (default: generated/<name>)"),
     designer: str = typer.Option("auto", help="auto | groq | gemini | claude | heuristic"),
-    tester: str = typer.Option("auto", help="auto | groq | heuristic | none"),
+    tester: str = typer.Option("auto", help="auto | groq | local | heuristic | none"),
     model: str = typer.Option("", help="Override the designer's model ID"),
     max_tools: int = typer.Option(12, help="Maximum number of tools in the server"),
     allow_writes: bool = typer.Option(
