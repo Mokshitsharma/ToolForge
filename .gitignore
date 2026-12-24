@@ -35,3 +35,7 @@ build/
 
 # private working notes
 brain/
+
+# Fine-tuning data and weights
+finetune/data/
+finetune/out/
