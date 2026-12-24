@@ -45,19 +45,25 @@ All of these rows are removed before training. Near-duplicate questions still ne
 
 ## Hardware
 
-An RTX 3050 PC; earlier notes say 6 GB, so step 1 confirms it. Unsloth lists 3.5 GB as the absolute minimum for 4-bit QLoRA on a 3B model, so SFT on 1.7B should fit. Its 5 GB figure for GRPO covers models up to 1.5B, so GRPO on 1.7B is **unproven** here. Free Kaggle GPUs are the fallback. No paid compute.
+- **Google Colab, free tier:** all GPU work. Colab does not guarantee a GPU type or session length, so step 1 records what it gives. A T4 (16 GB) is the usual free GPU.
+- **Dev PC (no NVIDIA GPU):** data preparation, tests, scoring, CPU serving of the GGUF model and the ToolForge changes.
+- No paid compute. Free Kaggle GPUs are the backup if Colab gives no GPU.
+
+**Built for disconnects:** one notebook per GPU step, checkpoints saved to Google Drive during training, and every run can resume. A T4 has no native bf16, so training uses fp16 there.
+
+Unsloth lists 3.5 GB as the absolute minimum for 4-bit QLoRA on a 3B model, and 5 GB for GRPO on models up to 1.5B. Both SFT and GRPO on 1.7B should therefore fit in 16 GB; step 1 checks SFT.
 
 ## Steps
 
 | # | Step | Where | Done when |
 |---|---|---|---|
-| 1 | GPU check: VRAM, CUDA, bf16, then a 20-step QLoRA run | GPU PC | Peak VRAM and seconds per step are recorded. They set the model size and run length |
+| 1 | GPU check: VRAM, CUDA, bf16, then a 20-step QLoRA run | Colab | Peak VRAM and seconds per step are recorded. They set the model size and run length |
 | 2 | Data script: convert to the Qwen chat format, remove leaks, split, test | Dev PC | Tests pass; row counts and removed rows are saved |
-| 3 | Baseline: BFCL on the base model and Groq | GPU PC | Scores saved with package version and model revision |
-| 4 | SFT with QLoRA: 4-bit NF4, rank 16, max length 1,536, batch 1 with gradient accumulation, checkpointing on | GPU PC, overnight | Best validation checkpoint saved with `run_info.json` |
-| 5 | BFCL on the SFT model, then error analysis by type: wrong tool, wrong argument, bad format, needless call | GPU PC | Result table and paired test |
-| 6 | GRPO, reward = the call matches the reference call (tool name and arguments) | GPU PC or Kaggle | Reward curve and BFCL score |
-| 7 | Quantize; serve with vLLM (WSL2 or Kaggle) and as GGUF on CPU | GPU PC or Kaggle | Accuracy lost, p50/p95 latency and throughput at 1, 4 and 8 parallel requests |
+| 3 | Baseline: BFCL on the base model and Groq | Colab | Scores saved with package version and model revision |
+| 4 | SFT with QLoRA: 4-bit NF4, rank 16, max length 1,536, batch 1 with gradient accumulation, checkpointing on | Colab, resumable | Best validation checkpoint saved with `run_info.json` |
+| 5 | BFCL on the SFT model, then error analysis by type: wrong tool, wrong argument, bad format, needless call | Colab | Result table and paired test |
+| 6 | GRPO, reward = the call matches the reference call (tool name and arguments) | Colab | Reward curve and BFCL score |
+| 7 | Quantize; serve with vLLM on Colab and as GGUF on the dev PC's CPU | Colab + dev PC | Accuracy lost, p50/p95 latency and throughput at 1, 4 and 8 parallel requests |
 | 8 | `LocalTester` in ToolForge, model card, README section | Dev PC | Existing tests still pass; live check from rule 5 reported |
 
 **Stop points**
@@ -71,6 +77,7 @@ An RTX 3050 PC; earlier notes say 6 GB, so step 1 confirms it. Unsloth lists 3.5
 
 ```
 finetune/            data, training, merge and evaluation scripts, configs, its own requirements file
+finetune/notebooks/  thin Colab notebooks that only call those scripts
 results/finetune/    metrics and run_info.json for each run
 ```
 
