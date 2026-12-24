@@ -1,0 +1,25 @@
+{
+  "gpu": "Tesla T4",
+  "vram_gb": 14.56,
+  "cuda": "13.0",
+  "torch": "2.14.1+cu130",
+  "native_bf16": false,
+  "peak_vram_gb": 11.74,
+  "median_step_seconds": 15.69,
+  "loss_first_5": 0.579,
+  "loss_last_5": 0.223,
+  "rows": {
+    "train": 11481,
+    "val": 609,
+    "too_long": 355
+  },
+  "full_run_steps": 1435,
+  "full_run_hours_estimate": 6.3,
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.27.1",
+    "peft": "0.22.0",
+    "accelerate": "1.16.0",
+    "bitsandbytes": "0.51.0"
+  }
+}

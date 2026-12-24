@@ -1,6 +1,6 @@
 # Plan: a small tool-calling model for ToolForge
 
-Status: plan, written 25 December 2026. Nothing has been trained yet.
+Status, 25 December 2026: data prepared, GPU check passed on a free Colab T4 (peak 11.7 GB, about 15.7 s per step), first SFT run started. No benchmark scores yet.
 
 ## Goal
 
@@ -23,14 +23,7 @@ Fine-tune an open model of about 1.7B parameters to pick the right tool and fill
 
 Token counts are estimates (characters / 4).
 
-**Leak check.** Against the 11 BFCL v3 single-turn files downloaded (3,491 rows):
-
-| Training set | Rows sharing a function name | Rows sharing a question |
-|---|---|---|
-| ToolACE | 67 | 0 |
-| When2Call | 704 | 1 |
-
-All of these rows are removed before training. Near-duplicate questions still need a similarity check.
+**Leak check.** `finetune/prepare_data.py` removes training rows that share a tool name, a question or a near-identical question with BFCL: 282 from ToolACE and 897 from When2Call. No remaining row overlaps the test files inside `bfcl-eval` 2026.3.23. When2Call is then cut down so that 25% of rows are "no call"; using all of it would teach the model to refuse. Counts are in `finetune/data_report.json`.
 
 **The base model is already good.** BenchmarkList, a third-party site, reports 82.9% (non-live) and 74.6% (live) for Qwen3-1.7B on BFCL V4 single-turn calls, and 11.0% on multi-turn. Our own baseline run replaces these figures. Expect a modest gain on single-turn calls. Multi-turn is reported, not targeted.
 
@@ -39,6 +32,7 @@ All of these rows are removed before training. Near-duplicate questions still ne
 1. **Main metric:** BFCL live single-turn accuracy, base against fine-tuned, on the same questions, with a paired test (McNemar) and a 95% interval.
 2. **Success:** the interval for the gain is above zero, **and** accuracy on the irrelevance questions (no tool fits) drops by no more than 2 points.
 3. All choices (data mix, learning rate, checkpoint) use a validation split cut from the training data. BFCL is run on the base model and on each final model only.
+   The model is trained with Qwen3's thinking switched off, so the paired test uses the base model with thinking off too. The base model with thinking on, the leaderboard's own setting, is reported next to it.
 4. Compare four systems: base, SFT, SFT + GRPO, and `openai/gpt-oss-120b` on Groq's free tier. If quota runs out, use a fixed random subset for all four and say so.
 5. **ToolForge check:** run the tester with each model on the ten servers in `benchmarks/live_coverage/second_build`. Report valid calls and tools passed. Public APIs vary from day to day, so run all models on the same day.
 6. Publish the result even if the fine-tune loses.
@@ -61,7 +55,7 @@ Unsloth lists 3.5 GB as the absolute minimum for 4-bit QLoRA on a 3B model, and 
 | 1 | GPU check: VRAM, CUDA, bf16, then a 20-step QLoRA run | Colab | Peak VRAM and seconds per step are recorded. They set the model size and run length |
 | 2 | Data script: convert to the Qwen chat format, remove leaks, split, test | Dev PC | Tests pass; row counts and removed rows are saved |
 | 3 | Baseline: BFCL on the base model and Groq | Colab | Scores saved with package version and model revision |
-| 4 | SFT with QLoRA: 4-bit NF4, rank 16, max length 1,536, batch 1 with gradient accumulation, checkpointing on | Colab, resumable | Best validation checkpoint saved with `run_info.json` |
+| 4 | SFT with QLoRA: 4-bit NF4, rank 16, max length 1,536, batch 4 x 4 accumulation, one pass over the data (two would take about 6 hours), checkpointing on | Colab, resumable | Best validation checkpoint saved with `run_info.json` |
 | 5 | BFCL on the SFT model, then error analysis by type: wrong tool, wrong argument, bad format, needless call | Colab | Result table and paired test |
 | 6 | GRPO, reward = the call matches the reference call (tool name and arguments) | Colab | Reward curve and BFCL score |
 | 7 | Quantize; serve with vLLM on Colab and as GGUF on the dev PC's CPU | Colab + dev PC | Accuracy lost, p50/p95 latency and throughput at 1, 4 and 8 parallel requests |

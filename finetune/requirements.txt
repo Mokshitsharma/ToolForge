@@ -1,0 +1,5 @@
+# Training only (Google Colab already has torch). Not needed to use ToolForge.
+transformers==5.27.1
+peft==0.22.0
+accelerate==1.16.0
+bitsandbytes==0.51.0
