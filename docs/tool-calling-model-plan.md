@@ -1,0 +1,88 @@
+# Plan: a small tool-calling model for ToolForge
+
+Status: plan, written 25 December 2026. Nothing has been trained yet.
+
+## Goal
+
+Fine-tune an open model of about 1.7B parameters to pick the right tool and fill in its arguments, measure it on a public benchmark, and use it as a local option for ToolForge's tester agent.
+
+**Where it fits.** `GroqTester` in `src/toolforge/tester.py` explores a generated MCP server through function calling. The new model becomes a `LocalTester` behind the same interface, talking to an OpenAI-compatible server.
+
+**What it will not change.** The tool-selection F1 (0.642) measures the *designer*, which chooses the endpoints to expose. That is a different task. Pass or fail in the tester still comes from recorded calls, never from the model.
+
+## Model and data
+
+| Item | Choice | Checked on 25 December 2026 |
+|---|---|---|
+| Base model | `Qwen/Qwen3-1.7B` | Apache-2.0, no access request |
+| Fallback | `Qwen/Qwen3-0.6B` | Apache-2.0, no access request |
+| Training: calls | `Team-ACE/ToolACE`, 11,300 rows | Apache-2.0. Synthetic. About 97% of rows are under roughly 1,536 tokens |
+| Training: when *not* to call | `nvidia/When2Call` SFT split, 15,000 rows | CC-BY-4.0. Refusals and follow-up questions, no calls |
+| Optional extra | `Salesforce/xlam-function-calling-60k` | CC-BY-4.0, but needs a Hugging Face login and accepting its terms |
+| Test | Berkeley Function Calling Leaderboard (BFCL), run with `bfcl-eval` | Apache-2.0, latest package 2026.3.23 |
+
+Token counts are estimates (characters / 4).
+
+**Leak check.** Against the 11 BFCL v3 single-turn files downloaded (3,491 rows):
+
+| Training set | Rows sharing a function name | Rows sharing a question |
+|---|---|---|
+| ToolACE | 67 | 0 |
+| When2Call | 704 | 1 |
+
+All of these rows are removed before training. Near-duplicate questions still need a similarity check.
+
+**The base model is already good.** BenchmarkList, a third-party site, reports 82.9% (non-live) and 74.6% (live) for Qwen3-1.7B on BFCL V4 single-turn calls, and 11.0% on multi-turn. Our own baseline run replaces these figures. Expect a modest gain on single-turn calls. Multi-turn is reported, not targeted.
+
+## Measurement rules, fixed before training
+
+1. **Main metric:** BFCL live single-turn accuracy, base against fine-tuned, on the same questions, with a paired test (McNemar) and a 95% interval.
+2. **Success:** the interval for the gain is above zero, **and** accuracy on the irrelevance questions (no tool fits) drops by no more than 2 points.
+3. All choices (data mix, learning rate, checkpoint) use a validation split cut from the training data. BFCL is run on the base model and on each final model only.
+4. Compare four systems: base, SFT, SFT + GRPO, and `openai/gpt-oss-120b` on Groq's free tier. If quota runs out, use a fixed random subset for all four and say so.
+5. **ToolForge check:** run the tester with each model on the ten servers in `benchmarks/live_coverage/second_build`. Report valid calls and tools passed. Public APIs vary from day to day, so run all models on the same day.
+6. Publish the result even if the fine-tune loses.
+
+## Hardware
+
+An RTX 3050 PC; earlier notes say 6 GB, so step 1 confirms it. Unsloth lists 3.5 GB as the absolute minimum for 4-bit QLoRA on a 3B model, so SFT on 1.7B should fit. Its 5 GB figure for GRPO covers models up to 1.5B, so GRPO on 1.7B is **unproven** here. Free Kaggle GPUs are the fallback. No paid compute.
+
+## Steps
+
+| # | Step | Where | Done when |
+|---|---|---|---|
+| 1 | GPU check: VRAM, CUDA, bf16, then a 20-step QLoRA run | GPU PC | Peak VRAM and seconds per step are recorded. They set the model size and run length |
+| 2 | Data script: convert to the Qwen chat format, remove leaks, split, test | Dev PC | Tests pass; row counts and removed rows are saved |
+| 3 | Baseline: BFCL on the base model and Groq | GPU PC | Scores saved with package version and model revision |
+| 4 | SFT with QLoRA: 4-bit NF4, rank 16, max length 1,536, batch 1 with gradient accumulation, checkpointing on | GPU PC, overnight | Best validation checkpoint saved with `run_info.json` |
+| 5 | BFCL on the SFT model, then error analysis by type: wrong tool, wrong argument, bad format, needless call | GPU PC | Result table and paired test |
+| 6 | GRPO, reward = the call matches the reference call (tool name and arguments) | GPU PC or Kaggle | Reward curve and BFCL score |
+| 7 | Quantize; serve with vLLM (WSL2 or Kaggle) and as GGUF on CPU | GPU PC or Kaggle | Accuracy lost, p50/p95 latency and throughput at 1, 4 and 8 parallel requests |
+| 8 | `LocalTester` in ToolForge, model card, README section | Dev PC | Existing tests still pass; live check from rule 5 reported |
+
+**Stop points**
+- After step 1: if 1.7B does not fit, use 0.6B.
+- After step 5: if SFT shows no gain, fix the data once and retrain once. If there is still no gain, publish that and skip to step 7.
+- Step 6 is optional. Steps 1-5, 7 and 8 already make a complete project.
+
+**Reuse.** GanitGuru's `train_lora.py` (time budget, smoke mode, resume), `merge.py` and `train_grpo.py` are the starting point. They have not been run on a GPU yet, so step 1 also tests them.
+
+## Layout
+
+```
+finetune/            data, training, merge and evaluation scripts, configs, its own requirements file
+results/finetune/    metrics and run_info.json for each run
+```
+
+Weights and datasets stay out of git. Training packages stay out of ToolForge's main requirements.
+
+## Resume line, filled in only with measured numbers
+
+> Fine-tuned a 1.7B open model for tool calling with QLoRA: __% to __% on BFCL live single-turn, served with vLLM at __ ms p95.
+
+## Sources
+
+- [BFCL code and instructions](https://github.com/ShishirPatil/gorilla/tree/main/berkeley-function-call-leaderboard), [BFCL data](https://huggingface.co/datasets/gorilla-llm/Berkeley-Function-Calling-Leaderboard)
+- [ToolACE](https://huggingface.co/datasets/Team-ACE/ToolACE), [When2Call](https://huggingface.co/datasets/nvidia/When2Call), [xLAM 60k](https://huggingface.co/datasets/Salesforce/xlam-function-calling-60k)
+- [Qwen3-1.7B scores on BenchmarkList](https://benchmarklist.com/models/qwen3-1.7b-5/)
+- Unsloth: [VRAM table](https://unsloth.ai/docs/get-started/fine-tuning-for-beginners/unsloth-requirements.md), [GRPO](https://unsloth.ai/blog/grpo)
