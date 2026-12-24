@@ -50,6 +50,9 @@ def generate_and_score(label: str, model: str, threads: int) -> None:
 
     config = MODEL_CONFIG_MAPPING["Qwen/Qwen3-1.7B-FC"]
     handler = QwenFCHandler if label.endswith("-thinking") else NoThinking
+    # The final summary table looks up every label scored so far, not only this one.
+    for scored in (ROOT / "score").glob("*/"):
+        MODEL_CONFIG_MAPPING.setdefault(scored.name, replace(config, model_name=scored.name, display_name=scored.name))
     MODEL_CONFIG_MAPPING[label] = replace(config, model_name=model, display_name=label, model_handler=handler)
     generate(
         model=[label], test_category=CATEGORIES, temperature=0.001, include_input_log=False, exclude_state_log=False,

@@ -1,6 +1,6 @@
 #!/bin/bash
 # After training: merge, then run BFCL on the base model (thinking on and off) and the fine-tuned one.
-#   bash finetune/score_all.sh        (from the folder that holds finetune/)
+#   bash finetune/score_all.sh [sft]  (from the folder that holds finetune/)
 # Needs two extra Python environments, because bfcl-eval and vLLM pin different packages:
 #   EVAL_PY (bfcl-eval==2026.3.23, soundfile) and VLLM (vllm==0.35.0).
 # Finished runs are skipped, so it can be started again after a disconnect.
@@ -9,6 +9,8 @@ EVAL_PY=${EVAL_PY:-/content/ev/bin/python}
 VLLM=${VLLM:-/content/vl/bin/vllm}
 BASE=${BASE:-Qwen/Qwen3-1.7B}
 OUT="$PWD/finetune/out"
+RUN=${1:-sft}                 # the training run to score: finetune/out/$RUN/final
+MERGED="$OUT/merged-$RUN"
 mkdir -p "$OUT/logs"
 say() { echo "$(date +%H:%M:%S) $*"; }
 
@@ -33,13 +35,15 @@ score() { # label model
   else say "$1 FAILED"; tail -n 25 "$OUT/logs/$1.log"; return 1; fi
 }
 
-if [ ! -f "$OUT/merged/config.json" ]; then
-  python -m finetune.merge "$OUT/sft/final" "$OUT/merged" 2> "$OUT/logs/merge.log" || { tail -n 25 "$OUT/logs/merge.log"; exit 1; }
+if [ ! -f "$MERGED/config.json" ]; then
+  python -m finetune.merge "$OUT/$RUN/final" "$MERGED" 2> "$OUT/logs/merge.log" || { tail -n 25 "$OUT/logs/merge.log"; exit 1; }
 fi
-serve "$OUT/merged" && score sft "$OUT/merged"; stop
-serve "$BASE" && score base "$BASE" && score base-thinking "$BASE"; stop
+serve "$MERGED" && score "$RUN" "$MERGED"; stop
+if [ ! -f "$OUT/done.base" ] || [ ! -f "$OUT/done.base-thinking" ]; then
+  serve "$BASE" && score base "$BASE" && score base-thinking "$BASE"; stop
+fi
 for before in base base-thinking; do
-  "$EVAL_PY" -m finetune.bfcl --compare $before sft > "$OUT/compare_${before}_sft.json" && say "compared $before with sft"
+  "$EVAL_PY" -m finetune.bfcl --compare $before "$RUN" > "$OUT/compare_${before}_$RUN.json" && say "compared $before with $RUN"
 done
 tar -czf "$OUT/bfcl.tar.gz" -C "$OUT" bfcl logs $(cd "$OUT" && ls compare_*.json)
 say "finished"

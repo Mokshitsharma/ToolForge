@@ -45,7 +45,8 @@ def main() -> None:
     p.add_argument("--data", type=Path, default=HERE / "data" / "val.jsonl")
     a = p.parse_args()
     rows = [json.loads(line) for line in a.data.read_text(encoding="utf-8").splitlines()]
-    rows = [r for r in rows if r["kind"] == "call"]
+    # First replies only: servers want ids on earlier tool calls, which the training rows don't have.
+    rows = [r for r in rows if r["kind"] == "call" and len(json.loads(r["messages"])) == 2]
     levels = (1, 4, 8)
     if len(rows) < a.requests * len(levels) + 8:
         p.error(f"only {len(rows)} prompts; lower --requests")

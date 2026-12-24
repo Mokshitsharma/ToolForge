@@ -262,6 +262,10 @@ def convert_when2call(row: dict[str, Any]) -> list[dict[str, Any]]:
         raise Skip("not a plain question and answer")
     if _CJK.search(messages[0]["content"]):
         raise Skip("Chinese, Japanese or Korean text")
+    if "?" in messages[1]["content"]:
+        # Many of these ask for optional details although every required one is known. The first
+        # model trained on them stopped calling and asked instead, so only plain refusals are kept.
+        raise Skip("reply is a clarifying question")
     return [_row("when2call", question_key(messages[0]["content"]), tools, messages)]
 
 
@@ -402,7 +406,7 @@ def write_jsonl(path: Path, rows: list[dict[str, Any]]) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=(__doc__ or "").splitlines()[0])
     parser.add_argument("--data", type=Path, default=HERE / "data", help="folder for downloads and output")
-    parser.add_argument("--no-call-share", type=float, default=0.25, help="share of rows whose answer is no call")
+    parser.add_argument("--no-call-share", type=float, default=0.15, help="share of rows whose answer is no call")
     parser.add_argument("--val-share", type=float, default=0.05)
     parser.add_argument("--seed", type=int, default=7)
     args = parser.parse_args()

@@ -1,6 +1,6 @@
 # Plan: a small tool-calling model for ToolForge
 
-Status, 25 December 2026: data prepared, GPU check passed on a free Colab T4 (peak 11.7 GB, about 15.7 s per step), first SFT run started. No benchmark scores yet.
+Status, 25 December 2026: the first SFT run scored **below** the base model on the main metric (62.8% against 66.1%). The cause was found in the training data, and the one planned retrain is running. See [the results](tool-calling-model-results.md).
 
 ## Goal
 
@@ -23,7 +23,7 @@ Fine-tune an open model of about 1.7B parameters to pick the right tool and fill
 
 Token counts are estimates (characters / 4).
 
-**Leak check.** `finetune/prepare_data.py` removes training rows that share a tool name, a question or a near-identical question with BFCL: 282 from ToolACE and 897 from When2Call. No remaining row overlaps the test files inside `bfcl-eval` 2026.3.23. When2Call is then cut down so that 25% of rows are "no call"; using all of it would teach the model to refuse. Counts are in `finetune/data_report.json`.
+**Leak check.** `finetune/prepare_data.py` removes training rows that share a tool name, a question or a near-identical question with BFCL: 282 from ToolACE and 897 from When2Call. No remaining row overlaps the test files inside `bfcl-eval` 2026.3.23. When2Call is then cut down so that 25% of rows are "no call" in run 1 and 15% in run 2; using all of it would teach the model to refuse. (Run 2 also drops its follow-up questions, so its own removed-row count differs.) Counts are in `finetune/data_report.json`.
 
 **The base model is already good.** BenchmarkList, a third-party site, reports 82.9% (non-live) and 74.6% (live) for Qwen3-1.7B on BFCL V4 single-turn calls, and 11.0% on multi-turn. Our own baseline run replaces these figures. Expect a modest gain on single-turn calls. Multi-turn is reported, not targeted.
 

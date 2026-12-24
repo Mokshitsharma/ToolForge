@@ -18,7 +18,7 @@
     "questions": 5530
   },
   "settings": {
-    "no_call_share": 0.25,
+    "no_call_share": 0.15,
     "val_share": 0.05,
     "seed": 7
   },
@@ -39,30 +39,31 @@
   },
   "when2call": {
     "rows_read": 15000,
-    "conversations_kept": 13947,
+    "conversations_kept": 7200,
     "dropped": {
-      "leak: tool name is in the test set": 890,
-      "duplicate question and tools": 147,
+      "reply is a clarifying question": 7377,
+      "leak: tool name is in the test set": 386,
+      "duplicate question and tools": 22,
       "Chinese, Japanese or Korean text": 9,
-      "leak: question is close to one in the test set": 7
+      "leak: question is close to one in the test set": 6
     }
   },
   "train": {
-    "rows": 11809,
+    "rows": 10408,
     "by_kind": {
       "toolace/call": 8848,
-      "toolace/no_call": 1467,
-      "when2call/no_call": 1494
+      "toolace/no_call": 771,
+      "when2call/no_call": 789
     },
-    "sha256": "bbec17e6cb8148a498b2505d4b436cf7f89cf1ec9cf3b8937681a35a57480b67"
+    "sha256": "6b50e50e398bca88cbcb0260d1f42ea4c5f5afadddaf6ccbbba81099cf322fc0"
   },
   "val": {
-    "rows": 636,
+    "rows": 573,
     "by_kind": {
       "toolace/call": 486,
-      "toolace/no_call": 88,
-      "when2call/no_call": 62
+      "toolace/no_call": 52,
+      "when2call/no_call": 35
     },
-    "sha256": "15d972ef1c806b3b7f3f0be28446ee167a9dd5e58f16d21e4f8f5cf39f64f24a"
+    "sha256": "73fea605cb4f8dc2b1e5db4d8786ad51af8a69d942107efde79c191d6e4f829b"
   }
 }

@@ -141,3 +141,13 @@ def test_split_is_stable_and_keeps_groups_together():
     assert len(train) + len(val) == 800 and 40 < len(val) < 130
     assert not {r["group"] for r in train} & {r["group"] for r in val}
     assert pd.split(rows[::-1], 0.1, seed=3) == (train, val)
+
+
+def test_when2call_keeps_refusals_and_drops_clarifying_questions():
+    def row(reply):
+        messages = [{"role": "user", "content": "Where is it playing?"}, {"role": "assistant", "content": reply}]
+        return {"tools": [json.dumps(_tool("search"))], "messages": messages}
+
+    assert pd.convert_when2call(row("I can't look that up."))[0]["kind"] == "no_call"
+    with pytest.raises(pd.Skip, match="clarifying"):
+        pd.convert_when2call(row("Which city are you in?"))

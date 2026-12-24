@@ -1,12 +1,13 @@
 #!/bin/bash
 # After score_all.sh: response time, and ToolForge's own tester agent, for the fine-tuned and base models.
-#   bash finetune/extras.sh        (from the folder that holds finetune/, src/ and benchmarks/)
+#   bash finetune/extras.sh [sft]  (from the folder that holds finetune/, src/ and benchmarks/)
 # TF_PY is a Python environment with ToolForge's dependencies. Finished steps are skipped.
 set -uo pipefail
 TF_PY=${TF_PY:-/content/tf/bin/python}
 VLLM=${VLLM:-/content/vl/bin/vllm}
 BASE=${BASE:-Qwen/Qwen3-1.7B}
 OUT="$PWD/finetune/out"
+RUN=${1:-sft}
 mkdir -p "$OUT/logs" "$OUT/extras"
 say() { echo "$(date +%H:%M:%S) $*"; }
 
@@ -35,7 +36,7 @@ run() { # label model
   kill $server 2> /dev/null; wait $server 2> /dev/null; sleep 5
 }
 
-run sft "$OUT/merged"
+run "$RUN" "$OUT/merged-$RUN"
 run base "$BASE"
 tar -czf "$OUT/extras.tar.gz" -C "$OUT" extras logs
 say "extras finished"
