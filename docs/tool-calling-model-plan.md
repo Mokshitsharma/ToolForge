@@ -47,6 +47,7 @@ All of these rows are removed before training. Near-duplicate questions still ne
 
 - **Google Colab, free tier:** all GPU work. Colab does not guarantee a GPU type or session length, so step 1 records what it gives. A T4 (16 GB) is the usual free GPU.
 - **Dev PC (no NVIDIA GPU):** data preparation, tests, scoring, CPU serving of the GGUF model and the ToolForge changes.
+- **Claude cloud session (optional):** code, data preparation and tests only. Its documented machine is 4 vCPUs, 16 GB RAM and 30 GB disk, with no GPU listed, so it does not train.
 - No paid compute. Free Kaggle GPUs are the backup if Colab gives no GPU.
 
 **Built for disconnects:** one notebook per GPU step, checkpoints saved to Google Drive during training, and every run can resume. A T4 has no native bf16, so training uses fp16 there.
