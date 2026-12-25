@@ -37,5 +37,5 @@ build/
 brain/
 
 # Fine-tuning data and weights
-finetune/data/
+finetune/data*/
 finetune/out/
