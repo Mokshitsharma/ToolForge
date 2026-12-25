@@ -18,3 +18,19 @@ Prompts come from the same public training rows as run 2 (ToolACE, When2Call), w
 3. **Success** needs all three: on BFCL live calls, at least half of the 8.7-point gap is recovered and the interval for the gain is above zero; accuracy when no tool fits drops by at most 2 points against the base model with thinking off; median response time is at least 2 times better than with thinking on.
 4. **A second public benchmark,** not used in any run so far, is scored for base, base with thinking, and the final model. BFCL has already guided run 2, so the second one is the cleaner test. Chosen on 25 December 2026, before any plan 2 result: **ACEBench** (MIT licence), English files only, the single-turn, atom and similar-API calls plus the "irrelevant" and "incomplete" questions. ACEBench and ToolACE have authors in common, so training rows that overlap with it are removed first, as was done for BFCL.
 5. One final model is scored. The result is published either way.
+
+## Gate result: passed (25 December 2026)
+
+Sampling was cut off at 4 hours, after all validation prompts and about a third of the training prompts. On the 486 validation questions with a known correct call:
+
+| | Direct | Thinking | |
+|---|---|---|---|
+| Matches the known call | 52.9% | 58.0% | +5.1 points (95% interval 1.6 to 8.7), rule: at least 4 |
+| Mean tokens written, all prompts | 88.5 | 412.9 | 4.7 times as many, rule: at least 2 |
+
+The training questions agree: +6.3 points on 3,448. The match is strict, so a correct call worded differently counts as wrong.
+
+- **Speed, one request at a time on a T4:** median 1.3 s direct, 6.3 s thinking, on 40 questions.
+- **A warning for the "no tool fits" rule:** thinking helps when the tools are unrelated (85.0% to 96.0% on 200 validation questions), but on 290 When2Call training refusals it calls a tool more often than the direct mode does (93.4% to 84.1%). Rows where the thinking model calls a tool are therefore left out, as planned.
+
+Next: a second sampling round on the training prompts not reached, then one training run. Files: `results/finetune/plan2/`.

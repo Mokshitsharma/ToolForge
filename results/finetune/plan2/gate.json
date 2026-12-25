@@ -1,0 +1,109 @@
+{
+  "prompts_answered": 5376,
+  "val/call": {
+    "thinking_against_direct": {
+      "questions": 486,
+      "before": 52.9,
+      "after": 58.0,
+      "change_points": 5.1,
+      "ci95_points": [
+        1.6,
+        8.7
+      ],
+      "fixed": 51,
+      "broken": 26,
+      "mcnemar_p": 0.0059
+    },
+    "agreed_share": 0.749,
+    "agreed_and_correct_share": 0.562
+  },
+  "val/no_call": {
+    "thinking_against_direct": {
+      "questions": 35,
+      "before": 91.4,
+      "after": 88.6,
+      "change_points": -2.9,
+      "ci95_points": [
+        -8.4,
+        2.7
+      ],
+      "fixed": 0,
+      "broken": 1,
+      "mcnemar_p": 1.0
+    },
+    "agreed_share": 1.0,
+    "agreed_and_correct_share": 0.886
+  },
+  "val/swapped": {
+    "thinking_against_direct": {
+      "questions": 200,
+      "before": 85.0,
+      "after": 96.0,
+      "change_points": 11.0,
+      "ci95_points": [
+        6.2,
+        15.8
+      ],
+      "fixed": 24,
+      "broken": 2,
+      "mcnemar_p": 1e-05
+    },
+    "agreed_share": 0.955,
+    "agreed_and_correct_share": 0.945
+  },
+  "train/call": {
+    "thinking_against_direct": {
+      "questions": 3448,
+      "before": 54.5,
+      "after": 60.8,
+      "change_points": 6.3,
+      "ci95_points": [
+        4.9,
+        7.7
+      ],
+      "fixed": 410,
+      "broken": 192,
+      "mcnemar_p": 3.8e-19
+    },
+    "agreed_share": 0.762,
+    "agreed_and_correct_share": 0.58
+  },
+  "train/no_call": {
+    "thinking_against_direct": {
+      "questions": 290,
+      "before": 93.4,
+      "after": 84.1,
+      "change_points": -9.3,
+      "ci95_points": [
+        -13.0,
+        -5.6
+      ],
+      "fixed": 3,
+      "broken": 30,
+      "mcnemar_p": 1.4e-06
+    },
+    "agreed_share": 0.9,
+    "agreed_and_correct_share": 0.834
+  },
+  "train/swapped": {
+    "thinking_against_direct": {
+      "questions": 917,
+      "before": 83.5,
+      "after": 94.3,
+      "change_points": 10.8,
+      "ci95_points": [
+        8.5,
+        13.1
+      ],
+      "fixed": 114,
+      "broken": 15,
+      "mcnemar_p": 5e-20
+    },
+    "agreed_share": 0.947,
+    "agreed_and_correct_share": 0.94
+  },
+  "mean_tokens": {
+    "direct": 88.5,
+    "thinking": 412.9
+  }
+}
