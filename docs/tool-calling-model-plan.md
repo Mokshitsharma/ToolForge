@@ -1,6 +1,6 @@
 # Plan: a small tool-calling model for ToolForge
 
-Status, 25 December 2026: the first SFT run scored **below** the base model on the main metric (62.8% against 66.1%). The cause was found in the training data, and the one planned retrain is running. See [the results](tool-calling-model-results.md).
+Status, 25 December 2026: finished up to step 5, plus the vLLM speed test and the tester check. Run 2 gained 2.3 points on the main metric but lost 5.7 points when no tool fits, so the success rule was not met. See [the results](tool-calling-model-results.md) and [future work](tool-calling-model-future-work.md).
 
 ## Goal
 

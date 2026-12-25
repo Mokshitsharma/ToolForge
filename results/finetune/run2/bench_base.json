@@ -1,0 +1,27 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "parallel_1": {
+    "requests": 100,
+    "p50_ms": 1774,
+    "p95_ms": 6334,
+    "requests_per_second": 0.42,
+    "output_tokens_per_second": 39.8,
+    "mean_output_tokens": 93.7
+  },
+  "parallel_4": {
+    "requests": 100,
+    "p50_ms": 2142,
+    "p95_ms": 6296,
+    "requests_per_second": 1.49,
+    "output_tokens_per_second": 108.4,
+    "mean_output_tokens": 72.9
+  },
+  "parallel_8": {
+    "requests": 100,
+    "p50_ms": 3084,
+    "p95_ms": 10614,
+    "requests_per_second": 1.75,
+    "output_tokens_per_second": 140.3,
+    "mean_output_tokens": 80.3
+  }
+}

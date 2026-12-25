@@ -1,0 +1,1219 @@
+{
+  "label": "sft2",
+  "model": "/tmp/w/finetune/out/merged-sft2",
+  "total": {
+    "read_only_tools": 59,
+    "called": 46,
+    "passed": 26,
+    "calls": 140,
+    "calls_ok": 107,
+    "servers_failed": 0
+  },
+  "apis": {
+    "apisguru": {
+      "read_only_tools": 7,
+      "called": 7,
+      "passed": 4,
+      "calls": 10,
+      "calls_ok": 5,
+      "seconds": 23.5,
+      "log": [
+        {
+          "tool": "list_apis",
+          "arguments": {},
+          "ok": false,
+          "output": "{\"error\":\"response is larger than 2000000 bytes\"}"
+        },
+        {
+          "tool": "get_metrics",
+          "arguments": {},
+          "ok": true,
+          "output": "{\"numSpecs\":3992,\"numAPIs\":2529,\"numEndpoints\":108837,\"unreachable\":166,\"invalid\":688,\"unofficial\":25,\"fixes\":84860,\"fixedPct\":23,\"datasets\":[{\"title\":\"providerCount\",\"data\":{\"adyen.com\":89,\"amadeus.c"
+        },
+        {
+          "tool": "list_providers",
+          "arguments": {},
+          "ok": true,
+          "output": "{\"data\":[\"1forge.com\",\"1password.com\",\"1password.local\",\"6-dot-authentiqio.appspot.com\",\"ably.io\",\"ably.net\",\"abstractapi.com\",\"adafruit.com\",\"adobe.com\",\"adyen.com\",\"afterbanks.com\",\"agco-ats.com\",\"a"
+        },
+        {
+          "tool": "list_providers",
+          "arguments": {},
+          "ok": true,
+          "output": "{\"data\":[\"1forge.com\",\"1password.com\",\"1password.local\",\"6-dot-authentiqio.appspot.com\",\"ably.io\",\"ably.net\",\"abstractapi.com\",\"adafruit.com\",\"adobe.com\",\"adyen.com\",\"afterbanks.com\",\"agco-ats.com\",\"a"
+        },
+        {
+          "tool": "get_provider_apis",
+          "arguments": {
+            "provider": "apis.guru"
+          },
+          "ok": true,
+          "output": "{\"apis\":{\"apis.guru\":{\"added\":\"2015-11-26T17:52:26.000Z\",\"info\":{\"contact\":{\"email\":\"mike.ralphson@gmail.com\",\"name\":\"APIs.guru\",\"url\":\"https://APIs.guru\"},\"description\":\"Wikipedia for Web APIs. Repos"
+        },
+        {
+          "tool": "get_api_spec",
+          "arguments": {
+            "provider": "apis.guru",
+            "api": "simple-ui"
+          },
+          "ok": false,
+          "output": "{\"error\":\"HTTP 404\",\"body\":\"<!doctype html>\\n<html lang=\\\"en\\\">\\n  <head>\\n    <meta charset=\\\"UTF-8\\\" />\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1.0\\\" />\\n    <link r"
+        },
+        {
+          "tool": "get_api_spec",
+          "arguments": {
+            "provider": "apis.guru",
+            "api": "simple-ui"
+          },
+          "ok": false,
+          "output": "{\"error\":\"HTTP 404\",\"body\":\"<!doctype html>\\n<html lang=\\\"en\\\">\\n  <head>\\n    <meta charset=\\\"UTF-8\\\" />\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1.0\\\" />\\n    <link r"
+        },
+        {
+          "tool": "get_api_spec",
+          "arguments": {
+            "provider": "apis.guru",
+            "api": "simple-ui"
+          },
+          "ok": false,
+          "output": "{\"error\":\"HTTP 404\",\"body\":\"<!doctype html>\\n<html lang=\\\"en\\\">\\n  <head>\\n    <meta charset=\\\"UTF-8\\\" />\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1.0\\\" />\\n    <link r"
+        },
+        {
+          "tool": "list_services",
+          "arguments": {
+            "provider": "apis.guru"
+          },
+          "ok": true,
+          "output": "{\"data\":[\"\"]}"
+        },
+        {
+          "tool": "get_service_api_spec",
+          "arguments": {
+            "provider": "apis.guru",
+            "service": "simple-ui",
+            "api": "simple-ui"
+          },
+          "ok": false,
+          "output": "{\"error\":\"HTTP 404\",\"body\":\"<!doctype html>\\n<html lang=\\\"en\\\">\\n  <head>\\n    <meta charset=\\\"UTF-8\\\" />\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1.0\\\" />\\n    <link r"
+        }
+      ]
+    },
+    "disease": {
+      "read_only_tools": 8,
+      "called": 3,
+      "passed": 3,
+      "calls": 25,
+      "calls_ok": 25,
+      "seconds": 49.5,
+      "log": [
+        {
+          "tool": "fetch_global_covid_stats",
+          "arguments": {},
+          "ok": true,
+          "output": "{\"updated\":1798186102457,\"cases\":704753890,\"todayCases\":0,\"deaths\":7010681,\"todayDeaths\":0,\"recovered\":675619811,\"todayRecovered\":790,\"active\":22123398,\"critical\":34794,\"casesPerOneMillion\":90413,\"dea"
+        },
+        {
+          "tool": "fetch_global_vaccine_coverage",
+          "arguments": {},
+          "ok": true,
+          "output": "{\"6/22/25\":13578774356,\"6/23/25\":13578774356,\"6/24/25\":13578774356,\"6/25/25\":13578774356,\"6/26/25\":13578774356,\"6/27/25\":13578774356,\"6/28/25\":13578774356,\"6/29/25\":13578774356,\"6/30/25\":13578774356,\""
+        },
+        {
+          "tool": "fetch_country_covid_stats",
+          "arguments": {
+            "country": "United States"
+          },
+          "ok": true,
+          "output": "{\"updated\":1798186102459,\"country\":\"USA\",\"countryInfo\":{\"_id\":840,\"iso2\":\"US\",\"iso3\":\"USA\",\"lat\":38,\"long\":-97,\"flag\":\"https://disease.sh/assets/img/flags/us.png\"},\"cases\":111820082,\"todayCases\":0,\"de"
+        },
+        {
+          "tool": "fetch_country_covid_stats",
+          "arguments": {
+            "country": "Brazil"
+          },
+          "ok": true,
+          "output": "{\"updated\":1798186102466,\"country\":\"Brazil\",\"countryInfo\":{\"_id\":76,\"iso2\":\"BR\",\"iso3\":\"BRA\",\"lat\":-10,\"long\":-55,\"flag\":\"https://disease.sh/assets/img/flags/br.png\"},\"cases\":38743918,\"todayCases\":0,\""
+        },
+        {
+          "tool": "fetch_country_covid_stats",
+          "arguments": {
+            "country": "India"
+          },
+          "ok": true,
+          "output": "{\"updated\":1798186102461,\"country\":\"India\",\"countryInfo\":{\"_id\":356,\"iso2\":\"IN\",\"iso3\":\"IND\",\"lat\":20,\"long\":77,\"flag\":\"https://disease.sh/assets/img/flags/in.png\"},\"cases\":45035393,\"todayCases\":0,\"de"
+        },
+        {
+          "tool": "fetch_country_covid_stats",
+          "arguments": {
+            "country": "China"
+          },
+          "ok": true,
+          "output": "{\"updated\":1798186102626,\"country\":\"China\",\"countryInfo\":{\"_id\":156,\"iso2\":\"CN\",\"iso3\":\"CHN\",\"lat\":35,\"long\":105,\"flag\":\"https://disease.sh/assets/img/flags/cn.png\"},\"cases\":503302,\"todayCases\":0,\"dea"
+        },
+        {
+          "tool": "fetch_country_covid_stats",
+          "arguments": {
+            "country": "Russia"
+          },
+          "ok": true,
+          "output": "{\"updated\":1798186102470,\"country\":\"Russia\",\"countryInfo\":{\"_id\":643,\"iso2\":\"RU\",\"iso3\":\"RUS\",\"lat\":60,\"long\":100,\"flag\":\"https://disease.sh/assets/img/flags/ru.png\"},\"cases\":24124215,\"todayCases\":0,\""
+        },
+        {
+          "tool": "fetch_country_covid_stats",
+          "arguments": {
+            "country": "Germany"
+          },
+          "ok": true,
+          "output": "{\"updated\":1798186102464,\"country\":\"Germany\",\"countryInfo\":{\"_id\":276,\"iso2\":\"DE\",\"iso3\":\"DEU\",\"lat\":51,\"long\":9,\"flag\":\"https://disease.sh/assets/img/flags/de.png\"},\"cases\":38828995,\"todayCases\":0,\"d"
+        },
+        {
+          "tool": "fetch_country_covid_stats",
+          "arguments": {
+            "country": "France"
+          },
+          "ok": true,
+          "output": "{\"updated\":1798186102463,\"country\":\"France\",\"countryInfo\":{\"_id\":250,\"iso2\":\"FR\",\"iso3\":\"FRA\",\"lat\":46,\"long\":2,\"flag\":\"https://disease.sh/assets/img/flags/fr.png\"},\"cases\":40138560,\"todayCases\":0,\"de"
+        },
+        {
+          "tool": "fetch_country_covid_stats",
+          "arguments": {
+            "country": "Italy"
+          },
+          "ok": true,
+          "output": "{\"updated\":1798186102468,\"country\":\"Italy\",\"countryInfo\":{\"_id\":380,\"iso2\":\"IT\",\"iso3\":\"ITA\",\"lat\":42.8333,\"long\":12.8333,\"flag\":\"https://disease.sh/assets/img/flags/it.png\"},\"cases\":26723249,\"todayCa"
+        },
+        {
+          "tool": "fetch_country_covid_stats",
+          "arguments": {
+            "country": "Spain"
+          },
+          "ok": true,
+          "output": "{\"updated\":1798186102472,\"country\":\"Spain\",\"countryInfo\":{\"_id\":724,\"iso2\":\"ES\",\"iso3\":\"ESP\",\"lat\":40,\"long\":-4,\"flag\":\"https://disease.sh/assets/img/flags/es.png\"},\"cases\":13914811,\"todayCases\":0,\"de"
+        },
+        {
+          "tool": "fetch_country_covid_stats",
+          "arguments": {
+            "country": "United Kingdom"
+          },
+          "ok": true,
+          "output": "{\"updated\":1798186102469,\"country\":\"UK\",\"countryInfo\":{\"_id\":826,\"iso2\":\"GB\",\"iso3\":\"GBR\",\"lat\":54,\"long\":-2,\"flag\":\"https://disease.sh/assets/img/flags/gb.png\"},\"cases\":24910387,\"todayCases\":0,\"death"
+        },
+        {
+          "tool": "fetch_country_covid_stats",
+          "arguments": {
+            "country": "Japan"
+          },
+          "ok": true,
+          "output": "{\"updated\":1798186102468,\"country\":\"Japan\",\"countryInfo\":{\"_id\":392,\"iso2\":\"JP\",\"iso3\":\"JPN\",\"lat\":36,\"long\":138,\"flag\":\"https://disease.sh/assets/img/flags/jp.png\"},\"cases\":33803572,\"todayCases\":0,\"d"
+        },
+        {
+          "tool": "fetch_country_covid_stats",
+          "arguments": {
+            "country": "South Africa"
+          },
+          "ok": true,
+          "output": "{\"updated\":1798186102494,\"country\":\"South Africa\",\"countryInfo\":{\"_id\":710,\"iso2\":\"ZA\",\"iso3\":\"ZAF\",\"lat\":-29,\"long\":24,\"flag\":\"https://disease.sh/assets/img/flags/za.png\"},\"cases\":4076463,\"todayCases"
+        },
+        {
+          "tool": "fetch_country_covid_stats",
+          "arguments": {
+            "country": "United States"
+          },
+          "ok": true,
+          "output": "{\"updated\":1798186102459,\"country\":\"USA\",\"countryInfo\":{\"_id\":840,\"iso2\":\"US\",\"iso3\":\"USA\",\"lat\":38,\"long\":-97,\"flag\":\"https://disease.sh/assets/img/flags/us.png\"},\"cases\":111820082,\"todayCases\":0,\"de"
+        },
+        {
+          "tool": "fetch_country_covid_stats",
+          "arguments": {
+            "country": "Brazil"
+          },
+          "ok": true,
+          "output": "{\"updated\":1798186102466,\"country\":\"Brazil\",\"countryInfo\":{\"_id\":76,\"iso2\":\"BR\",\"iso3\":\"BRA\",\"lat\":-10,\"long\":-55,\"flag\":\"https://disease.sh/assets/img/flags/br.png\"},\"cases\":38743918,\"todayCases\":0,\""
+        },
+        {
+          "tool": "fetch_country_covid_stats",
+          "arguments": {
+            "country": "India"
+          },
+          "ok": true,
+          "output": "{\"updated\":1798186102461,\"country\":\"India\",\"countryInfo\":{\"_id\":356,\"iso2\":\"IN\",\"iso3\":\"IND\",\"lat\":20,\"long\":77,\"flag\":\"https://disease.sh/assets/img/flags/in.png\"},\"cases\":45035393,\"todayCases\":0,\"de"
+        },
+        {
+          "tool": "fetch_country_covid_stats",
+          "arguments": {
+            "country": "China"
+          },
+          "ok": true,
+          "output": "{\"updated\":1798186102626,\"country\":\"China\",\"countryInfo\":{\"_id\":156,\"iso2\":\"CN\",\"iso3\":\"CHN\",\"lat\":35,\"long\":105,\"flag\":\"https://disease.sh/assets/img/flags/cn.png\"},\"cases\":503302,\"todayCases\":0,\"dea"
+        },
+        {
+          "tool": "fetch_country_covid_stats",
+          "arguments": {
+            "country": "Russia"
+          },
+          "ok": true,
+          "output": "{\"updated\":1798186102470,\"country\":\"Russia\",\"countryInfo\":{\"_id\":643,\"iso2\":\"RU\",\"iso3\":\"RUS\",\"lat\":60,\"long\":100,\"flag\":\"https://disease.sh/assets/img/flags/ru.png\"},\"cases\":24124215,\"todayCases\":0,\""
+        },
+        {
+          "tool": "fetch_country_covid_stats",
+          "arguments": {
+            "country": "Germany"
+          },
+          "ok": true,
+          "output": "{\"updated\":1798186102464,\"country\":\"Germany\",\"countryInfo\":{\"_id\":276,\"iso2\":\"DE\",\"iso3\":\"DEU\",\"lat\":51,\"long\":9,\"flag\":\"https://disease.sh/assets/img/flags/de.png\"},\"cases\":38828995,\"todayCases\":0,\"d"
+        },
+        {
+          "tool": "fetch_country_covid_stats",
+          "arguments": {
+            "country": "France"
+          },
+          "ok": true,
+          "output": "{\"updated\":1798186102463,\"country\":\"France\",\"countryInfo\":{\"_id\":250,\"iso2\":\"FR\",\"iso3\":\"FRA\",\"lat\":46,\"long\":2,\"flag\":\"https://disease.sh/assets/img/flags/fr.png\"},\"cases\":40138560,\"todayCases\":0,\"de"
+        },
+        {
+          "tool": "fetch_country_covid_stats",
+          "arguments": {
+            "country": "Italy"
+          },
+          "ok": true,
+          "output": "{\"updated\":1798186102468,\"country\":\"Italy\",\"countryInfo\":{\"_id\":380,\"iso2\":\"IT\",\"iso3\":\"ITA\",\"lat\":42.8333,\"long\":12.8333,\"flag\":\"https://disease.sh/assets/img/flags/it.png\"},\"cases\":26723249,\"todayCa"
+        },
+        {
+          "tool": "fetch_country_covid_stats",
+          "arguments": {
+            "country": "Spain"
+          },
+          "ok": true,
+          "output": "{\"updated\":1798186102472,\"country\":\"Spain\",\"countryInfo\":{\"_id\":724,\"iso2\":\"ES\",\"iso3\":\"ESP\",\"lat\":40,\"long\":-4,\"flag\":\"https://disease.sh/assets/img/flags/es.png\"},\"cases\":13914811,\"todayCases\":0,\"de"
+        },
+        {
+          "tool": "fetch_country_covid_stats",
+          "arguments": {
+            "country": "United Kingdom"
+          },
+          "ok": true,
+          "output": "{\"updated\":1798186102469,\"country\":\"UK\",\"countryInfo\":{\"_id\":826,\"iso2\":\"GB\",\"iso3\":\"GBR\",\"lat\":54,\"long\":-2,\"flag\":\"https://disease.sh/assets/img/flags/gb.png\"},\"cases\":24910387,\"todayCases\":0,\"death"
+        },
+        {
+          "tool": "fetch_country_covid_stats",
+          "arguments": {
+            "country": "Japan"
+          },
+          "ok": true,
+          "output": "{\"updated\":1798186102468,\"country\":\"Japan\",\"countryInfo\":{\"_id\":392,\"iso2\":\"JP\",\"iso3\":\"JPN\",\"lat\":36,\"long\":138,\"flag\":\"https://disease.sh/assets/img/flags/jp.png\"},\"cases\":33803572,\"todayCases\":0,\"d"
+        }
+      ]
+    },
+    "exchangerate": {
+      "read_only_tools": 1,
+      "called": 1,
+      "passed": 1,
+      "calls": 1,
+      "calls_ok": 1,
+      "seconds": 2.9,
+      "log": [
+        {
+          "tool": "get_latest_rates",
+          "arguments": {
+            "base_currency": "USD"
+          },
+          "ok": true,
+          "output": "{\"provider\":\"https://www.exchangerate-api.com\",\"WARNING_UPGRADE_TO_V6\":\"https://www.exchangerate-api.com/docs/free\",\"terms\":\"https://www.exchangerate-api.com/terms\",\"base\":\"USD\",\"date\":\"2026-12-25\",\"t"
+        }
+      ]
+    },
+    "frankfurter": {
+      "read_only_tools": 4,
+      "called": 4,
+      "passed": 4,
+      "calls": 5,
+      "calls_ok": 5,
+      "seconds": 13.4,
+      "log": [
+        {
+          "tool": "list_currencies",
+          "arguments": {},
+          "ok": true,
+          "output": "{\"AUD\":\"Australian Dollar\",\"BRL\":\"Brazilian Real\",\"CAD\":\"Canadian Dollar\",\"CHF\":\"Swiss Franc\",\"CNY\":\"Chinese Renminbi Yuan\",\"CZK\":\"Czech Koruna\",\"DKK\":\"Danish Krone\",\"EUR\":\"Euro\",\"GBP\":\"British Pound\""
+        },
+        {
+          "tool": "get_latest_rates",
+          "arguments": {},
+          "ok": true,
+          "output": "{\"amount\":1.0,\"base\":\"EUR\",\"date\":\"2026-12-24\",\"rates\":{\"AUD\":1.6412,\"BRL\":6.0418,\"CAD\":1.5362,\"CHF\":0.9249,\"CNY\":7.1433,\"CZK\":24.493,\"DKK\":7.4748,\"GBP\":0.83718,\"HKD\":8.3825,\"HUF\":365.58,\"IDR\":19709.6"
+        },
+        {
+          "tool": "get_historical_rates",
+          "arguments": {
+            "date": "2026-12-24"
+          },
+          "ok": true,
+          "output": "{\"amount\":1.0,\"base\":\"EUR\",\"date\":\"2026-12-24\",\"rates\":{\"AUD\":1.6412,\"BRL\":6.0418,\"CAD\":1.5362,\"CHF\":0.9249,\"CNY\":7.1433,\"CZK\":24.493,\"DKK\":7.4748,\"GBP\":0.83718,\"HKD\":8.3825,\"HUF\":365.58,\"IDR\":19709.6"
+        },
+        {
+          "tool": "get_rate_period",
+          "arguments": {
+            "start_date": "2026-12-24",
+            "end_date": "2026-12-25"
+          },
+          "ok": true,
+          "output": "{\"amount\":1.0,\"base\":\"EUR\",\"start_date\":\"2026-12-24\",\"end_date\":\"2026-12-24\",\"rates\":{\"2026-12-24\":{\"AUD\":1.6412,\"BRL\":6.0418,\"CAD\":1.5362,\"CHF\":0.9249,\"CNY\":7.1433,\"CZK\":24.493,\"DKK\":7.4748,\"GBP\":0.8"
+        },
+        {
+          "tool": "get_latest_rates",
+          "arguments": {},
+          "ok": true,
+          "output": "{\"amount\":1.0,\"base\":\"EUR\",\"date\":\"2026-12-24\",\"rates\":{\"AUD\":1.6412,\"BRL\":6.0418,\"CAD\":1.5362,\"CHF\":0.9249,\"CNY\":7.1433,\"CZK\":24.493,\"DKK\":7.4748,\"GBP\":0.83718,\"HKD\":8.3825,\"HUF\":365.58,\"IDR\":19709.6"
+        }
+      ]
+    },
+    "gbif": {
+      "read_only_tools": 7,
+      "called": 5,
+      "passed": 5,
+      "calls": 23,
+      "calls_ok": 18,
+      "seconds": 53.1,
+      "log": [
+        {
+          "tool": "parse_name",
+          "arguments": {
+            "name": "scientific name"
+          },
+          "ok": false,
+          "output": "Error executing tool parse_name: 1 validation error for parse_nameArguments\nname\n  Input should be a valid list [type=list_type]\n    For further information visit https://errors.pydantic.dev/2.14/v/li"
+        },
+        {
+          "tool": "parse_name",
+          "arguments": {
+            "name": "scientific name"
+          },
+          "ok": false,
+          "output": "Error executing tool parse_name: 1 validation error for parse_nameArguments\nname\n  Input should be a valid list [type=list_type]\n    For further information visit https://errors.pydantic.dev/2.14/v/li"
+        },
+        {
+          "tool": "parse_name",
+          "arguments": {
+            "name": "scientific name"
+          },
+          "ok": false,
+          "output": "Error executing tool parse_name: 1 validation error for parse_nameArguments\nname\n  Input should be a valid list [type=list_type]\n    For further information visit https://errors.pydantic.dev/2.14/v/li"
+        },
+        {
+          "tool": "parse_name",
+          "arguments": {
+            "name": [
+              "scientific name 1",
+              "scientific name 2"
+            ]
+          },
+          "ok": true,
+          "output": "{\"scientificName\":\"scientific name 1\",\"type\":\"SCIENTIFIC\",\"genusOrAbove\":\"Scientific\",\"specificEpithet\":\"name\",\"parsed\":true,\"parsedPartially\":true,\"canonicalName\":\"Scientific name\",\"canonicalNameWith"
+        },
+        {
+          "tool": "get_name_usage",
+          "arguments": {
+            "usage_key": 1
+          },
+          "ok": true,
+          "output": "{\"key\":1,\"nubKey\":1,\"nameKey\":130188353,\"taxonID\":\"gbif:1\",\"sourceTaxonKey\":1,\"kingdom\":\"Animalia\",\"kingdomKey\":1,\"datasetKey\":\"d7dddbf4-2cf0-4f39-9b2a-bb099caae36c\",\"constituentKey\":\"d7dddbf4-2cf0-4f"
+        },
+        {
+          "tool": "get_name_usage",
+          "arguments": {
+            "usage_key": 2
+          },
+          "ok": true,
+          "output": "{\"key\":2,\"nubKey\":2,\"nameKey\":130277256,\"taxonID\":\"gbif:2\",\"sourceTaxonKey\":170809364,\"kingdom\":\"Archaea\",\"kingdomKey\":2,\"datasetKey\":\"d7dddbf4-2cf0-4f39-9b2a-bb099caae36c\",\"constituentKey\":\"d7dddbf4-"
+        },
+        {
+          "tool": "get_name_usage",
+          "arguments": {
+            "usage_key": 3
+          },
+          "ok": true,
+          "output": "{\"key\":3,\"nubKey\":3,\"nameKey\":130277260,\"taxonID\":\"gbif:3\",\"sourceTaxonKey\":3,\"kingdom\":\"Bacteria\",\"kingdomKey\":3,\"datasetKey\":\"d7dddbf4-2cf0-4f39-9b2a-bb099caae36c\",\"constituentKey\":\"d7dddbf4-2cf0-4f"
+        },
+        {
+          "tool": "get_name_usage",
+          "arguments": {
+            "usage_key": 4
+          },
+          "ok": true,
+          "output": "{\"key\":4,\"nubKey\":4,\"nameKey\":130277610,\"taxonID\":\"gbif:4\",\"sourceTaxonKey\":172299416,\"kingdom\":\"Chromista\",\"kingdomKey\":4,\"datasetKey\":\"d7dddbf4-2cf0-4f39-9b2a-bb099caae36c\",\"constituentKey\":\"d7dddbf"
+        },
+        {
+          "tool": "get_name_usage",
+          "arguments": {
+            "usage_key": 5
+          },
+          "ok": true,
+          "output": "{\"key\":5,\"nubKey\":5,\"nameKey\":130279178,\"taxonID\":\"gbif:5\",\"sourceTaxonKey\":5,\"kingdom\":\"Fungi\",\"kingdomKey\":5,\"datasetKey\":\"d7dddbf4-2cf0-4f39-9b2a-bb099caae36c\",\"constituentKey\":\"d7dddbf4-2cf0-4f39-"
+        },
+        {
+          "tool": "get_name_usage",
+          "arguments": {
+            "usage_key": 6
+          },
+          "ok": true,
+          "output": "{\"key\":6,\"nubKey\":6,\"nameKey\":130293770,\"taxonID\":\"gbif:6\",\"sourceTaxonKey\":6,\"kingdom\":\"Plantae\",\"kingdomKey\":6,\"datasetKey\":\"d7dddbf4-2cf0-4f39-9b2a-bb099caae36c\",\"constituentKey\":\"d7dddbf4-2cf0-4f3"
+        },
+        {
+          "tool": "get_name_usage",
+          "arguments": {
+            "usage_key": 7
+          },
+          "ok": true,
+          "output": "{\"key\":7,\"nubKey\":7,\"nameKey\":130322419,\"taxonID\":\"gbif:7\",\"sourceTaxonKey\":170809337,\"kingdom\":\"Protozoa\",\"kingdomKey\":7,\"datasetKey\":\"d7dddbf4-2cf0-4f39-9b2a-bb099caae36c\",\"constituentKey\":\"d7dddbf4"
+        },
+        {
+          "tool": "get_name_usage",
+          "arguments": {
+            "usage_key": 8
+          },
+          "ok": true,
+          "output": "{\"key\":8,\"nubKey\":8,\"nameKey\":130323256,\"taxonID\":\"gbif:8\",\"sourceTaxonKey\":170809368,\"kingdom\":\"Viruses\",\"kingdomKey\":8,\"datasetKey\":\"d7dddbf4-2cf0-4f39-9b2a-bb099caae36c\",\"constituentKey\":\"d7dddbf4-"
+        },
+        {
+          "tool": "get_name_usage",
+          "arguments": {
+            "usage_key": 9
+          },
+          "ok": true,
+          "output": "{\"key\":9,\"nubKey\":9,\"nameKey\":6689984,\"taxonID\":\"gbif:9\",\"sourceTaxonKey\":117196334,\"kingdom\":\"Plantae\",\"phylum\":\"Marchantiophyta\",\"kingdomKey\":6,\"phylumKey\":9,\"datasetKey\":\"d7dddbf4-2cf0-4f39-9b2a-bb"
+        },
+        {
+          "tool": "get_name_usage",
+          "arguments": {
+            "usage_key": 10
+          },
+          "ok": true,
+          "output": "{\"key\":10,\"nubKey\":10,\"nameKey\":2503060,\"taxonID\":\"119464409\",\"kingdom\":\"Protozoa\",\"phylum\":\"Ciliophora\",\"kingdomKey\":7,\"phylumKey\":10,\"datasetKey\":\"d7dddbf4-2cf0-4f39-9b2a-bb099caae36c\",\"parentKey\":7"
+        },
+        {
+          "tool": "get_name_usage",
+          "arguments": {
+            "usage_key": 11
+          },
+          "ok": true,
+          "output": "{\"key\":11,\"nubKey\":11,\"nameKey\":4696769,\"taxonID\":\"gbif:11\",\"sourceTaxonKey\":117196348,\"kingdom\":\"Plantae\",\"phylum\":\"Tracheophyta\",\"kingdomKey\":6,\"phylumKey\":7707728,\"datasetKey\":\"d7dddbf4-2cf0-4f39-9"
+        },
+        {
+          "tool": "get_name_usage",
+          "arguments": {
+            "usage_key": 12
+          },
+          "ok": true,
+          "output": "{\"key\":12,\"nubKey\":12,\"nameKey\":6531877,\"taxonID\":\"gbif:12\",\"sourceTaxonKey\":117196343,\"kingdom\":\"Plantae\",\"phylum\":\"Tracheophyta\",\"kingdomKey\":6,\"phylumKey\":7707728,\"datasetKey\":\"d7dddbf4-2cf0-4f39-9"
+        },
+        {
+          "tool": "get_name_usage",
+          "arguments": {
+            "usage_key": 13
+          },
+          "ok": true,
+          "output": "{\"key\":13,\"nubKey\":13,\"nameKey\":747615,\"taxonID\":\"gbif:13\",\"kingdom\":\"Plantae\",\"phylum\":\"Anthocerotophyta\",\"kingdomKey\":6,\"phylumKey\":13,\"datasetKey\":\"d7dddbf4-2cf0-4f39-9b2a-bb099caae36c\",\"constituen"
+        },
+        {
+          "tool": "get_name_usage",
+          "arguments": {
+            "usage_key": 14
+          },
+          "ok": true,
+          "output": "{\"key\":14,\"nubKey\":14,\"nameKey\":11029912,\"taxonID\":\"gbif:14\",\"sourceTaxonKey\":174750394,\"kingdom\":\"Animalia\",\"phylum\":\"Tardigrada\",\"kingdomKey\":1,\"phylumKey\":14,\"datasetKey\":\"d7dddbf4-2cf0-4f39-9b2a-b"
+        },
+        {
+          "tool": "get_name_usage",
+          "arguments": {
+            "usage_key": 15
+          },
+          "ok": false,
+          "output": "{\"error\":\"HTTP 404\",\"body\":\"{\\\"timestamp\\\":\\\"2026-12-25T08:16:41.851+00:00\\\",\\\"status\\\":404,\\\"error\\\":\\\"\\\",\\\"message\\\":\\\"Entity not found for uri: /species/15\\\"}\"}"
+        },
+        {
+          "tool": "get_name_synonyms",
+          "arguments": {
+            "usage_key": 1
+          },
+          "ok": false,
+          "output": "Error executing tool get_name_synonyms: 1 validation error for get_name_synonymsArguments\narg1\n  Field required [type=missing]\n    For further information visit https://errors.pydantic.dev/2.14/v/miss"
+        },
+        {
+          "tool": "get_name_synonyms",
+          "arguments": {
+            "usage_key": 1,
+            "arg1": {
+              "name": "scientific name 1"
+            }
+          },
+          "ok": true,
+          "output": "{\"offset\":0,\"limit\":20,\"endOfRecords\":true,\"results\":[]}"
+        },
+        {
+          "tool": "search_names",
+          "arguments": {
+            "arg0": {
+              "scientificName": "scientific name 1"
+            }
+          },
+          "ok": true,
+          "output": "{\"truncated\":true,\"preview\":\"{\\\"offset\\\": 0, \\\"limit\\\": 20, \\\"endOfRecords\\\": false, \\\"count\\\": 48217907, \\\"results\\\": [{\\\"key\\\": 0, \\\"nameKey\\\": 130332213, \\\"datasetKey\\\": \\\"d7dddbf4-2cf0-4f39-9b2a-b"
+        },
+        {
+          "tool": "suggest_names",
+          "arguments": {
+            "arg0": {
+              "scientificName": "scientific name 1"
+            }
+          },
+          "ok": true,
+          "output": "{\"key\":0,\"nameKey\":130332213,\"kingdom\":\"incertae sedis\",\"kingdomKey\":0,\"nubKey\":0,\"scientificName\":\"incertae sedis\",\"canonicalName\":\"incertae sedis\",\"rank\":\"KINGDOM\",\"status\":\"DOUBTFUL\",\"synonym\":fals"
+        }
+      ]
+    },
+    "jikan": {
+      "read_only_tools": 8,
+      "called": 8,
+      "passed": 0,
+      "calls": 8,
+      "calls_ok": 0,
+      "seconds": 143.3,
+      "log": [
+        {
+          "tool": "search_anime",
+          "arguments": {},
+          "ok": false,
+          "output": "{\"error\":\"request failed: ConnectError: [Errno 101] Network is unreachable\"}"
+        },
+        {
+          "tool": "get_anime_full",
+          "arguments": {},
+          "ok": false,
+          "output": "Error executing tool get_anime_full: 1 validation error for get_anime_fullArguments\nid\n  Field required [type=missing]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+        },
+        {
+          "tool": "get_random_anime",
+          "arguments": {},
+          "ok": false,
+          "output": "{\"error\":\"request failed: ConnectError: [Errno 101] Network is unreachable\"}"
+        },
+        {
+          "tool": "get_top_anime",
+          "arguments": {},
+          "ok": false,
+          "output": "{\"error\":\"request failed: ConnectError: [Errno 101] Network is unreachable\"}"
+        },
+        {
+          "tool": "get_user_profile",
+          "arguments": {},
+          "ok": false,
+          "output": "Error executing tool get_user_profile: 1 validation error for get_user_profileArguments\nusername\n  Field required [type=missing]\n    For further information visit https://errors.pydantic.dev/2.14/v/mi"
+        },
+        {
+          "tool": "get_user_animelist",
+          "arguments": {},
+          "ok": false,
+          "output": "Error executing tool get_user_animelist: 1 validation error for get_user_animelistArguments\nusername\n  Field required [type=missing]\n    For further information visit https://errors.pydantic.dev/2.14/"
+        },
+        {
+          "tool": "get_schedule",
+          "arguments": {},
+          "ok": false,
+          "output": "{\"error\":\"circuit open: the API failed repeatedly; try again shortly\"}"
+        },
+        {
+          "tool": "watch_recent_episodes",
+          "arguments": {},
+          "ok": false,
+          "output": "{\"error\":\"circuit open: the API failed repeatedly; try again shortly\"}"
+        }
+      ]
+    },
+    "openlibrary": {
+      "read_only_tools": 7,
+      "called": 1,
+      "passed": 1,
+      "calls": 24,
+      "calls_ok": 23,
+      "seconds": 63.4,
+      "log": [
+        {
+          "tool": "search_books",
+          "arguments": {
+            "q": "Python"
+          },
+          "ok": true,
+          "output": "{\"truncated\":true,\"preview\":\"{\\\"numFound\\\": 6662, \\\"start\\\": 0, \\\"numFoundExact\\\": true, \\\"num_found\\\": 6662, \\\"documentation_url\\\": \\\"https://openlibrary.org/dev/docs/api/search\\\", \\\"q\\\": \\\"Python\\\","
+        },
+        {
+          "tool": "search_books",
+          "arguments": {
+            "q": "Python",
+            "offset": 10
+          },
+          "ok": false,
+          "output": "Error executing tool search_books: 1 validation error for search_booksArguments\noffset\n  Input should be a valid string [type=string_type]\n    For further information visit https://errors.pydantic.dev"
+        },
+        {
+          "tool": "search_books",
+          "arguments": {
+            "q": "Python",
+            "offset": "10"
+          },
+          "ok": true,
+          "output": "{\"truncated\":true,\"preview\":\"{\\\"numFound\\\": 6662, \\\"start\\\": 10, \\\"numFoundExact\\\": true, \\\"num_found\\\": 6662, \\\"documentation_url\\\": \\\"https://openlibrary.org/dev/docs/api/search\\\", \\\"q\\\": \\\"Python\\\""
+        },
+        {
+          "tool": "search_books",
+          "arguments": {
+            "q": "Python",
+            "offset": "20"
+          },
+          "ok": true,
+          "output": "{\"truncated\":true,\"preview\":\"{\\\"numFound\\\": 6662, \\\"start\\\": 20, \\\"numFoundExact\\\": true, \\\"num_found\\\": 6662, \\\"documentation_url\\\": \\\"https://openlibrary.org/dev/docs/api/search\\\", \\\"q\\\": \\\"Python\\\""
+        },
+        {
+          "tool": "search_books",
+          "arguments": {
+            "q": "Python",
+            "offset": "30"
+          },
+          "ok": true,
+          "output": "{\"truncated\":true,\"preview\":\"{\\\"numFound\\\": 6662, \\\"start\\\": 30, \\\"numFoundExact\\\": true, \\\"num_found\\\": 6662, \\\"documentation_url\\\": \\\"https://openlibrary.org/dev/docs/api/search\\\", \\\"q\\\": \\\"Python\\\""
+        },
+        {
+          "tool": "search_books",
+          "arguments": {
+            "q": "Python",
+            "offset": "40"
+          },
+          "ok": true,
+          "output": "{\"truncated\":true,\"preview\":\"{\\\"numFound\\\": 6662, \\\"start\\\": 40, \\\"numFoundExact\\\": true, \\\"num_found\\\": 6662, \\\"documentation_url\\\": \\\"https://openlibrary.org/dev/docs/api/search\\\", \\\"q\\\": \\\"Python\\\""
+        },
+        {
+          "tool": "search_books",
+          "arguments": {
+            "q": "Python",
+            "offset": "50"
+          },
+          "ok": true,
+          "output": "{\"truncated\":true,\"preview\":\"{\\\"numFound\\\": 6662, \\\"start\\\": 50, \\\"numFoundExact\\\": true, \\\"num_found\\\": 6662, \\\"documentation_url\\\": \\\"https://openlibrary.org/dev/docs/api/search\\\", \\\"q\\\": \\\"Python\\\""
+        },
+        {
+          "tool": "search_books",
+          "arguments": {
+            "q": "Python",
+            "offset": "60"
+          },
+          "ok": true,
+          "output": "{\"truncated\":true,\"preview\":\"{\\\"numFound\\\": 6662, \\\"start\\\": 60, \\\"numFoundExact\\\": true, \\\"num_found\\\": 6662, \\\"documentation_url\\\": \\\"https://openlibrary.org/dev/docs/api/search\\\", \\\"q\\\": \\\"Python\\\""
+        },
+        {
+          "tool": "search_books",
+          "arguments": {
+            "q": "Python",
+            "offset": "70"
+          },
+          "ok": true,
+          "output": "{\"truncated\":true,\"preview\":\"{\\\"numFound\\\": 6662, \\\"start\\\": 70, \\\"numFoundExact\\\": true, \\\"num_found\\\": 6662, \\\"documentation_url\\\": \\\"https://openlibrary.org/dev/docs/api/search\\\", \\\"q\\\": \\\"Python\\\""
+        },
+        {
+          "tool": "search_books",
+          "arguments": {
+            "q": "Python",
+            "offset": "80"
+          },
+          "ok": true,
+          "output": "{\"truncated\":true,\"preview\":\"{\\\"numFound\\\": 6662, \\\"start\\\": 80, \\\"numFoundExact\\\": true, \\\"num_found\\\": 6662, \\\"documentation_url\\\": \\\"https://openlibrary.org/dev/docs/api/search\\\", \\\"q\\\": \\\"Python\\\""
+        },
+        {
+          "tool": "search_books",
+          "arguments": {
+            "q": "Python",
+            "offset": "90"
+          },
+          "ok": true,
+          "output": "{\"truncated\":true,\"preview\":\"{\\\"numFound\\\": 6662, \\\"start\\\": 90, \\\"numFoundExact\\\": true, \\\"num_found\\\": 6662, \\\"documentation_url\\\": \\\"https://openlibrary.org/dev/docs/api/search\\\", \\\"q\\\": \\\"Python\\\""
+        },
+        {
+          "tool": "search_books",
+          "arguments": {
+            "q": "Python",
+            "offset": "100"
+          },
+          "ok": true,
+          "output": "{\"truncated\":true,\"preview\":\"{\\\"numFound\\\": 6662, \\\"start\\\": 100, \\\"numFoundExact\\\": true, \\\"num_found\\\": 6662, \\\"documentation_url\\\": \\\"https://openlibrary.org/dev/docs/api/search\\\", \\\"q\\\": \\\"Python\\"
+        },
+        {
+          "tool": "search_books",
+          "arguments": {
+            "q": "Python",
+            "offset": "110"
+          },
+          "ok": true,
+          "output": "{\"truncated\":true,\"preview\":\"{\\\"numFound\\\": 6662, \\\"start\\\": 110, \\\"numFoundExact\\\": true, \\\"num_found\\\": 6662, \\\"documentation_url\\\": \\\"https://openlibrary.org/dev/docs/api/search\\\", \\\"q\\\": \\\"Python\\"
+        },
+        {
+          "tool": "search_books",
+          "arguments": {
+            "q": "Python",
+            "offset": "120"
+          },
+          "ok": true,
+          "output": "{\"truncated\":true,\"preview\":\"{\\\"numFound\\\": 6662, \\\"start\\\": 120, \\\"numFoundExact\\\": true, \\\"num_found\\\": 6662, \\\"documentation_url\\\": \\\"https://openlibrary.org/dev/docs/api/search\\\", \\\"q\\\": \\\"Python\\"
+        },
+        {
+          "tool": "search_books",
+          "arguments": {
+            "q": "Python",
+            "offset": "130"
+          },
+          "ok": true,
+          "output": "{\"truncated\":true,\"preview\":\"{\\\"numFound\\\": 6662, \\\"start\\\": 130, \\\"numFoundExact\\\": true, \\\"num_found\\\": 6662, \\\"documentation_url\\\": \\\"https://openlibrary.org/dev/docs/api/search\\\", \\\"q\\\": \\\"Python\\"
+        },
+        {
+          "tool": "search_books",
+          "arguments": {
+            "q": "Python",
+            "offset": "140"
+          },
+          "ok": true,
+          "output": "{\"truncated\":true,\"preview\":\"{\\\"numFound\\\": 6662, \\\"start\\\": 140, \\\"numFoundExact\\\": true, \\\"num_found\\\": 6662, \\\"documentation_url\\\": \\\"https://openlibrary.org/dev/docs/api/search\\\", \\\"q\\\": \\\"Python\\"
+        },
+        {
+          "tool": "search_books",
+          "arguments": {
+            "q": "Python",
+            "offset": "150"
+          },
+          "ok": true,
+          "output": "{\"truncated\":true,\"preview\":\"{\\\"numFound\\\": 6662, \\\"start\\\": 150, \\\"numFoundExact\\\": true, \\\"num_found\\\": 6662, \\\"documentation_url\\\": \\\"https://openlibrary.org/dev/docs/api/search\\\", \\\"q\\\": \\\"Python\\"
+        },
+        {
+          "tool": "search_books",
+          "arguments": {
+            "q": "Python",
+            "offset": "160"
+          },
+          "ok": true,
+          "output": "{\"truncated\":true,\"preview\":\"{\\\"numFound\\\": 6662, \\\"start\\\": 160, \\\"numFoundExact\\\": true, \\\"num_found\\\": 6662, \\\"documentation_url\\\": \\\"https://openlibrary.org/dev/docs/api/search\\\", \\\"q\\\": \\\"Python\\"
+        },
+        {
+          "tool": "search_books",
+          "arguments": {
+            "q": "Python",
+            "offset": "170"
+          },
+          "ok": true,
+          "output": "{\"truncated\":true,\"preview\":\"{\\\"numFound\\\": 6662, \\\"start\\\": 170, \\\"numFoundExact\\\": true, \\\"num_found\\\": 6662, \\\"documentation_url\\\": \\\"https://openlibrary.org/dev/docs/api/search\\\", \\\"q\\\": \\\"Python\\"
+        },
+        {
+          "tool": "search_books",
+          "arguments": {
+            "q": "Python",
+            "offset": "180"
+          },
+          "ok": true,
+          "output": "{\"truncated\":true,\"preview\":\"{\\\"numFound\\\": 6662, \\\"start\\\": 180, \\\"numFoundExact\\\": true, \\\"num_found\\\": 6662, \\\"documentation_url\\\": \\\"https://openlibrary.org/dev/docs/api/search\\\", \\\"q\\\": \\\"Python\\"
+        },
+        {
+          "tool": "search_books",
+          "arguments": {
+            "q": "Python",
+            "offset": "190"
+          },
+          "ok": true,
+          "output": "{\"truncated\":true,\"preview\":\"{\\\"numFound\\\": 6662, \\\"start\\\": 190, \\\"numFoundExact\\\": true, \\\"num_found\\\": 6662, \\\"documentation_url\\\": \\\"https://openlibrary.org/dev/docs/api/search\\\", \\\"q\\\": \\\"Python\\"
+        },
+        {
+          "tool": "search_books",
+          "arguments": {
+            "q": "Python",
+            "offset": "200"
+          },
+          "ok": true,
+          "output": "{\"truncated\":true,\"preview\":\"{\\\"numFound\\\": 6662, \\\"start\\\": 200, \\\"numFoundExact\\\": true, \\\"num_found\\\": 6662, \\\"documentation_url\\\": \\\"https://openlibrary.org/dev/docs/api/search\\\", \\\"q\\\": \\\"Python\\"
+        },
+        {
+          "tool": "search_books",
+          "arguments": {
+            "q": "Python",
+            "offset": "210"
+          },
+          "ok": true,
+          "output": "{\"truncated\":true,\"preview\":\"{\\\"numFound\\\": 6662, \\\"start\\\": 210, \\\"numFoundExact\\\": true, \\\"num_found\\\": 6662, \\\"documentation_url\\\": \\\"https://openlibrary.org/dev/docs/api/search\\\", \\\"q\\\": \\\"Python\\"
+        },
+        {
+          "tool": "search_books",
+          "arguments": {
+            "q": "Python",
+            "offset": "220"
+          },
+          "ok": true,
+          "output": "{\"truncated\":true,\"preview\":\"{\\\"numFound\\\": 6662, \\\"start\\\": 220, \\\"numFoundExact\\\": true, \\\"num_found\\\": 6662, \\\"documentation_url\\\": \\\"https://openlibrary.org/dev/docs/api/search\\\", \\\"q\\\": \\\"Python\\"
+        }
+      ]
+    },
+    "spaceflight": {
+      "read_only_tools": 7,
+      "called": 7,
+      "passed": 7,
+      "calls": 24,
+      "calls_ok": 24,
+      "seconds": 30.9,
+      "log": [
+        {
+          "tool": "get_info",
+          "arguments": {},
+          "ok": true,
+          "output": "{\"version\":\"4.40.1\",\"news_sites\":[\"ABC News\",\"AmericaSpace\",\"Arstechnica\",\"Blue Origin\",\"Boeing\",\"CNBC\",\"CNES\",\"ElonX\",\"ESA\",\"Euronews\",\"European Spaceflight\",\"Horizon\",\"Jet Propulsion Laboratory\",\"NA"
+        },
+        {
+          "tool": "list_articles",
+          "arguments": {},
+          "ok": true,
+          "output": "{\"count\":37364,\"next\":\"https://api.spaceflightnewsapi.net/v4/articles/?limit=10&offset=10\",\"previous\":null,\"results\":[{\"id\":41564,\"title\":\"APOD: 2026 December 25 \u2013 Star Forming Region S106: The Celest"
+        },
+        {
+          "tool": "get_article",
+          "arguments": {
+            "id": 41564
+          },
+          "ok": true,
+          "output": "{\"id\":41564,\"title\":\"APOD: 2026 December 25 \u2013 Star Forming Region S106: The Celestial Snow Angel\",\"authors\":[{\"name\":\"NASA\",\"socials\":null}],\"url\":\"https://science.nasa.gov/image-article/apod-2026-dec"
+        },
+        {
+          "tool": "list_blogs",
+          "arguments": {},
+          "ok": true,
+          "output": "{\"count\":2254,\"next\":\"https://api.spaceflightnewsapi.net/v4/blogs/?limit=10&offset=10\",\"previous\":null,\"results\":[{\"id\":2664,\"title\":\"NASA Updates Spacewalk Dates to Replace Space Station Pump Module\""
+        },
+        {
+          "tool": "get_blog",
+          "arguments": {
+            "id": 2664
+          },
+          "ok": true,
+          "output": "{\"id\":2664,\"title\":\"NASA Updates Spacewalk Dates to Replace Space Station Pump Module\",\"authors\":[{\"name\":\"NASA\",\"socials\":null}],\"url\":\"https://www.nasa.gov/blogs/spacestation/2026/12/24/nasa-updates"
+        },
+        {
+          "tool": "list_reports",
+          "arguments": {},
+          "ok": true,
+          "output": "{\"count\":1415,\"next\":\"https://api.spaceflightnewsapi.net/v4/reports/?limit=10&offset=10\",\"previous\":null,\"results\":[{\"id\":1662,\"title\":\"Starliner arrives safely back on Earth\",\"authors\":[],\"url\":\"http"
+        },
+        {
+          "tool": "get_report",
+          "arguments": {
+            "id": 1662
+          },
+          "ok": true,
+          "output": "{\"id\":1662,\"title\":\"Starliner arrives safely back on Earth\",\"authors\":[],\"url\":\"https://starlinerupdates.com/starliner-arrives-safely-back-on-earth/\",\"image_url\":\"https://boeing-jtti.s3.amazonaws.com/"
+        },
+        {
+          "tool": "list_articles",
+          "arguments": {},
+          "ok": true,
+          "output": "{\"count\":37364,\"next\":\"https://api.spaceflightnewsapi.net/v4/articles/?limit=10&offset=10\",\"previous\":null,\"results\":[{\"id\":41564,\"title\":\"APOD: 2026 December 25 \u2013 Star Forming Region S106: The Celest"
+        },
+        {
+          "tool": "get_article",
+          "arguments": {
+            "id": 41564
+          },
+          "ok": true,
+          "output": "{\"id\":41564,\"title\":\"APOD: 2026 December 25 \u2013 Star Forming Region S106: The Celestial Snow Angel\",\"authors\":[{\"name\":\"NASA\",\"socials\":null}],\"url\":\"https://science.nasa.gov/image-article/apod-2026-dec"
+        },
+        {
+          "tool": "list_blogs",
+          "arguments": {},
+          "ok": true,
+          "output": "{\"count\":2254,\"next\":\"https://api.spaceflightnewsapi.net/v4/blogs/?limit=10&offset=10\",\"previous\":null,\"results\":[{\"id\":2664,\"title\":\"NASA Updates Spacewalk Dates to Replace Space Station Pump Module\""
+        },
+        {
+          "tool": "get_blog",
+          "arguments": {
+            "id": 2664
+          },
+          "ok": true,
+          "output": "{\"id\":2664,\"title\":\"NASA Updates Spacewalk Dates to Replace Space Station Pump Module\",\"authors\":[{\"name\":\"NASA\",\"socials\":null}],\"url\":\"https://www.nasa.gov/blogs/spacestation/2026/12/24/nasa-updates"
+        },
+        {
+          "tool": "list_reports",
+          "arguments": {},
+          "ok": true,
+          "output": "{\"count\":1415,\"next\":\"https://api.spaceflightnewsapi.net/v4/reports/?limit=10&offset=10\",\"previous\":null,\"results\":[{\"id\":1662,\"title\":\"Starliner arrives safely back on Earth\",\"authors\":[],\"url\":\"http"
+        },
+        {
+          "tool": "get_report",
+          "arguments": {
+            "id": 1662
+          },
+          "ok": true,
+          "output": "{\"id\":1662,\"title\":\"Starliner arrives safely back on Earth\",\"authors\":[],\"url\":\"https://starlinerupdates.com/starliner-arrives-safely-back-on-earth/\",\"image_url\":\"https://boeing-jtti.s3.amazonaws.com/"
+        },
+        {
+          "tool": "list_articles",
+          "arguments": {},
+          "ok": true,
+          "output": "{\"count\":37364,\"next\":\"https://api.spaceflightnewsapi.net/v4/articles/?limit=10&offset=10\",\"previous\":null,\"results\":[{\"id\":41564,\"title\":\"APOD: 2026 December 25 \u2013 Star Forming Region S106: The Celest"
+        },
+        {
+          "tool": "get_article",
+          "arguments": {
+            "id": 41564
+          },
+          "ok": true,
+          "output": "{\"id\":41564,\"title\":\"APOD: 2026 December 25 \u2013 Star Forming Region S106: The Celestial Snow Angel\",\"authors\":[{\"name\":\"NASA\",\"socials\":null}],\"url\":\"https://science.nasa.gov/image-article/apod-2026-dec"
+        },
+        {
+          "tool": "list_blogs",
+          "arguments": {},
+          "ok": true,
+          "output": "{\"count\":2254,\"next\":\"https://api.spaceflightnewsapi.net/v4/blogs/?limit=10&offset=10\",\"previous\":null,\"results\":[{\"id\":2664,\"title\":\"NASA Updates Spacewalk Dates to Replace Space Station Pump Module\""
+        },
+        {
+          "tool": "get_blog",
+          "arguments": {
+            "id": 2664
+          },
+          "ok": true,
+          "output": "{\"id\":2664,\"title\":\"NASA Updates Spacewalk Dates to Replace Space Station Pump Module\",\"authors\":[{\"name\":\"NASA\",\"socials\":null}],\"url\":\"https://www.nasa.gov/blogs/spacestation/2026/12/24/nasa-updates"
+        },
+        {
+          "tool": "list_reports",
+          "arguments": {},
+          "ok": true,
+          "output": "{\"count\":1415,\"next\":\"https://api.spaceflightnewsapi.net/v4/reports/?limit=10&offset=10\",\"previous\":null,\"results\":[{\"id\":1662,\"title\":\"Starliner arrives safely back on Earth\",\"authors\":[],\"url\":\"http"
+        },
+        {
+          "tool": "get_report",
+          "arguments": {
+            "id": 1662
+          },
+          "ok": true,
+          "output": "{\"id\":1662,\"title\":\"Starliner arrives safely back on Earth\",\"authors\":[],\"url\":\"https://starlinerupdates.com/starliner-arrives-safely-back-on-earth/\",\"image_url\":\"https://boeing-jtti.s3.amazonaws.com/"
+        },
+        {
+          "tool": "list_articles",
+          "arguments": {},
+          "ok": true,
+          "output": "{\"count\":37364,\"next\":\"https://api.spaceflightnewsapi.net/v4/articles/?limit=10&offset=10\",\"previous\":null,\"results\":[{\"id\":41564,\"title\":\"APOD: 2026 December 25 \u2013 Star Forming Region S106: The Celest"
+        },
+        {
+          "tool": "get_article",
+          "arguments": {
+            "id": 41564
+          },
+          "ok": true,
+          "output": "{\"id\":41564,\"title\":\"APOD: 2026 December 25 \u2013 Star Forming Region S106: The Celestial Snow Angel\",\"authors\":[{\"name\":\"NASA\",\"socials\":null}],\"url\":\"https://science.nasa.gov/image-article/apod-2026-dec"
+        },
+        {
+          "tool": "list_blogs",
+          "arguments": {},
+          "ok": true,
+          "output": "{\"count\":2254,\"next\":\"https://api.spaceflightnewsapi.net/v4/blogs/?limit=10&offset=10\",\"previous\":null,\"results\":[{\"id\":2664,\"title\":\"NASA Updates Spacewalk Dates to Replace Space Station Pump Module\""
+        },
+        {
+          "tool": "get_blog",
+          "arguments": {
+            "id": 2664
+          },
+          "ok": true,
+          "output": "{\"id\":2664,\"title\":\"NASA Updates Spacewalk Dates to Replace Space Station Pump Module\",\"authors\":[{\"name\":\"NASA\",\"socials\":null}],\"url\":\"https://www.nasa.gov/blogs/spacestation/2026/12/24/nasa-updates"
+        },
+        {
+          "tool": "list_reports",
+          "arguments": {},
+          "ok": true,
+          "output": "{\"count\":1415,\"next\":\"https://api.spaceflightnewsapi.net/v4/reports/?limit=10&offset=10\",\"previous\":null,\"results\":[{\"id\":1662,\"title\":\"Starliner arrives safely back on Earth\",\"authors\":[],\"url\":\"http"
+        }
+      ]
+    },
+    "tvmaze": {
+      "read_only_tools": 3,
+      "called": 3,
+      "passed": 0,
+      "calls": 3,
+      "calls_ok": 0,
+      "seconds": 8.4,
+      "log": [
+        {
+          "tool": "list_followed_shows",
+          "arguments": {},
+          "ok": false,
+          "output": "{\"error\":\"HTTP 401\",\"body\":\"{\\\"name\\\":\\\"Unauthorized\\\",\\\"message\\\":\\\"Invalid username or API key\\\",\\\"code\\\":0,\\\"status\\\":401}\"}"
+        },
+        {
+          "tool": "list_tags",
+          "arguments": {},
+          "ok": false,
+          "output": "{\"error\":\"HTTP 401\",\"body\":\"{\\\"name\\\":\\\"Unauthorized\\\",\\\"message\\\":\\\"Invalid username or API key\\\",\\\"code\\\":0,\\\"status\\\":401}\"}"
+        },
+        {
+          "tool": "list_marked_episodes",
+          "arguments": {},
+          "ok": false,
+          "output": "{\"error\":\"HTTP 401\",\"body\":\"{\\\"name\\\":\\\"Unauthorized\\\",\\\"message\\\":\\\"Invalid username or API key\\\",\\\"code\\\":0,\\\"status\\\":401}\"}"
+        }
+      ]
+    },
+    "weathergov": {
+      "read_only_tools": 7,
+      "called": 7,
+      "passed": 1,
+      "calls": 17,
+      "calls_ok": 6,
+      "seconds": 43.8,
+      "log": [
+        {
+          "tool": "get_point_info",
+          "arguments": {
+            "latitude": 40.7128,
+            "longitude": -74.006
+          },
+          "ok": true,
+          "output": "{\"@context\":[\"https://geojson.org/geojson-ld/geojson-context.jsonld\",{\"@version\":\"1.1\",\"wx\":\"https://api.weather.gov/ontology#\",\"s\":\"https://schema.org/\",\"geo\":\"http://www.opengis.net/ont/geosparql#\","
+        },
+        {
+          "tool": "get_gridpoint_forecast",
+          "arguments": {
+            "wfo": "WFO-123",
+            "x": 100,
+            "y": 200
+          },
+          "ok": false,
+          "output": "{\"error\":\"HTTP 404\",\"body\":\"{\\n    \\\"correlationId\\\": \\\"d484706c\\\",\\n    \\\"parameterErrors\\\": [\\n        {\\n            \\\"parameter\\\": \\\"path.wfo\\\",\\n            \\\"message\\\": \\\"Does not have a value i"
+        },
+        {
+          "tool": "get_point_info",
+          "arguments": {
+            "latitude": 40.7128,
+            "longitude": -74.006
+          },
+          "ok": true,
+          "output": "{\"@context\":[\"https://geojson.org/geojson-ld/geojson-context.jsonld\",{\"@version\":\"1.1\",\"wx\":\"https://api.weather.gov/ontology#\",\"s\":\"https://schema.org/\",\"geo\":\"http://www.opengis.net/ont/geosparql#\","
+        },
+        {
+          "tool": "get_active_alerts",
+          "arguments": {},
+          "ok": false,
+          "output": "{\"error\":\"response is larger than 2000000 bytes\"}"
+        },
+        {
+          "tool": "get_zone_forecast",
+          "arguments": {
+            "type": "county",
+            "zone_id": "12345"
+          },
+          "ok": false,
+          "output": "{\"error\":\"HTTP 404\",\"body\":\"{\\n    \\\"correlationId\\\": \\\"d4849db2\\\",\\n    \\\"parameterErrors\\\": [\\n        {\\n            \\\"parameter\\\": \\\"path.zoneId\\\",\\n            \\\"message\\\": \\\"Does not match the r"
+        },
+        {
+          "tool": "get_zone_forecast",
+          "arguments": {
+            "type": "county",
+            "zone_id": "123456"
+          },
+          "ok": false,
+          "output": "{\"error\":\"HTTP 404\",\"body\":\"{\\n    \\\"correlationId\\\": \\\"597a83c0\\\",\\n    \\\"parameterErrors\\\": [\\n        {\\n            \\\"parameter\\\": \\\"path.zoneId\\\",\\n            \\\"message\\\": \\\"Does not match the r"
+        },
+        {
+          "tool": "get_point_info",
+          "arguments": {
+            "latitude": 40.7128,
+            "longitude": -74.006
+          },
+          "ok": true,
+          "output": "{\"@context\":[\"https://geojson.org/geojson-ld/geojson-context.jsonld\",{\"@version\":\"1.1\",\"wx\":\"https://api.weather.gov/ontology#\",\"s\":\"https://schema.org/\",\"geo\":\"http://www.opengis.net/ont/geosparql#\","
+        },
+        {
+          "tool": "get_zone_forecast",
+          "arguments": {
+            "type": "county",
+            "zone_id": "12345"
+          },
+          "ok": false,
+          "output": "{\"error\":\"HTTP 404\",\"body\":\"{\\n    \\\"correlationId\\\": \\\"3cdcc3a3\\\",\\n    \\\"parameterErrors\\\": [\\n        {\\n            \\\"parameter\\\": \\\"path.zoneId\\\",\\n            \\\"message\\\": \\\"Does not match the r"
+        },
+        {
+          "tool": "get_point_info",
+          "arguments": {
+            "latitude": 40.7128,
+            "longitude": -74.006
+          },
+          "ok": true,
+          "output": "{\"@context\":[\"https://geojson.org/geojson-ld/geojson-context.jsonld\",{\"@version\":\"1.1\",\"wx\":\"https://api.weather.gov/ontology#\",\"s\":\"https://schema.org/\",\"geo\":\"http://www.opengis.net/ont/geosparql#\","
+        },
+        {
+          "tool": "get_zone_forecast",
+          "arguments": {
+            "type": "county",
+            "zone_id": "123456"
+          },
+          "ok": false,
+          "output": "{\"error\":\"HTTP 404\",\"body\":\"{\\n    \\\"correlationId\\\": \\\"3cdce8c6\\\",\\n    \\\"parameterErrors\\\": [\\n        {\\n            \\\"parameter\\\": \\\"path.zoneId\\\",\\n            \\\"message\\\": \\\"Does not match the r"
+        },
+        {
+          "tool": "get_point_info",
+          "arguments": {
+            "latitude": 40.7128,
+            "longitude": -74.006
+          },
+          "ok": true,
+          "output": "{\"@context\":[\"https://geojson.org/geojson-ld/geojson-context.jsonld\",{\"@version\":\"1.1\",\"wx\":\"https://api.weather.gov/ontology#\",\"s\":\"https://schema.org/\",\"geo\":\"http://www.opengis.net/ont/geosparql#\","
+        },
+        {
+          "tool": "get_zone_forecast",
+          "arguments": {
+            "type": "county",
+            "zone_id": "123456"
+          },
+          "ok": false,
+          "output": "{\"error\":\"HTTP 404\",\"body\":\"{\\n    \\\"correlationId\\\": \\\"d485624f\\\",\\n    \\\"parameterErrors\\\": [\\n        {\\n            \\\"parameter\\\": \\\"path.zoneId\\\",\\n            \\\"message\\\": \\\"Does not match the r"
+        },
+        {
+          "tool": "get_point_info",
+          "arguments": {
+            "latitude": 40.7128,
+            "longitude": -74.006
+          },
+          "ok": true,
+          "output": "{\"@context\":[\"https://geojson.org/geojson-ld/geojson-context.jsonld\",{\"@version\":\"1.1\",\"wx\":\"https://api.weather.gov/ontology#\",\"s\":\"https://schema.org/\",\"geo\":\"http://www.opengis.net/ont/geosparql#\","
+        },
+        {
+          "tool": "get_zone_forecast",
+          "arguments": {
+            "type": "county",
+            "zone_id": "123456"
+          },
+          "ok": false,
+          "output": "{\"error\":\"HTTP 404\",\"body\":\"{\\n    \\\"correlationId\\\": \\\"3cdce8c6\\\",\\n    \\\"parameterErrors\\\": [\\n        {\\n            \\\"parameter\\\": \\\"path.zoneId\\\",\\n            \\\"message\\\": \\\"Does not match the r"
+        },
+        {
+          "tool": "get_latest_station_observation",
+          "arguments": {
+            "station_id": "STN-123"
+          },
+          "ok": false,
+          "output": "{\"error\":\"HTTP 404\",\"body\":\"{\\n    \\\"correlationId\\\": \\\"3cdd54df\\\",\\n    \\\"title\\\": \\\"Not Found\\\",\\n    \\\"type\\\": \\\"https://api.weather.gov/problems/NotFound\\\",\\n    \\\"status\\\": 404,\\n    \\\"detail\\\": "
+        },
+        {
+          "tool": "get_zone_observations",
+          "arguments": {
+            "zone_id": "12345"
+          },
+          "ok": false,
+          "output": "{\"error\":\"HTTP 404\",\"body\":\"{\\n    \\\"correlationId\\\": \\\"d4860843\\\",\\n    \\\"parameterErrors\\\": [\\n        {\\n            \\\"parameter\\\": \\\"path.zoneId\\\",\\n            \\\"message\\\": \\\"Does not match the r"
+        },
+        {
+          "tool": "get_product",
+          "arguments": {
+            "product_id": "TEXT-forecast"
+          },
+          "ok": false,
+          "output": "{\"error\":\"HTTP 404\",\"body\":\"{\\n    \\\"correlationId\\\": \\\"d4862e81\\\",\\n    \\\"title\\\": \\\"Text Product Does Not Exist\\\",\\n    \\\"type\\\": \\\"https://api.weather.gov/problems/InvalidTextProduct\\\",\\n    \\\"stat"
+        }
+      ]
+    }
+  }
+}

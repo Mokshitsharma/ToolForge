@@ -1,0 +1,27 @@
+{
+  "model": "/tmp/w/finetune/out/merged-sft2",
+  "parallel_1": {
+    "requests": 100,
+    "p50_ms": 1816,
+    "p95_ms": 6268,
+    "requests_per_second": 0.42,
+    "output_tokens_per_second": 38.1,
+    "mean_output_tokens": 90.8
+  },
+  "parallel_4": {
+    "requests": 100,
+    "p50_ms": 1823,
+    "p95_ms": 6317,
+    "requests_per_second": 1.46,
+    "output_tokens_per_second": 104.9,
+    "mean_output_tokens": 72.0
+  },
+  "parallel_8": {
+    "requests": 100,
+    "p50_ms": 3065,
+    "p95_ms": 11672,
+    "requests_per_second": 1.74,
+    "output_tokens_per_second": 141.9,
+    "mean_output_tokens": 81.7
+  }
+}

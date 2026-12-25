@@ -1,0 +1,173 @@
+{
+  "before": "base",
+  "after": "sft2",
+  "live calls (main metric)": {
+    "questions": 1351,
+    "before": 66.1,
+    "after": 68.4,
+    "change_points": 2.3,
+    "ci95_points": [
+      0.2,
+      4.4
+    ],
+    "fixed": 120,
+    "broken": 89,
+    "mcnemar_p": 0.038
+  },
+  "non-live Python calls": {
+    "questions": 1000,
+    "before": 87.5,
+    "after": 89.2,
+    "change_points": 1.7,
+    "ci95_points": [
+      -0.2,
+      3.6
+    ],
+    "fixed": 56,
+    "broken": 39,
+    "mcnemar_p": 0.1
+  },
+  "no tool fits (irrelevance)": {
+    "questions": 1124,
+    "before": 80.9,
+    "after": 75.2,
+    "change_points": -5.7,
+    "ci95_points": [
+      -7.9,
+      -3.5
+    ],
+    "fixed": 48,
+    "broken": 112,
+    "mcnemar_p": 4.5e-07
+  },
+  "live_simple": {
+    "questions": 258,
+    "before": 69.0,
+    "after": 71.7,
+    "change_points": 2.7,
+    "ci95_points": [
+      -2.1,
+      7.6
+    ],
+    "fixed": 24,
+    "broken": 17,
+    "mcnemar_p": 0.35
+  },
+  "live_multiple": {
+    "questions": 1053,
+    "before": 65.5,
+    "after": 67.6,
+    "change_points": 2.1,
+    "ci95_points": [
+      -0.2,
+      4.4
+    ],
+    "fixed": 90,
+    "broken": 68,
+    "mcnemar_p": 0.094
+  },
+  "live_parallel": {
+    "questions": 16,
+    "before": 62.5,
+    "after": 62.5,
+    "change_points": 0.0,
+    "ci95_points": [
+      -24.5,
+      24.5
+    ],
+    "fixed": 2,
+    "broken": 2,
+    "mcnemar_p": 1.0
+  },
+  "live_parallel_multiple": {
+    "questions": 24,
+    "before": 62.5,
+    "after": 70.8,
+    "change_points": 8.3,
+    "ci95_points": [
+      -11.4,
+      28.1
+    ],
+    "fixed": 4,
+    "broken": 2,
+    "mcnemar_p": 0.69
+  },
+  "simple_python": {
+    "questions": 400,
+    "before": 92.2,
+    "after": 91.8,
+    "change_points": -0.5,
+    "ci95_points": [
+      -3.0,
+      2.0
+    ],
+    "fixed": 12,
+    "broken": 14,
+    "mcnemar_p": 0.85
+  },
+  "multiple": {
+    "questions": 200,
+    "before": 92.5,
+    "after": 92.5,
+    "change_points": 0.0,
+    "ci95_points": [
+      -3.7,
+      3.7
+    ],
+    "fixed": 7,
+    "broken": 7,
+    "mcnemar_p": 1.0
+  },
+  "parallel": {
+    "questions": 200,
+    "before": 82.5,
+    "after": 86.0,
+    "change_points": 3.5,
+    "ci95_points": [
+      -1.2,
+      8.2
+    ],
+    "fixed": 15,
+    "broken": 8,
+    "mcnemar_p": 0.21
+  },
+  "parallel_multiple": {
+    "questions": 200,
+    "before": 78.0,
+    "after": 84.0,
+    "change_points": 6.0,
+    "ci95_points": [
+      0.5,
+      11.5
+    ],
+    "fixed": 22,
+    "broken": 10,
+    "mcnemar_p": 0.05
+  },
+  "irrelevance": {
+    "questions": 240,
+    "before": 85.8,
+    "after": 90.0,
+    "change_points": 4.2,
+    "ci95_points": [
+      0.7,
+      7.6
+    ],
+    "fixed": 14,
+    "broken": 4,
+    "mcnemar_p": 0.031
+  },
+  "live_irrelevance": {
+    "questions": 884,
+    "before": 79.5,
+    "after": 71.2,
+    "change_points": -8.4,
+    "ci95_points": [
+      -11.0,
+      -5.8
+    ],
+    "fixed": 34,
+    "broken": 108,
+    "mcnemar_p": 3.6e-10
+  }
+}

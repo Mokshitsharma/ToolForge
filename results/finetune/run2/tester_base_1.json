@@ -1,0 +1,673 @@
+{
+  "label": "base",
+  "model": "Qwen/Qwen3-1.7B",
+  "total": {
+    "read_only_tools": 59,
+    "called": 59,
+    "passed": 29,
+    "calls": 73,
+    "calls_ok": 31,
+    "servers_failed": 0
+  },
+  "apis": {
+    "apisguru": {
+      "read_only_tools": 7,
+      "called": 7,
+      "passed": 3,
+      "calls": 7,
+      "calls_ok": 3,
+      "seconds": 17.9,
+      "log": [
+        {
+          "tool": "list_apis",
+          "arguments": {},
+          "ok": false,
+          "output": "{\"error\":\"response is larger than 2000000 bytes\"}"
+        },
+        {
+          "tool": "get_metrics",
+          "arguments": {},
+          "ok": true,
+          "output": "{\"numSpecs\":3992,\"numAPIs\":2529,\"numEndpoints\":108837,\"unreachable\":166,\"invalid\":688,\"unofficial\":25,\"fixes\":84860,\"fixedPct\":23,\"datasets\":[{\"title\":\"providerCount\",\"data\":{\"adyen.com\":89,\"amadeus.c"
+        },
+        {
+          "tool": "list_providers",
+          "arguments": {},
+          "ok": true,
+          "output": "{\"data\":[\"1forge.com\",\"1password.com\",\"1password.local\",\"6-dot-authentiqio.appspot.com\",\"ably.io\",\"ably.net\",\"abstractapi.com\",\"adafruit.com\",\"adobe.com\",\"adyen.com\",\"afterbanks.com\",\"agco-ats.com\",\"a"
+        },
+        {
+          "tool": "get_provider_apis",
+          "arguments": {
+            "provider": "providers"
+          },
+          "ok": true,
+          "output": "{\"data\":[\"1forge.com\",\"1password.com\",\"1password.local\",\"6-dot-authentiqio.appspot.com\",\"ably.io\",\"ably.net\",\"abstractapi.com\",\"adafruit.com\",\"adobe.com\",\"adyen.com\",\"afterbanks.com\",\"agco-ats.com\",\"a"
+        },
+        {
+          "tool": "list_services",
+          "arguments": {
+            "provider": "providers"
+          },
+          "ok": false,
+          "output": "{\"error\":\"HTTP 404\",\"body\":\"<!doctype html>\\n<html lang=\\\"en\\\">\\n  <head>\\n    <meta charset=\\\"UTF-8\\\" />\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1.0\\\" />\\n    <link r"
+        },
+        {
+          "tool": "get_api_spec",
+          "arguments": {
+            "provider": "providers",
+            "api": "api"
+          },
+          "ok": false,
+          "output": "{\"error\":\"HTTP 404\",\"body\":\"<!doctype html>\\n<html lang=\\\"en\\\">\\n  <head>\\n    <meta charset=\\\"UTF-8\\\" />\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1.0\\\" />\\n    <link r"
+        },
+        {
+          "tool": "get_service_api_spec",
+          "arguments": {
+            "provider": "providers",
+            "service": "service",
+            "api": "api"
+          },
+          "ok": false,
+          "output": "{\"error\":\"HTTP 404\",\"body\":\"<!doctype html>\\n<html lang=\\\"en\\\">\\n  <head>\\n    <meta charset=\\\"UTF-8\\\" />\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width, initial-scale=1.0\\\" />\\n    <link r"
+        }
+      ]
+    },
+    "disease": {
+      "read_only_tools": 8,
+      "called": 8,
+      "passed": 6,
+      "calls": 9,
+      "calls_ok": 7,
+      "seconds": 22.5,
+      "log": [
+        {
+          "tool": "fetch_global_covid_stats",
+          "arguments": {},
+          "ok": true,
+          "output": "{\"updated\":1798187302567,\"cases\":704753890,\"todayCases\":0,\"deaths\":7010681,\"todayDeaths\":0,\"recovered\":675619811,\"todayRecovered\":790,\"active\":22123398,\"critical\":34794,\"casesPerOneMillion\":90413,\"dea"
+        },
+        {
+          "tool": "fetch_global_vaccine_coverage",
+          "arguments": {},
+          "ok": true,
+          "output": "{\"6/22/25\":13578774356,\"6/23/25\":13578774356,\"6/24/25\":13578774356,\"6/25/25\":13578774356,\"6/26/25\":13578774356,\"6/27/25\":13578774356,\"6/28/25\":13578774356,\"6/29/25\":13578774356,\"6/30/25\":13578774356,\""
+        },
+        {
+          "tool": "fetch_country_covid_stats",
+          "arguments": {
+            "country": "United States"
+          },
+          "ok": true,
+          "output": "{\"updated\":1798187302569,\"country\":\"USA\",\"countryInfo\":{\"_id\":840,\"iso2\":\"US\",\"iso3\":\"USA\",\"lat\":38,\"long\":-97,\"flag\":\"https://disease.sh/assets/img/flags/us.png\"},\"cases\":111820082,\"todayCases\":0,\"de"
+        },
+        {
+          "tool": "fetch_us_state_covid_stats",
+          "arguments": {
+            "states": "California"
+          },
+          "ok": true,
+          "output": "{\"state\":\"California\",\"updated\":1798187302421,\"cases\":12711918,\"deaths\":112443,\"recovered\":0,\"casesPerOneMillion\":321721,\"deathsPerOneMillion\":2846,\"population\":39512223}"
+        },
+        {
+          "tool": "fetch_country_covid_history",
+          "arguments": {
+            "country": "United States"
+          },
+          "ok": true,
+          "output": "{\"country\":\"USA\",\"province\":[\"mainland\"],\"timeline\":{\"cases\":{\"2/8/23\":102760211,\"2/9/23\":102842061,\"2/10/23\":102855101,\"2/11/23\":102859510,\"2/12/23\":102862879,\"2/13/23\":102886005,\"2/14/23\":102934224,"
+        },
+        {
+          "tool": "fetch_country_vaccine_coverage",
+          "arguments": {
+            "country": "United States"
+          },
+          "ok": false,
+          "output": "{\"error\":\"HTTP 404\",\"body\":\"{\\\"message\\\":\\\"No vaccine data for requested country or country does not exist\\\"}\"}"
+        },
+        {
+          "tool": "fetch_country_apple_mobility",
+          "arguments": {
+            "country": "United States"
+          },
+          "ok": true,
+          "output": "{\"country\":\"USA\",\"subregions\":[\"Alabama\",\"Birmingham\",\"Alaska\",\"Anchorage\",\"Arizona\",\"Phoenix\",\"Tucson\",\"Arkansas\",\"Antioch\",\"Bakersfield\",\"California\",\"Concord\",\"Dublin\",\"Fairfield\",\"Fresno\",\"Indian "
+        },
+        {
+          "tool": "fetch_country_variant_data",
+          "arguments": {
+            "country": "United States"
+          },
+          "ok": false,
+          "output": "{\"error\":\"HTTP 404\",\"body\":\"{\\\"message\\\":\\\"Country 'USA' not found or no data found for country\\\"}\"}"
+        },
+        {
+          "tool": "fetch_global_covid_stats",
+          "arguments": {},
+          "ok": true,
+          "output": "{\"updated\":1798187302567,\"cases\":704753890,\"todayCases\":0,\"deaths\":7010681,\"todayDeaths\":0,\"recovered\":675619811,\"todayRecovered\":790,\"active\":22123398,\"critical\":34794,\"casesPerOneMillion\":90413,\"dea"
+        }
+      ]
+    },
+    "exchangerate": {
+      "read_only_tools": 1,
+      "called": 1,
+      "passed": 1,
+      "calls": 1,
+      "calls_ok": 1,
+      "seconds": 3.0,
+      "log": [
+        {
+          "tool": "get_latest_rates",
+          "arguments": {
+            "base_currency": "USD"
+          },
+          "ok": true,
+          "output": "{\"provider\":\"https://www.exchangerate-api.com\",\"WARNING_UPGRADE_TO_V6\":\"https://www.exchangerate-api.com/docs/free\",\"terms\":\"https://www.exchangerate-api.com/terms\",\"base\":\"USD\",\"date\":\"2026-12-25\",\"t"
+        }
+      ]
+    },
+    "frankfurter": {
+      "read_only_tools": 4,
+      "called": 4,
+      "passed": 4,
+      "calls": 5,
+      "calls_ok": 5,
+      "seconds": 7.9,
+      "log": [
+        {
+          "tool": "list_currencies",
+          "arguments": {},
+          "ok": true,
+          "output": "{\"AUD\":\"Australian Dollar\",\"BRL\":\"Brazilian Real\",\"CAD\":\"Canadian Dollar\",\"CHF\":\"Swiss Franc\",\"CNY\":\"Chinese Renminbi Yuan\",\"CZK\":\"Czech Koruna\",\"DKK\":\"Danish Krone\",\"EUR\":\"Euro\",\"GBP\":\"British Pound\""
+        },
+        {
+          "tool": "get_latest_rates",
+          "arguments": {},
+          "ok": true,
+          "output": "{\"amount\":1.0,\"base\":\"EUR\",\"date\":\"2026-12-24\",\"rates\":{\"AUD\":1.6412,\"BRL\":6.0418,\"CAD\":1.5362,\"CHF\":0.9249,\"CNY\":7.1433,\"CZK\":24.493,\"DKK\":7.4748,\"GBP\":0.83718,\"HKD\":8.3825,\"HUF\":365.58,\"IDR\":19709.6"
+        },
+        {
+          "tool": "get_historical_rates",
+          "arguments": {
+            "date": "2026-12-24"
+          },
+          "ok": true,
+          "output": "{\"amount\":1.0,\"base\":\"EUR\",\"date\":\"2026-12-24\",\"rates\":{\"AUD\":1.6412,\"BRL\":6.0418,\"CAD\":1.5362,\"CHF\":0.9249,\"CNY\":7.1433,\"CZK\":24.493,\"DKK\":7.4748,\"GBP\":0.83718,\"HKD\":8.3825,\"HUF\":365.58,\"IDR\":19709.6"
+        },
+        {
+          "tool": "get_rate_period",
+          "arguments": {
+            "start_date": "2026-12-24",
+            "end_date": "2026-12-24"
+          },
+          "ok": true,
+          "output": "{\"amount\":1.0,\"base\":\"EUR\",\"start_date\":\"2026-12-24\",\"end_date\":\"2026-12-24\",\"rates\":{\"2026-12-24\":{\"AUD\":1.6412,\"BRL\":6.0418,\"CAD\":1.5362,\"CHF\":0.9249,\"CNY\":7.1433,\"CZK\":24.493,\"DKK\":7.4748,\"GBP\":0.8"
+        },
+        {
+          "tool": "get_latest_rates",
+          "arguments": {},
+          "ok": true,
+          "output": "{\"amount\":1.0,\"base\":\"EUR\",\"date\":\"2026-12-24\",\"rates\":{\"AUD\":1.6412,\"BRL\":6.0418,\"CAD\":1.5362,\"CHF\":0.9249,\"CNY\":7.1433,\"CZK\":24.493,\"DKK\":7.4748,\"GBP\":0.83718,\"HKD\":8.3825,\"HUF\":365.58,\"IDR\":19709.6"
+        }
+      ]
+    },
+    "gbif": {
+      "read_only_tools": 7,
+      "called": 7,
+      "passed": 4,
+      "calls": 16,
+      "calls_ok": 4,
+      "seconds": 24.2,
+      "log": [
+        {
+          "tool": "parse_name",
+          "arguments": {
+            "name": "Panthera leo"
+          },
+          "ok": false,
+          "output": "Error executing tool parse_name: 1 validation error for parse_nameArguments\nname\n  Input should be a valid list [type=list_type]\n    For further information visit https://errors.pydantic.dev/2.14/v/li"
+        },
+        {
+          "tool": "parse_name",
+          "arguments": {
+            "name": "Canis lupus"
+          },
+          "ok": false,
+          "output": "Error executing tool parse_name: 1 validation error for parse_nameArguments\nname\n  Input should be a valid list [type=list_type]\n    For further information visit https://errors.pydantic.dev/2.14/v/li"
+        },
+        {
+          "tool": "parse_name",
+          "arguments": {
+            "name": "Bovis"
+          },
+          "ok": false,
+          "output": "Error executing tool parse_name: 1 validation error for parse_nameArguments\nname\n  Input should be a valid list [type=list_type]\n    For further information visit https://errors.pydantic.dev/2.14/v/li"
+        },
+        {
+          "tool": "parse_name",
+          "arguments": {
+            "name": "Homo sapiens"
+          },
+          "ok": false,
+          "output": "Error executing tool parse_name: 1 validation error for parse_nameArguments\nname\n  Input should be a valid list [type=list_type]\n    For further information visit https://errors.pydantic.dev/2.14/v/li"
+        },
+        {
+          "tool": "parse_name",
+          "arguments": {
+            "name": "Drosophila melanogaster"
+          },
+          "ok": false,
+          "output": "Error executing tool parse_name: 1 validation error for parse_nameArguments\nname\n  Input should be a valid list [type=list_type]\n    For further information visit https://errors.pydantic.dev/2.14/v/li"
+        },
+        {
+          "tool": "parse_name",
+          "arguments": {
+            "name": "Echinococcus granulosus"
+          },
+          "ok": false,
+          "output": "Error executing tool parse_name: 1 validation error for parse_nameArguments\nname\n  Input should be a valid list [type=list_type]\n    For further information visit https://errors.pydantic.dev/2.14/v/li"
+        },
+        {
+          "tool": "parse_name",
+          "arguments": {
+            "name": "Rattus norvegicus"
+          },
+          "ok": false,
+          "output": "Error executing tool parse_name: 1 validation error for parse_nameArguments\nname\n  Input should be a valid list [type=list_type]\n    For further information visit https://errors.pydantic.dev/2.14/v/li"
+        },
+        {
+          "tool": "get_name_usage",
+          "arguments": {
+            "usage_key": 1
+          },
+          "ok": true,
+          "output": "{\"key\":1,\"nubKey\":1,\"nameKey\":130188353,\"taxonID\":\"gbif:1\",\"sourceTaxonKey\":1,\"kingdom\":\"Animalia\",\"kingdomKey\":1,\"datasetKey\":\"d7dddbf4-2cf0-4f39-9b2a-bb099caae36c\",\"constituentKey\":\"d7dddbf4-2cf0-4f"
+        },
+        {
+          "tool": "get_name_synonyms",
+          "arguments": {
+            "usage_key": 1
+          },
+          "ok": false,
+          "output": "Error executing tool get_name_synonyms: 1 validation error for get_name_synonymsArguments\narg1\n  Field required [type=missing]\n    For further information visit https://errors.pydantic.dev/2.14/v/miss"
+        },
+        {
+          "tool": "search_names",
+          "arguments": {
+            "arg0": {
+              "scientificName": "Panthera leo"
+            },
+            "limit": 10,
+            "offset": 0
+          },
+          "ok": true,
+          "output": "{\"truncated\":true,\"preview\":\"{\\\"offset\\\": 0, \\\"limit\\\": 10, \\\"endOfRecords\\\": false, \\\"count\\\": 48217907, \\\"results\\\": [{\\\"key\\\": 0, \\\"nameKey\\\": 130332213, \\\"datasetKey\\\": \\\"d7dddbf4-2cf0-4f39-9b2a-b"
+        },
+        {
+          "tool": "suggest_names",
+          "arguments": {
+            "arg0": {
+              "scientificName": "Panthera leo"
+            }
+          },
+          "ok": true,
+          "output": "{\"key\":0,\"nameKey\":130332213,\"kingdom\":\"incertae sedis\",\"kingdomKey\":0,\"nubKey\":0,\"scientificName\":\"incertae sedis\",\"canonicalName\":\"incertae sedis\",\"rank\":\"KINGDOM\",\"status\":\"DOUBTFUL\",\"synonym\":fals"
+        },
+        {
+          "tool": "match_name",
+          "arguments": {
+            "scientific_name": "Panthera leo",
+            "taxon_rank": "species",
+            "strict": false
+          },
+          "ok": true,
+          "output": "{\"usage\":{\"key\":\"5219404\",\"name\":\"Panthera leo (Linnaeus, 1758)\",\"canonicalName\":\"Panthera leo\",\"authorship\":\"(Linnaeus, 1758)\",\"rank\":\"SPECIES\",\"code\":\"ZOOLOGICAL\",\"status\":\"ACCEPTED\",\"genericName\":\""
+        },
+        {
+          "tool": "get_name_media",
+          "arguments": {
+            "usage_key": 1
+          },
+          "ok": false,
+          "output": "Error executing tool get_name_media: 1 validation error for get_name_mediaArguments\narg1\n  Field required [type=missing]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+        },
+        {
+          "tool": "get_name_media",
+          "arguments": {
+            "usage_key": 1
+          },
+          "ok": false,
+          "output": "Error executing tool get_name_media: 1 validation error for get_name_mediaArguments\narg1\n  Field required [type=missing]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+        },
+        {
+          "tool": "get_name_media",
+          "arguments": {
+            "usage_key": 1
+          },
+          "ok": false,
+          "output": "Error executing tool get_name_media: 1 validation error for get_name_mediaArguments\narg1\n  Field required [type=missing]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+        },
+        {
+          "tool": "get_name_media",
+          "arguments": {
+            "usage_key": 1
+          },
+          "ok": false,
+          "output": "Error executing tool get_name_media: 1 validation error for get_name_mediaArguments\narg1\n  Field required [type=missing]\n    For further information visit https://errors.pydantic.dev/2.14/v/missing"
+        }
+      ]
+    },
+    "jikan": {
+      "read_only_tools": 8,
+      "called": 8,
+      "passed": 0,
+      "calls": 10,
+      "calls_ok": 0,
+      "seconds": 143.2,
+      "log": [
+        {
+          "tool": "search_anime",
+          "arguments": {},
+          "ok": false,
+          "output": "{\"error\":\"request failed: ConnectError: [Errno 101] Network is unreachable\"}"
+        },
+        {
+          "tool": "get_random_anime",
+          "arguments": {},
+          "ok": false,
+          "output": "{\"error\":\"request failed: ConnectError: [Errno 101] Network is unreachable\"}"
+        },
+        {
+          "tool": "get_top_anime",
+          "arguments": {},
+          "ok": false,
+          "output": "{\"error\":\"request failed: ConnectError: [Errno 101] Network is unreachable\"}"
+        },
+        {
+          "tool": "get_user_profile",
+          "arguments": {
+            "username": "mymal_user"
+          },
+          "ok": false,
+          "output": "{\"error\":\"circuit open: the API failed repeatedly; try again shortly\"}"
+        },
+        {
+          "tool": "get_user_animelist",
+          "arguments": {
+            "username": "mymal_user"
+          },
+          "ok": false,
+          "output": "{\"error\":\"circuit open: the API failed repeatedly; try again shortly\"}"
+        },
+        {
+          "tool": "get_schedule",
+          "arguments": {},
+          "ok": false,
+          "output": "{\"error\":\"circuit open: the API failed repeatedly; try again shortly\"}"
+        },
+        {
+          "tool": "watch_recent_episodes",
+          "arguments": {},
+          "ok": false,
+          "output": "{\"error\":\"circuit open: the API failed repeatedly; try again shortly\"}"
+        },
+        {
+          "tool": "get_anime_full",
+          "arguments": {
+            "id": 1
+          },
+          "ok": false,
+          "output": "{\"error\":\"circuit open: the API failed repeatedly; try again shortly\"}"
+        },
+        {
+          "tool": "get_anime_full",
+          "arguments": {
+            "id": 1
+          },
+          "ok": false,
+          "output": "{\"error\":\"circuit open: the API failed repeatedly; try again shortly\"}"
+        },
+        {
+          "tool": "get_anime_full",
+          "arguments": {
+            "id": 1
+          },
+          "ok": false,
+          "output": "{\"error\":\"circuit open: the API failed repeatedly; try again shortly\"}"
+        }
+      ]
+    },
+    "openlibrary": {
+      "read_only_tools": 7,
+      "called": 7,
+      "passed": 3,
+      "calls": 8,
+      "calls_ok": 3,
+      "seconds": 19.8,
+      "log": [
+        {
+          "tool": "search_books",
+          "arguments": {
+            "q": "test"
+          },
+          "ok": true,
+          "output": "{\"truncated\":true,\"preview\":\"{\\\"numFound\\\": 190602, \\\"start\\\": 0, \\\"numFoundExact\\\": true, \\\"num_found\\\": 190602, \\\"documentation_url\\\": \\\"https://openlibrary.org/dev/docs/api/search\\\", \\\"q\\\": \\\"test\\"
+        },
+        {
+          "tool": "search_books",
+          "arguments": {
+            "q": "test",
+            "offset": 0,
+            "page": 1,
+            "limit": 10
+          },
+          "ok": false,
+          "output": "Error executing tool search_books: 2 validation errors for search_booksArguments\noffset\n  Input should be a valid string [type=string_type]\n    For further information visit https://errors.pydantic.de"
+        },
+        {
+          "tool": "get_edition_covers",
+          "arguments": {
+            "olid": "1234567890"
+          },
+          "ok": false,
+          "output": "{\"error\":\"HTTP 401\",\"body\":\"{\\\"detail\\\":\\\"Authentication required\\\"}\"}"
+        },
+        {
+          "tool": "get_work_covers",
+          "arguments": {
+            "olid": "1234567890"
+          },
+          "ok": false,
+          "output": "{\"error\":\"HTTP 401\",\"body\":\"{\\\"detail\\\":\\\"Authentication required\\\"}\"}"
+        },
+        {
+          "tool": "get_author_photos",
+          "arguments": {
+            "olid": "1234567890"
+          },
+          "ok": false,
+          "output": "{\"error\":\"HTTP 401\",\"body\":\"{\\\"detail\\\":\\\"Authentication required\\\"}\"}"
+        },
+        {
+          "tool": "get_subject",
+          "arguments": {
+            "key": "test"
+          },
+          "ok": true,
+          "output": "{\"key\":\"/subjects/test\",\"name\":\"test\",\"subject_type\":\"subject\",\"solr_query\":\"subject_key:\\\"test\\\"\",\"work_count\":183,\"works\":[{\"key\":\"/works/OL274553W\",\"title\":\"Vivir para contarla\",\"edition_count\":41,"
+        },
+        {
+          "tool": "get_reading_goal",
+          "arguments": {
+            "year": "2023"
+          },
+          "ok": false,
+          "output": "{\"error\":\"HTTP 401\",\"body\":\"{\\\"detail\\\":\\\"Authentication required\\\"}\"}"
+        },
+        {
+          "tool": "list_languages",
+          "arguments": {
+            "limit": 5
+          },
+          "ok": true,
+          "output": "{\"name\":\"English\",\"key\":\"/languages/eng\",\"marc_code\":\"eng\",\"count\":23203958,\"ebook_edition_count\":3985651}\n{\"name\":\"German / Deutsch\",\"key\":\"/languages/ger\",\"marc_code\":\"ger\",\"count\":3036275,\"ebook_ed"
+        }
+      ]
+    },
+    "spaceflight": {
+      "read_only_tools": 7,
+      "called": 7,
+      "passed": 7,
+      "calls": 7,
+      "calls_ok": 7,
+      "seconds": 9.7,
+      "log": [
+        {
+          "tool": "get_info",
+          "arguments": {},
+          "ok": true,
+          "output": "{\"version\":\"4.40.1\",\"news_sites\":[\"ABC News\",\"AmericaSpace\",\"Arstechnica\",\"Blue Origin\",\"Boeing\",\"CNBC\",\"CNES\",\"ElonX\",\"ESA\",\"Euronews\",\"European Spaceflight\",\"Horizon\",\"Jet Propulsion Laboratory\",\"NA"
+        },
+        {
+          "tool": "list_articles",
+          "arguments": {},
+          "ok": true,
+          "output": "{\"count\":37364,\"next\":\"https://api.spaceflightnewsapi.net/v4/articles/?limit=10&offset=10\",\"previous\":null,\"results\":[{\"id\":41564,\"title\":\"APOD: 2026 December 25 \u2013 Star Forming Region S106: The Celest"
+        },
+        {
+          "tool": "list_blogs",
+          "arguments": {},
+          "ok": true,
+          "output": "{\"count\":2254,\"next\":\"https://api.spaceflightnewsapi.net/v4/blogs/?limit=10&offset=10\",\"previous\":null,\"results\":[{\"id\":2664,\"title\":\"NASA Updates Spacewalk Dates to Replace Space Station Pump Module\""
+        },
+        {
+          "tool": "list_reports",
+          "arguments": {},
+          "ok": true,
+          "output": "{\"count\":1415,\"next\":\"https://api.spaceflightnewsapi.net/v4/reports/?limit=10&offset=10\",\"previous\":null,\"results\":[{\"id\":1662,\"title\":\"Starliner arrives safely back on Earth\",\"authors\":[],\"url\":\"http"
+        },
+        {
+          "tool": "get_article",
+          "arguments": {
+            "id": 41564
+          },
+          "ok": true,
+          "output": "{\"id\":41564,\"title\":\"APOD: 2026 December 25 \u2013 Star Forming Region S106: The Celestial Snow Angel\",\"authors\":[{\"name\":\"NASA\",\"socials\":null}],\"url\":\"https://science.nasa.gov/image-article/apod-2026-dec"
+        },
+        {
+          "tool": "get_blog",
+          "arguments": {
+            "id": 2664
+          },
+          "ok": true,
+          "output": "{\"id\":2664,\"title\":\"NASA Updates Spacewalk Dates to Replace Space Station Pump Module\",\"authors\":[{\"name\":\"NASA\",\"socials\":null}],\"url\":\"https://www.nasa.gov/blogs/spacestation/2026/12/24/nasa-updates"
+        },
+        {
+          "tool": "get_report",
+          "arguments": {
+            "id": 1662
+          },
+          "ok": true,
+          "output": "{\"id\":1662,\"title\":\"Starliner arrives safely back on Earth\",\"authors\":[],\"url\":\"https://starlinerupdates.com/starliner-arrives-safely-back-on-earth/\",\"image_url\":\"https://boeing-jtti.s3.amazonaws.com/"
+        }
+      ]
+    },
+    "tvmaze": {
+      "read_only_tools": 3,
+      "called": 3,
+      "passed": 0,
+      "calls": 3,
+      "calls_ok": 0,
+      "seconds": 8.4,
+      "log": [
+        {
+          "tool": "list_marked_episodes",
+          "arguments": {},
+          "ok": false,
+          "output": "{\"error\":\"HTTP 401\",\"body\":\"{\\\"name\\\":\\\"Unauthorized\\\",\\\"message\\\":\\\"Invalid username or API key\\\",\\\"code\\\":0,\\\"status\\\":401}\"}"
+        },
+        {
+          "tool": "list_followed_shows",
+          "arguments": {},
+          "ok": false,
+          "output": "{\"error\":\"HTTP 401\",\"body\":\"{\\\"name\\\":\\\"Unauthorized\\\",\\\"message\\\":\\\"Invalid username or API key\\\",\\\"code\\\":0,\\\"status\\\":401}\"}"
+        },
+        {
+          "tool": "list_tags",
+          "arguments": {},
+          "ok": false,
+          "output": "{\"error\":\"HTTP 401\",\"body\":\"{\\\"name\\\":\\\"Unauthorized\\\",\\\"message\\\":\\\"Invalid username or API key\\\",\\\"code\\\":0,\\\"status\\\":401}\"}"
+        }
+      ]
+    },
+    "weathergov": {
+      "read_only_tools": 7,
+      "called": 7,
+      "passed": 1,
+      "calls": 7,
+      "calls_ok": 1,
+      "seconds": 22.9,
+      "log": [
+        {
+          "tool": "get_point_info",
+          "arguments": {
+            "latitude": 39.7392,
+            "longitude": -105.0033
+          },
+          "ok": true,
+          "output": "{\"@context\":[\"https://geojson.org/geojson-ld/geojson-context.jsonld\",{\"@version\":\"1.1\",\"wx\":\"https://api.weather.gov/ontology#\",\"s\":\"https://schema.org/\",\"geo\":\"http://www.opengis.net/ont/geosparql#\","
+        },
+        {
+          "tool": "get_gridpoint_forecast",
+          "arguments": {
+            "wfo": "WFO123",
+            "x": 123,
+            "y": 456
+          },
+          "ok": false,
+          "output": "{\"error\":\"HTTP 404\",\"body\":\"{\\n    \\\"correlationId\\\": \\\"599be1cc\\\",\\n    \\\"parameterErrors\\\": [\\n        {\\n            \\\"parameter\\\": \\\"path.wfo\\\",\\n            \\\"message\\\": \\\"Does not have a value i"
+        },
+        {
+          "tool": "get_active_alerts",
+          "arguments": {},
+          "ok": false,
+          "output": "{\"error\":\"response is larger than 2000000 bytes\"}"
+        },
+        {
+          "tool": "get_zone_forecast",
+          "arguments": {
+            "type": "county",
+            "zone_id": "Z12345"
+          },
+          "ok": false,
+          "output": "{\"error\":\"HTTP 404\",\"body\":\"{\\n    \\\"correlationId\\\": \\\"a40ebedc\\\",\\n    \\\"parameterErrors\\\": [\\n        {\\n            \\\"parameter\\\": \\\"path.zoneId\\\",\\n            \\\"message\\\": \\\"Does not match the r"
+        },
+        {
+          "tool": "get_latest_station_observation",
+          "arguments": {
+            "station_id": "STN67890"
+          },
+          "ok": false,
+          "output": "{\"error\":\"HTTP 404\",\"body\":\"{\\n    \\\"correlationId\\\": \\\"599be694\\\",\\n    \\\"title\\\": \\\"Not Found\\\",\\n    \\\"type\\\": \\\"https://api.weather.gov/problems/NotFound\\\",\\n    \\\"status\\\": 404,\\n    \\\"detail\\\": "
+        },
+        {
+          "tool": "get_zone_observations",
+          "arguments": {
+            "zone_id": "Z12345"
+          },
+          "ok": false,
+          "output": "{\"error\":\"HTTP 404\",\"body\":\"{\\n    \\\"correlationId\\\": \\\"599be8cb\\\",\\n    \\\"parameterErrors\\\": [\\n        {\\n            \\\"parameter\\\": \\\"path.zoneId\\\",\\n            \\\"message\\\": \\\"Does not match the r"
+        },
+        {
+          "tool": "get_product",
+          "arguments": {
+            "product_id": "PROD12345"
+          },
+          "ok": false,
+          "output": "{\"error\":\"HTTP 404\",\"body\":\"{\\n    \\\"correlationId\\\": \\\"599beeff\\\",\\n    \\\"title\\\": \\\"Text Product Does Not Exist\\\",\\n    \\\"type\\\": \\\"https://api.weather.gov/problems/InvalidTextProduct\\\",\\n    \\\"stat"
+        }
+      ]
+    }
+  }
+}

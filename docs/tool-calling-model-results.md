@@ -1,5 +1,7 @@
 # Results: the small tool-calling model
 
+**In short:** the fine-tuned Qwen3-1.7B beats the same model without fine-tuning on live tool calls, 68.4% against 66.1% (p = 0.038), but gets worse at noticing that no tool fits, 75.2% against 80.9%. The success rule set before training was therefore not met.
+
 Benchmark: BFCL v4 single-turn questions, scored with the official `bfcl-eval` 2026.3.23. Base and fine-tuned models answer the same questions with thinking off. Intervals are 95%, p-values are from the exact McNemar test. The rules were fixed before training, in [the plan](tool-calling-model-plan.md).
 
 ## Run 1: worse than the base model
@@ -24,4 +26,55 @@ The plan allows one data fix and one retrain. The change: When2Call rows whose r
 
 The cause was found by reading benchmark mistakes from run 1. Run 2 is therefore not a fully blind test, even though no benchmark question is in the training data.
 
-Result: pending.
+One pass over 10,408 rows, 635 steps on a free Kaggle T4. (A first attempt on Colab ended at about step 60 when the session closed, before any checkpoint, so this run started from zero.)
+
+| Questions | Base | Run 2 | Change (points) | p |
+|---|---|---|---|---|
+| **Live calls, main metric** (1,351) | 66.1% | **68.4%** | **+2.3** [0.2, 4.4] | 0.038 |
+| Non-live Python calls (1,000) | 87.5% | 89.2% | +1.7 [-0.2, 3.6] | 0.10 |
+| No tool fits (1,124) | 80.9% | 75.2% | **-5.7** [-7.9, -3.5] | < 0.001 |
+
+**The success rule was not met.** It asked for two things: a gain on live calls with an interval above zero (met), and a drop of at most 2 points when no tool fits (missed, the drop is 5.7). The data fix cured the needless questions: the model asked instead of calling 67 times on live questions in run 1 and 0 times in run 2. It also made the model too eager to call a tool.
+
+The plan allowed one retrain, so there is no run 3 tuned on this benchmark.
+
+## Against the base model with thinking on
+
+| Questions | Base, thinking off | Base, thinking on | Run 2, thinking off |
+|---|---|---|---|
+| Live calls | 66.1% | **74.8%** | 68.4% |
+| Non-live Python calls | 87.5% | 89.7% | 89.2% |
+| No tool fits | **80.9%** | 75.0% | 75.2% |
+
+Letting the untouched model think first gives a larger gain on live calls than this fine-tune (+8.7 points against +2.3). Thinking writes more text before each call; how much slower that is was not measured.
+
+## Speed
+
+vLLM 0.35.0 on one T4, half precision, validation prompts, 100 requests per level.
+
+| Parallel requests | p50 | p95 | Output tokens per second |
+|---|---|---|---|
+| 1 | 1.8 s | 6.3 s | 38 |
+| 4 | 1.8 s | 6.3 s | 105 |
+| 8 | 3.1 s | 11.7 s | 142 |
+
+The base model with thinking off has nearly the same speed, as expected: the size is the same.
+
+## In ToolForge's tester agent
+
+The tester agent explored the ten live-API servers in `benchmarks/live_coverage/second_build` (59 read-only tools), twice per model, within one hour.
+
+| Model | Tools called | Tools passed | Calls that worked |
+|---|---|---|---|
+| Base, run A / B | 59 / 59 | **29 / 31** | 31 of 73 / 38 of 75 |
+| Run 2, run A / B | 46 / 46 | 26 / 26 | 103 of 133 / 107 of 140 |
+
+The base model did better here: it tried every tool and passed more of them. The fine-tuned model's calls worked more often (77% against 47%), but it made many more calls to fewer tools. Every tool of two APIs (jikan and tvmaze, 11 tools) failed for both models, so those servers say nothing about the models.
+
+## What this shows
+
+- Fine-tuning gave a small, real gain in picking tools and arguments on questions the model had not trained on.
+- It is not a better model overall: it calls tools too readily, and it covers fewer tools as ToolForge's tester. The base model is the better local tester today.
+- Validation loss did not predict any of this. The benchmark did.
+
+Full tables: [`results/finetune/run2`](../results/finetune/run2).

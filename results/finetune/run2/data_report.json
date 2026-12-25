@@ -1,0 +1,69 @@
+{
+  "sources": {
+    "toolace": {
+      "repo": "Team-ACE/ToolACE",
+      "revision": "6bda777c88d21e5a204703c1ee45597a8fa4f734"
+    },
+    "when2call": {
+      "repo": "nvidia/When2Call",
+      "revision": "0582f7749df63a96fdc3070932e83e72396ace53"
+    },
+    "bfcl": {
+      "repo": "gorilla-llm/Berkeley-Function-Calling-Leaderboard",
+      "revision": "61fc0608cfd831fcfbbaa676ebdfef0ed963eeda"
+    }
+  },
+  "test_set": {
+    "tool_names": 2013,
+    "questions": 5530
+  },
+  "settings": {
+    "no_call_share": 0.15,
+    "val_share": 0.05,
+    "seed": 7
+  },
+  "toolace": {
+    "rows_read": 11300,
+    "conversations_kept": 9903,
+    "dropped": {
+      "no tool list found": 734,
+      "leak: tool name is in the test set": 279,
+      "Java or JavaScript argument syntax": 257,
+      "duplicate question and tools": 34,
+      "call syntax not understood": 33,
+      "Chinese, Japanese or Korean text": 25,
+      "call to a tool that is not listed, or odd syntax": 17,
+      "empty reply, or a call mixed with text": 15,
+      "leak: question is close to one in the test set": 3
+    }
+  },
+  "when2call": {
+    "rows_read": 15000,
+    "conversations_kept": 7200,
+    "dropped": {
+      "reply is a clarifying question": 7377,
+      "leak: tool name is in the test set": 386,
+      "duplicate question and tools": 22,
+      "Chinese, Japanese or Korean text": 9,
+      "leak: question is close to one in the test set": 6
+    }
+  },
+  "train": {
+    "rows": 10408,
+    "by_kind": {
+      "toolace/call": 8848,
+      "toolace/no_call": 771,
+      "when2call/no_call": 789
+    },
+    "sha256": "6b50e50e398bca88cbcb0260d1f42ea4c5f5afadddaf6ccbbba81099cf322fc0"
+  },
+  "val": {
+    "rows": 573,
+    "by_kind": {
+      "toolace/call": 486,
+      "toolace/no_call": 52,
+      "when2call/no_call": 35
+    },
+    "sha256": "73fea605cb4f8dc2b1e5db4d8786ad51af8a69d942107efde79c191d6e4f829b"
+  }
+}
