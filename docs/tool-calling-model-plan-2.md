@@ -33,4 +33,15 @@ The training questions agree: +6.3 points on 3,448. The match is strict, so a co
 - **Speed, one request at a time on a T4:** median 1.3 s direct, 6.3 s thinking, on 40 questions.
 - **A warning for the "no tool fits" rule:** thinking helps when the tools are unrelated (85.0% to 96.0% on 200 validation questions), but on 290 When2Call training refusals it calls a tool more often than the direct mode does (93.4% to 84.1%). Rows where the thinking model calls a tool are therefore left out, as planned.
 
-Next: a second sampling round on the training prompts not reached, then one training run. Files: `results/finetune/plan2/`.
+Next: a second sampling round on the training prompts not reached, then training. Files: `results/finetune/plan2/`.
+
+## How the final model is chosen (written before any training)
+
+Two versions are trained with run 2's settings, on the same prompts:
+
+- **A:** calls that at least 3 of 4 thinking samples agree on.
+- **B:** the same, but only calls that also match the public answer.
+
+Both use the same "no call" rows. The choice uses the validation prompts only, in direct mode against the base model's direct mode. Among versions that lose at most 2 points where no call is right, the one with more matching calls wins. If both lose more, the one that loses less wins. Only the winner is scored on BFCL and ACEBench.
+
+**ACEBench scoring** (`finetune/acebench.py`) uses its own checker on 550 call questions and 100 where no call is right. The checker accepts 549 of the 550 published answers. Tools go through the model's native tool format, and any reply without a call counts as right on the 100, so the numbers are not comparable with the official leaderboard. Only 3 training rows shared a tool name with these questions, and none shared a question; the 3 are removed.
