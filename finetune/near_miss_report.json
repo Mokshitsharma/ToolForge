@@ -1,0 +1,45 @@
+{
+  "counts": {
+    "ask: duplicate": 24,
+    "ask: not clearly a required detail": 6696,
+    "ask: overlaps a test set": 132,
+    "ask: train": 459,
+    "ask: val": 65,
+    "flip: duplicate": 2,
+    "flip: overlaps a test set": 17,
+    "flip: train": 533,
+    "flip: val": 35,
+    "refuse: duplicate": 13,
+    "refuse: overlaps a test set": 389,
+    "refuse: train": 4277,
+    "refuse: val": 715
+  },
+  "versions": {
+    "C": {
+      "rows": 6778,
+      "by_kind": {
+        "ask": 459,
+        "call": 5119,
+        "refuse": 600,
+        "swapped": 600
+      }
+    },
+    "D": {
+      "rows": 7978,
+      "by_kind": {
+        "ask": 459,
+        "call": 5119,
+        "flip": 300,
+        "refuse": 1500,
+        "swapped": 600
+      }
+    }
+  },
+  "validation_prompts": {
+    "call": 486,
+    "swapped": 200,
+    "ask": 65,
+    "refuse": 300,
+    "flip": 35
+  }
+}

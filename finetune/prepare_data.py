@@ -255,14 +255,14 @@ def _tool_results(text: str) -> list[dict[str, Any]]:
         return [{"role": "tool", "content": text}]
 
 
-def convert_when2call(row: dict[str, Any]) -> list[dict[str, Any]]:
+def convert_when2call(row: dict[str, Any], questions: bool = False) -> list[dict[str, Any]]:
     tools, _ = clean_tools([json.loads(t) for t in row["tools"]])
     messages = [{"role": m["role"], "content": (m["content"] or "").strip()} for m in row["messages"]]
     if [m["role"] for m in messages] != ["user", "assistant"] or not all(m["content"] for m in messages):
         raise Skip("not a plain question and answer")
     if _CJK.search(messages[0]["content"]):
         raise Skip("Chinese, Japanese or Korean text")
-    if "?" in messages[1]["content"]:
+    if "?" in messages[1]["content"] and not questions:
         # Many of these ask for optional details although every required one is known. The first
         # model trained on them stopped calling and asked instead, so only plain refusals are kept.
         raise Skip("reply is a clarifying question")

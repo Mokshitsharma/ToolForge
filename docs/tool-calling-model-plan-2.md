@@ -45,3 +45,23 @@ Two versions are trained with run 2's settings, on the same prompts:
 Both use the same "no call" rows. The choice uses the validation prompts only, in direct mode against the base model's direct mode. Among versions that lose at most 2 points where no call is right, the one with more matching calls wins. If both lose more, the one that loses less wins. Only the winner is scored on BFCL and ACEBench.
 
 **ACEBench scoring** (`finetune/acebench.py`) uses its own checker on 550 call questions and 100 where no call is right. The checker accepts 549 of the 550 published answers. Tools go through the model's native tool format, and any reply without a call counts as right on the 100, so the numbers are not comparable with the official leaderboard. Only 3 training rows shared a tool name with these questions, and none shared a question; the 3 are removed.
+
+## Result: the success rule was not met (26 December 2026)
+
+Validation chose version B. The first training attempt ran out of GPU memory; the run that counts started again from zero with 2 rows x 8 steps instead of 4 x 4, for both versions.
+
+| Questions | Base | Base, thinking on | Final model | Change against base | p |
+|---|---|---|---|---|---|
+| BFCL live calls (1,351) | 66.1% | **74.8%** | 68.1% | +2.0 [0.0, 4.0] | 0.056 |
+| BFCL non-live Python calls (1,000) | 87.5% | 89.7% | **91.3%** | +3.8 [2.2, 5.4] | < 0.001 |
+| BFCL, no tool fits (1,124) | **80.9%** | 75.0% | 65.4% | **-15.5** [-17.8, -13.2] | < 0.001 |
+| ACEBench calls (550) | 60.9% | 67.8% | **70.0%** | +9.1 [5.4, 12.8] | < 0.001 |
+| ACEBench, no call is right (100) | 56.0% | **64.0%** | 44.0% | -12.0 [-20.9, -3.1] | 0.017 |
+
+Against rule 3:
+
+1. **Live calls: missed.** 2.0 of the 8.7 points were recovered (at least half was needed), and p is above 0.05.
+2. **No tool fits: missed.** The drop is 15.5 points; 2 were allowed.
+3. **Speed: met.** Median 1.3 s against 6.3 s with thinking on, one request at a time.
+
+On ACEBench calls the model beats its base by 9.1 points and is level with the base model thinking (+2.2, interval -1.7 to 6.0). It gets there by calling tools too readily, so it is not a better model overall. The cause and the fix are in [plan 3](tool-calling-model-plan-3.md). Files: `results/finetune/plan2/`.
