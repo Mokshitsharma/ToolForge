@@ -1,0 +1,67 @@
+{
+  "call": {
+    "questions": 486,
+    "before": 52.9,
+    "after": 63.4,
+    "change_points": 10.5,
+    "ci95_points": [
+      7.2,
+      13.8
+    ],
+    "fixed": 62,
+    "broken": 11,
+    "mcnemar_p": 9.1e-10
+  },
+  "swapped": {
+    "questions": 200,
+    "before": 85.0,
+    "after": 95.5,
+    "change_points": 10.5,
+    "ci95_points": [
+      5.8,
+      15.2
+    ],
+    "fixed": 23,
+    "broken": 2,
+    "mcnemar_p": 1.9e-05
+  },
+  "ask": {
+    "questions": 65,
+    "before": 35.4,
+    "after": 90.8,
+    "change_points": 55.4,
+    "ci95_points": [
+      43.3,
+      67.5
+    ],
+    "fixed": 36,
+    "broken": 0,
+    "mcnemar_p": 2.9e-11
+  },
+  "refuse": {
+    "questions": 300,
+    "before": 93.7,
+    "after": 97.3,
+    "change_points": 3.7,
+    "ci95_points": [
+      1.2,
+      6.2
+    ],
+    "fixed": 13,
+    "broken": 2,
+    "mcnemar_p": 0.0074
+  },
+  "flip": {
+    "questions": 35,
+    "before": 11.4,
+    "after": 37.1,
+    "change_points": 25.7,
+    "ci95_points": [
+      7.4,
+      44.0
+    ],
+    "fixed": 11,
+    "broken": 2,
+    "mcnemar_p": 0.022
+  }
+}

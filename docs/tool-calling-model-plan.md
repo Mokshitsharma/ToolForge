@@ -1,6 +1,6 @@
 # Plan: a small tool-calling model for ToolForge
 
-Status, 25 December 2026: finished up to step 5, plus the vLLM speed test and the tester check. Run 2 gained 2.3 points on the main metric but lost 5.7 points when no tool fits, so the success rule was not met. See [the results](tool-calling-model-results.md) and [future work](tool-calling-model-future-work.md).
+Status, 26 December 2026: finished. No version met its success rule. This plan covers runs 1 and 2; two later plans followed. See [the results](tool-calling-model-results.md) and [future work](tool-calling-model-future-work.md).
 
 ## Goal
 

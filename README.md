@@ -103,20 +103,23 @@ that the generated servers follow redirects. The linked scorecards show the orig
 ## A small fine-tuned tool-calling model (experiment)
 
 [`finetune/`](finetune/) fine-tunes Qwen3-1.7B with QLoRA on public data (ToolACE and When2Call, with
-overlaps with the test set removed), using free T4 GPUs. Test: the Berkeley Function Calling
-Leaderboard's single-turn questions, same questions for each model.
+overlaps with the test sets removed), using free T4 GPUs. Each model answers the same questions from
+two public benchmarks, the Berkeley Function Calling Leaderboard (BFCL) and ACEBench.
 
 | | Base | Fine-tuned | Base, thinking on |
 |---|---|---|---|
-| Live tool calls (1,351) | 66.1% | **68.4%** (+2.3, 95% interval 0.2 to 4.4) | **74.8%** |
-| No tool fits (1,124) | **80.9%** | 75.2% | 75.0% |
+| ACEBench tool calls (550) | 60.9% | **75.1%** (+14.2, 95% interval 10.1 to 18.2) | 67.8% |
+| BFCL live tool calls (1,351) | 66.1% | 67.6% (+1.5, interval -0.5 to 3.5) | **74.8%** |
+| BFCL non-live Python calls (1,000) | 87.5% | 83.7% (-3.8, interval -6.1 to -1.5) | **89.7%** |
+| BFCL, no tool fits (1,124) | 80.9% | **81.9%** (+1.0, interval -1.1 to 3.1) | 75.0% |
 
-The gain is small and real, but the model became too eager to call a tool, so it missed the
-success rule set before training. As ToolForge's tester agent the base model still covers more
-tools. The first training run scored below the base model, and its cause and fix are written up
-too: [results](docs/tool-calling-model-results.md), [plan](docs/tool-calling-model-plan.md),
-[future work](docs/tool-calling-model-future-work.md). Any OpenAI-compatible local model can act as the
-tester with `--tester local`.
+The fine-tuned model answers without thinking first and still beats the thinking base model on ACEBench. The gain
+does not carry over to BFCL, so it missed one of the three success rules set before training. It is
+the last of four trained versions; what went wrong in each is written up: [results](docs/tool-calling-model-results.md),
+[plan 2](docs/tool-calling-model-plan-2.md), [plan 3](docs/tool-calling-model-plan-3.md),
+[future work](docs/tool-calling-model-future-work.md). An earlier version covered fewer tools than the
+base model as ToolForge's tester agent; this one has not been tried there. Any OpenAI-compatible local
+model can act as the tester with `--tester local`.
 
 ## How it works
 

@@ -1,6 +1,16 @@
 # Results: the small tool-calling model
 
-**In short:** the fine-tuned Qwen3-1.7B beats the same model without fine-tuning on live tool calls, 68.4% against 66.1% (p = 0.038), but gets worse at noticing that no tool fits, 75.2% against 80.9%. The success rule set before training was therefore not met.
+**In short:** the last of four trained versions (plan 3) raises ACEBench calls from 60.9% to 75.1%, above the base model with thinking on (67.8%), and stays level with its base when no tool fits. On BFCL live calls its gain is not significant (66.1% to 67.6%, p = 0.17), and on BFCL's non-live Python calls it is worse (87.5% to 83.7%). No version met the success rule set for it before training.
+
+| | Base | Run 2 | Plan 2 | Plan 3 | Base, thinking on |
+|---|---|---|---|---|---|
+| BFCL live calls | 66.1% | 68.4% | 68.1% | 67.6% | **74.8%** |
+| BFCL non-live Python calls | 87.5% | 89.2% | **91.3%** | 83.7% | 89.7% |
+| BFCL, no tool fits | 80.9% | 75.2% | 65.4% | **81.9%** | 75.0% |
+| ACEBench calls | 60.9% | - | 70.0% | **75.1%** | 67.8% |
+| ACEBench, no call is right | 56.0% | - | 44.0% | 61.0% | **64.0%** |
+
+ACEBench is scored through the model's own tool format, so these numbers are not comparable with its leaderboard. Mistakes on both benchmarks guided plan 3's data; no question from either is in it. This page covers runs 1 and 2; see [plan 2](tool-calling-model-plan-2.md) and [plan 3](tool-calling-model-plan-3.md) for the others.
 
 Benchmark: BFCL v4 single-turn questions, scored with the official `bfcl-eval` 2026.3.23. Base and fine-tuned models answer the same questions with thinking off. Intervals are 95%, p-values are from the exact McNemar test. The rules were fixed before training, in [the plan](tool-calling-model-plan.md).
 

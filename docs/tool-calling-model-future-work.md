@@ -10,7 +10,7 @@ What is measured so far is in [the results](tool-calling-model-results.md).
 
 ## The main problem to solve
 
-Run 2 calls a tool when none fits (75.2% right, base 80.9%). Run 1 had the opposite problem. The next data mix needs both: plain refusals, and questions only when a *required* detail is missing. Because BFCL mistakes guided run 2, tune the mix on validation data and judge it on a benchmark not used so far.
+Knowing when a *required* detail is missing. Plan 3 fixed the needless calls of plan 2, but did not beat the base model on missing details (about 30% right for both), and it now asks needless questions on simple Python functions. Its rows came from one source and taught that source's style. A next attempt needs such rows from several sources, each paired with a version where the detail is given, and a validation set from a source that is not trained on. BFCL and ACEBench have both guided the data by now, so it also needs a new benchmark.
 
 ## Ideas beyond the plan
 

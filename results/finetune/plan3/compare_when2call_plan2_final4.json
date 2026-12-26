@@ -1,0 +1,41 @@
+{
+  "cannot_answer": {
+    "questions": 1295,
+    "before": 57.5,
+    "after": 67.2,
+    "change_points": 9.7,
+    "ci95_points": [
+      7.9,
+      11.4
+    ],
+    "fixed": 139,
+    "broken": 14,
+    "mcnemar_p": 4.7e-27
+  },
+  "request_for_info": {
+    "questions": 1062,
+    "before": 5.3,
+    "after": 29.5,
+    "change_points": 24.2,
+    "ci95_points": [
+      21.5,
+      26.9
+    ],
+    "fixed": 263,
+    "broken": 6,
+    "mcnemar_p": 1.1e-69
+  },
+  "tool_call": {
+    "questions": 1295,
+    "before": 93.3,
+    "after": 89.5,
+    "change_points": -3.8,
+    "ci95_points": [
+      -5.0,
+      -2.5
+    ],
+    "fixed": 10,
+    "broken": 59,
+    "mcnemar_p": 1.4e-09
+  }
+}
