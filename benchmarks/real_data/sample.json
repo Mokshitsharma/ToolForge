@@ -1,0 +1,1170 @@
+{
+ "source": "https://github.com/APIs-guru/openapi-directory",
+ "commit": "f04b8d0bcd39c52e1cf3ad7a5fe744709832ae49",
+ "seed": 20261230,
+ "population": {
+  "providers_after_exclusion": 682,
+  "excluded_providers": [
+   "1password.com",
+   "1password.local",
+   "apis.guru",
+   "bitbucket.org",
+   "circleci.com",
+   "disease.sh",
+   "exchangerate-api.com",
+   "frankfurter.app",
+   "frankfurter.dev",
+   "gbif.org",
+   "httpbin.org",
+   "jikan.moe",
+   "listennotes.com",
+   "medium.com",
+   "nasa.gov",
+   "nytimes.com",
+   "openlibrary.org",
+   "pokeapi.co",
+   "slack.com",
+   "spaceflightnewsapi.net",
+   "spotify.com",
+   "stripe.com",
+   "swagger.io",
+   "trello.com",
+   "tvmaze.com",
+   "vimeo.com",
+   "weather.gov",
+   "xkcd.com"
+  ],
+  "strata": {
+   "2.0/large": 40,
+   "2.0/medium": 76,
+   "2.0/small": 106,
+   "3.x/large": 146,
+   "3.x/medium": 146,
+   "3.x/small": 168
+  }
+ },
+ "dev": [
+  {
+   "path": "APIs/adobe.com/aem/3.7.1-pre.0/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 48,
+   "bytes": 65150,
+   "sha256": "707f5c6241d4948054cc7d1b3b06008c2472f84e88afd49dafb4c168a282da6b",
+   "stratum": "3.x/medium"
+  },
+  {
+   "path": "APIs/bhagavadgita.io/1.0/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 6,
+   "bytes": 18269,
+   "sha256": "9f0d69f2f854c9beac4483496589ec125a8350850fab9060a4c9c214e094350a",
+   "stratum": "3.x/small"
+  },
+  {
+   "path": "APIs/billbee.io/v1/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 76,
+   "bytes": 211272,
+   "sha256": "1ca2db1708a5c235a71685eb51ffe6d43b7389d6c11e0f617d25b813322b66fd",
+   "stratum": "3.x/large"
+  },
+  {
+   "path": "APIs/browshot.com/1.17.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 17,
+   "bytes": 42973,
+   "sha256": "b66a6d1f7eaf8692752591b30b6cf4fb0beac447556f705bc8d461f0414bf041",
+   "stratum": "2.0/medium"
+  },
+  {
+   "path": "APIs/channel4.com/1.0.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 68,
+   "bytes": 109359,
+   "sha256": "6ae16ae60e006f90b501810bdb963d3fe54f7c3923caf82ccfd30247ace85a07",
+   "stratum": "2.0/large"
+  },
+  {
+   "path": "APIs/clickmeter.com/v2/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 104,
+   "bytes": 211795,
+   "sha256": "cbbb05b3bc68faf074620a7e5d60616f232d8a51dda1d9dc1e5676572315cfaa",
+   "stratum": "3.x/large"
+  },
+  {
+   "path": "APIs/crucible.local/1.0.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 79,
+   "bytes": 44844,
+   "sha256": "105ffa63dd5ebb81bfc10acf06269ac6808c2726bc0b9b9c781045ede00418af",
+   "stratum": "2.0/large"
+  },
+  {
+   "path": "APIs/data.gov/3.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 3,
+   "bytes": 11876,
+   "sha256": "3ea8cf61c3bd9b58a7af7c41710dbc8e53e061d5eb734a5c4a04a2dac7d6e4c9",
+   "stratum": "2.0/small"
+  },
+  {
+   "path": "APIs/elevenlabs.io/1.0/openapi.yaml",
+   "openapi": "3.0.2",
+   "operations": 19,
+   "bytes": 48510,
+   "sha256": "c6219fd5c477780a8ef5cf230b7db982a27a7d62bfb8647cea6467a35c57c768",
+   "stratum": "3.x/medium"
+  },
+  {
+   "path": "APIs/firmalyzer.com/iotvas/1.0/openapi.yaml",
+   "openapi": "3.0.2",
+   "operations": 8,
+   "bytes": 20037,
+   "sha256": "c48770effc7e698b6d75250796d71535b3f7512d82edeb398348a9300cde9a9e",
+   "stratum": "3.x/small"
+  },
+  {
+   "path": "APIs/frankiefinancial.io/1.5.3/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 46,
+   "bytes": 284319,
+   "sha256": "c2109bf7d57a7d527bda50cec08612907e2121c1acdeaa75acd0343291fb246e",
+   "stratum": "2.0/medium"
+  },
+  {
+   "path": "APIs/geodatasource.com/1.0/openapi.yaml",
+   "openapi": "3.0.1",
+   "operations": 1,
+   "bytes": 1861,
+   "sha256": "f23e67333f26fd2581192ea54beaaf18741abe2a6418924ac7721d9bac54e037",
+   "stratum": "3.x/small"
+  },
+  {
+   "path": "APIs/getsandbox.com/v1/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 9,
+   "bytes": 22342,
+   "sha256": "e6468b864629410342de75c763bfdebe46f4b76fb819bd0ff96f85491aa502df",
+   "stratum": "2.0/small"
+  },
+  {
+   "path": "APIs/hubhopper.com/v5/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 7,
+   "bytes": 14057,
+   "sha256": "18409acdc63aae4925d43f7304731747043635794c5eea82d59f0b0bdbb3f63c",
+   "stratum": "2.0/small"
+  },
+  {
+   "path": "APIs/ideal-postcodes.co.uk/3.7.0/openapi.yaml",
+   "openapi": "3.0.3",
+   "operations": 26,
+   "bytes": 232525,
+   "sha256": "882d87021732f17bad51095a5ac51f72456867bd2d5062dea58968f70bf4446e",
+   "stratum": "3.x/medium"
+  },
+  {
+   "path": "APIs/ip2proxy.com/1.0/openapi.yaml",
+   "openapi": "3.0.1",
+   "operations": 1,
+   "bytes": 2332,
+   "sha256": "0a8161d89fae288f2bec44214c163c5a1c0d590e70ef1923c172aa741dbfcd31",
+   "stratum": "3.x/small"
+  },
+  {
+   "path": "APIs/iqualify.com/v1/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 84,
+   "bytes": 139793,
+   "sha256": "0b4b193085f5800b52d64ae6bf559c03c40825a2e60bd47a52cd0a2bb2e976a1",
+   "stratum": "3.x/large"
+  },
+  {
+   "path": "APIs/jellyfin.local/v1/openapi.yaml",
+   "openapi": "3.0.1",
+   "operations": 387,
+   "bytes": 1288659,
+   "sha256": "5fc9ae253184f0ed56e56cff90b9c130b30bd4ddd1db7328779a5657ed01b2f2",
+   "stratum": "3.x/large"
+  },
+  {
+   "path": "APIs/koomalooma.com/1.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 2,
+   "bytes": 4919,
+   "sha256": "b474dbafdffaefd13d696644b081d2492654f21d1fa3a28a72f4a8bedf090f32",
+   "stratum": "2.0/small"
+  },
+  {
+   "path": "APIs/launchdarkly.com/5.3.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 105,
+   "bytes": 136723,
+   "sha256": "243831bbc39d1d89543aed6f6928353386777c31d13af17307bc88fec9c45eba",
+   "stratum": "2.0/large"
+  },
+  {
+   "path": "APIs/linode.com/4.151.1/openapi.yaml",
+   "openapi": "3.0.1",
+   "operations": 350,
+   "bytes": 971317,
+   "sha256": "f53d21652132a4c958ef4ed68d9c6cd6b9d572b9edef9254e73a1e8753168be9",
+   "stratum": "3.x/large"
+  },
+  {
+   "path": "APIs/n-auth.com/2.2/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 55,
+   "bytes": 54166,
+   "sha256": "ccc3ced72be05540f10886beeb9e6305f8a102c2165dd61dc936931d1615de7c",
+   "stratum": "2.0/large"
+  },
+  {
+   "path": "APIs/neowsapp.com/1.0/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 7,
+   "bytes": 15828,
+   "sha256": "591cc7c95c8a4f8087e71cda6df0b238a1e1ca551e5321a6c31552181543c35f",
+   "stratum": "3.x/small"
+  },
+  {
+   "path": "APIs/netlicensing.io/2.x/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 40,
+   "bytes": 77898,
+   "sha256": "2bbe7e49a8df46b0f562ca6581bc8de0aca5ca2ac3d2e7249989b62f0aa9fc15",
+   "stratum": "3.x/medium"
+  },
+  {
+   "path": "APIs/pendo.io/1.0.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 31,
+   "bytes": 32149,
+   "sha256": "a82a5b285bb4a26540edfc1d07adb8648ef8ea1ff7125b1cd7751867c095a361",
+   "stratum": "2.0/medium"
+  },
+  {
+   "path": "APIs/quotes.rest/5.1/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 45,
+   "bytes": 121749,
+   "sha256": "48c20216fc7470e2be1b2b79f7f4f0542c20b98a17f34fb896e105475c49a83c",
+   "stratum": "3.x/medium"
+  },
+  {
+   "path": "APIs/rbaskets.in/1.0.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 20,
+   "bytes": 31467,
+   "sha256": "0211c5e2e158f9a147072dc2f166c655efe66a0c221d78a952af3cdc9b396b79",
+   "stratum": "2.0/medium"
+  },
+  {
+   "path": "APIs/redirection.io/1.1.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 89,
+   "bytes": 92987,
+   "sha256": "89d82e19bc03612983e9918c9da56d07262c86848582a139f949558d1b4abb91",
+   "stratum": "2.0/large"
+  },
+  {
+   "path": "APIs/sheerseo.com/0.0.1/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 4,
+   "bytes": 17481,
+   "sha256": "d199eaf8dc209917dcb0a9c715b72a297a24a09f657b84c314c12545c4b308f2",
+   "stratum": "2.0/small"
+  },
+  {
+   "path": "APIs/shipengine.com/1.1.202304191404/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 90,
+   "bytes": 383899,
+   "sha256": "0ffbaa8f901705569a79b04b61632db75e7c44afd340df04cc3edf786b413cbe",
+   "stratum": "3.x/large"
+  },
+  {
+   "path": "APIs/shotstack.io/v1/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 5,
+   "bytes": 59027,
+   "sha256": "766863896024cfe65c662aa1f2c5b566959e298bb5297e3f22e596448cc1487e",
+   "stratum": "3.x/small"
+  },
+  {
+   "path": "APIs/slicebox.local/2.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 118,
+   "bytes": 98311,
+   "sha256": "6cb48d94bc3ee5319e6db0c25b57368547477e7f3dad408d9c7db1dad9ed45da",
+   "stratum": "2.0/large"
+  },
+  {
+   "path": "APIs/stormglass.io/1.0.1/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 1,
+   "bytes": 6995,
+   "sha256": "6fa31d392ad611ed5bc8c45d0f7529a2df73278beaa9cde047e3a6bd46bf2a00",
+   "stratum": "2.0/small"
+  },
+  {
+   "path": "APIs/synq.fm/1.9.1/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 7,
+   "bytes": 12320,
+   "sha256": "61685e082be3be6d769f1b68c8615dbdf8c793f08131728b144b3e59f9c30d3f",
+   "stratum": "2.0/small"
+  },
+  {
+   "path": "APIs/truora.com/1.0.0/openapi.yaml",
+   "openapi": "3.0.2",
+   "operations": 25,
+   "bytes": 892084,
+   "sha256": "64e88d40935662b5a72b72041bfcfbc2e5d45ec7bb94f1feaee7ba603a345229",
+   "stratum": "3.x/medium"
+  },
+  {
+   "path": "APIs/victorops.com/0.0.3/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 72,
+   "bytes": 113137,
+   "sha256": "99c4e1026f1fd0ef8b533627c7283e9ea840850bdd954b806e8cf1d6616ccfce",
+   "stratum": "2.0/large"
+  },
+  {
+   "path": "APIs/visualstudio.com/v1/openapi.yaml",
+   "openapi": "3.0.1",
+   "operations": 142,
+   "bytes": 251147,
+   "sha256": "a0bd29a9ae19cb1b39aeef5a51b1bfc3e13362235eb5d829795ba42552a42651",
+   "stratum": "3.x/large"
+  },
+  {
+   "path": "APIs/voodoomfg.com/2.0.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 11,
+   "bytes": 27149,
+   "sha256": "4dfe87919daf3586317c57b4f08f7e9ebfa078e71f2273c3d4a348100fcb50fa",
+   "stratum": "2.0/medium"
+  },
+  {
+   "path": "APIs/waterlinked.com/1.0.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 38,
+   "bytes": 66598,
+   "sha256": "978767a9d2c38676b6fdb387d129caca3392903383f88812304831c86f3c95a9",
+   "stratum": "2.0/medium"
+  },
+  {
+   "path": "APIs/winsms.co.za/1.0.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 11,
+   "bytes": 86634,
+   "sha256": "c0fbc4f2a76b5cbee521e791f5a56a9d38259f4ed840fd190e2263135a3fba3e",
+   "stratum": "2.0/medium"
+  }
+ ],
+ "final": [
+  {
+   "path": "APIs/6-dot-authentiqio.appspot.com/6/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 12,
+   "bytes": 18985,
+   "sha256": "848cd48a639d89d7a1ec58d821ea3c19220c9efbaa88ebfd3e6a7f18c0d48b3a",
+   "stratum": "3.x/medium"
+  },
+  {
+   "path": "APIs/ably.io/platform/1.1.0/openapi.yaml",
+   "openapi": "3.0.1",
+   "operations": 22,
+   "bytes": 44030,
+   "sha256": "87a9a24552041b3a7cd6f175be52ecd36f95e357ccef44241a41d62e3bcf1ad4",
+   "stratum": "3.x/medium"
+  },
+  {
+   "path": "APIs/adafruit.com/2.0.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 71,
+   "bytes": 79317,
+   "sha256": "d324e686da5c655f36157b5e794200e09d53e3696cbd1427cc608b814a6a4a79",
+   "stratum": "2.0/large"
+  },
+  {
+   "path": "APIs/airbyte.local/config/1.0.0/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 102,
+   "bytes": 162734,
+   "sha256": "ee1c69372ed3c09db2470602ea6ae95a27cb24a6ea40cb3783e054efe5bf2ffd",
+   "stratum": "3.x/large"
+  },
+  {
+   "path": "APIs/amentum.space/global-magnet/1.3.0/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 1,
+   "bytes": 7745,
+   "sha256": "e9068b7b33c222a0e39b4e8c63e9a913c14bfa63d25b0e1ddbcf95ea2f0f88b8",
+   "stratum": "3.x/small"
+  },
+  {
+   "path": "APIs/anchore.io/0.1.20/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 112,
+   "bytes": 182512,
+   "sha256": "0ab52690c06e7539c9d67e73541cacfcd01cdd1d8c6ee608bc8906812826d537",
+   "stratum": "3.x/large"
+  },
+  {
+   "path": "APIs/apimatic.io/1.0/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 1,
+   "bytes": 2866,
+   "sha256": "902b39aa210934f6a49f7a0ed3be6dc26b17b1cf65a7792bc5c403992c388368",
+   "stratum": "3.x/small"
+  },
+  {
+   "path": "APIs/appveyor.com/1.0.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 53,
+   "bytes": 137382,
+   "sha256": "0be3922e9ab3e6e1cdd1196f9e4795ecc30d37b8d1adc06b087272f86175ce26",
+   "stratum": "2.0/large"
+  },
+  {
+   "path": "APIs/ato.gov.au/0.0.6/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 74,
+   "bytes": 115335,
+   "sha256": "cf8d20696e6615e687e868095e81558f64c460050393e0ed662441a60eea8b96",
+   "stratum": "3.x/large"
+  },
+  {
+   "path": "APIs/avaza.com/v1/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 86,
+   "bytes": 192325,
+   "sha256": "f88c5543f361ee2df440fe21a710c7333a3b9c794a152d3628d16be5304279e6",
+   "stratum": "2.0/large"
+  },
+  {
+   "path": "APIs/azure.com/machinelearningservices-execution/2019-09-30/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 4,
+   "bytes": 25697,
+   "sha256": "17540b315e2c4f2d2d2b762e9586822bccae9788b3c6f93bb718a7a91fbef712",
+   "stratum": "2.0/small"
+  },
+  {
+   "path": "APIs/bandsintown.com/3.0.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 2,
+   "bytes": 7162,
+   "sha256": "84d03e243c3133daa0cfb6bb410e383ac9556798dbbd70465bf9b7958d1c888d",
+   "stratum": "2.0/small"
+  },
+  {
+   "path": "APIs/bbc.com/1.0.0/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 25,
+   "bytes": 176167,
+   "sha256": "c649f99d394e32d5af8b016cc4d3e112cbfefd68e360dc1cde8e3bf79856c328",
+   "stratum": "3.x/medium"
+  },
+  {
+   "path": "APIs/bbci.co.uk/1.0/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 30,
+   "bytes": 63022,
+   "sha256": "eeab41737fc4c4aedc88b07bd37a5d815778f247664bf9c7b5df698d080143f8",
+   "stratum": "3.x/medium"
+  },
+  {
+   "path": "APIs/beanstream.com/1.0.1/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 15,
+   "bytes": 41785,
+   "sha256": "b729732e604c9a9343c92867aebedb87653847b49dd2207763d254458d241264",
+   "stratum": "2.0/medium"
+  },
+  {
+   "path": "APIs/bigdatacloud.net/1.0.0/openapi.yaml",
+   "openapi": "3.0.3",
+   "operations": 2,
+   "bytes": 4056,
+   "sha256": "cfbb736fc2a97bfa8ce1380d77f77eec314a641d6391c4c32f5ffba9343c2b49",
+   "stratum": "3.x/small"
+  },
+  {
+   "path": "APIs/bikewise.org/v2/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 4,
+   "bytes": 9624,
+   "sha256": "b9fec0f866fae217eaae01c484d113b1deb5de02251e26a733dbaa465a1bf112",
+   "stratum": "3.x/small"
+  },
+  {
+   "path": "APIs/bkk.hu/1.0.1/openapi.yaml",
+   "openapi": "3.0.1",
+   "operations": 23,
+   "bytes": 173867,
+   "sha256": "1856afa8d04e96b02c9896bb5a09d019356e057c13d6a810d7a479d7a8eae81f",
+   "stratum": "3.x/medium"
+  },
+  {
+   "path": "APIs/braze.com/1.0.0/openapi.yaml",
+   "openapi": "3.0.3",
+   "operations": 31,
+   "bytes": 99368,
+   "sha256": "0c56278f7e32d14bafabb3718f67c25b046ee3bf6f28403eaba7743e6f3399ac",
+   "stratum": "3.x/medium"
+  },
+  {
+   "path": "APIs/britbox.co.uk/3.730.300-ref-1-39-0/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 121,
+   "bytes": 391434,
+   "sha256": "3b28a9e14de5c7ddafdc0292955fdafdce1e4711e0a89b9f5e11a751b63c1b62",
+   "stratum": "3.x/large"
+  },
+  {
+   "path": "APIs/bulksms.com/1.0.0/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 15,
+   "bytes": 78161,
+   "sha256": "438e58642af7e14caec63594742688b2e77a79c8622467684934964a4c18ebb3",
+   "stratum": "3.x/medium"
+  },
+  {
+   "path": "APIs/chompthis.com/1.0.0-oas3/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 4,
+   "bytes": 36714,
+   "sha256": "51e31f2b7bf55aa4c2ae2c76915f57412288daafbf175b65a85e334c9e25c6ef",
+   "stratum": "3.x/small"
+  },
+  {
+   "path": "APIs/citrixonline.com/scim/NA/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 17,
+   "bytes": 33605,
+   "sha256": "2b55e62d06a547db6ed4327baf930eb388d37075ab5eafcd57294d4e2b8b241a",
+   "stratum": "2.0/medium"
+  },
+  {
+   "path": "APIs/clever-cloud.com/1.0.0/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 324,
+   "bytes": 195188,
+   "sha256": "d8d069462b3b933a721efcf10b506d1f1326df3f09fe9c2781f4248cfb519159",
+   "stratum": "3.x/large"
+  },
+  {
+   "path": "APIs/clicksend.com/1.0.0/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 205,
+   "bytes": 605534,
+   "sha256": "6f2b9896456907ed689a4e37e696154f65d7c970447f3075345fd5ab1dcec66f",
+   "stratum": "3.x/large"
+  },
+  {
+   "path": "APIs/climate.com/4.0.11/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 26,
+   "bytes": 102682,
+   "sha256": "787e3faef6ed9f14a890d640a3ec3bfb7f6957440088b2efbb59634f3d47b8f6",
+   "stratum": "3.x/medium"
+  },
+  {
+   "path": "APIs/cnab-online.herokuapp.com/1.0.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 4,
+   "bytes": 8573,
+   "sha256": "abc4e7f42035455d7c500a5b27bc93e8610caa9321bdf03c769fcb8a08f3c747",
+   "stratum": "2.0/small"
+  },
+  {
+   "path": "APIs/codat.io/sync-for-expenses/prealpha/openapi.yaml",
+   "openapi": "3.1.0",
+   "operations": 13,
+   "bytes": 43139,
+   "sha256": "d15ff1a38310c304a542b99bac2860fdfd5a3e857be6662d15e1f281f52a1be8",
+   "stratum": "3.x/medium"
+  },
+  {
+   "path": "APIs/code-scan.com/1.0.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 2,
+   "bytes": 4839,
+   "sha256": "0c7abc31006212a2419ecd209b0106155c671500db92a059556ef9fc0f4751bb",
+   "stratum": "2.0/small"
+  },
+  {
+   "path": "APIs/cybertaxonomy.eu/1.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 2,
+   "bytes": 10962,
+   "sha256": "3551a21652cce21b23a955fd155f506afac7fe0f20a6c81a6b14343189c16f7a",
+   "stratum": "2.0/small"
+  },
+  {
+   "path": "APIs/cycat.org/0.9/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 14,
+   "bytes": 5207,
+   "sha256": "6fa490d0770f644d381e42be2fc45bd41be76b411dc0f5b1e258a7436fab14db",
+   "stratum": "2.0/medium"
+  },
+  {
+   "path": "APIs/dev.to/1.0.0/openapi.yaml",
+   "openapi": "3.0.3",
+   "operations": 40,
+   "bytes": 101422,
+   "sha256": "b36c073ecc3fe164c135b3691812a36ce6d99a6307533e995abdcf212de4b60c",
+   "stratum": "3.x/medium"
+  },
+  {
+   "path": "APIs/discourse.local/latest/openapi.yaml",
+   "openapi": "3.1.0",
+   "operations": 84,
+   "bytes": 403931,
+   "sha256": "c33959469abd6fc4bb64480bf7d034d4b5f6f0e8a83751cc433387de11f4a70e",
+   "stratum": "3.x/large"
+  },
+  {
+   "path": "APIs/easypdfserver.com/1/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 1,
+   "bytes": 1123,
+   "sha256": "bc841b3703b78a5d1850b527c51f8b61c088d433b203cb18f8c12eb2cebd0cfa",
+   "stratum": "3.x/small"
+  },
+  {
+   "path": "APIs/epa.gov/cwa/2019.10.15/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 36,
+   "bytes": 444558,
+   "sha256": "75dfd55265e932057ea19896ee2d9172e25e75a532969cb73363ac332b772b89",
+   "stratum": "2.0/medium"
+  },
+  {
+   "path": "APIs/files.com/0.0.1/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 222,
+   "bytes": 929979,
+   "sha256": "1b44c0b79d1d8ad6f6d3d271c3fd25b35aff0ad91117f71c7f238435dc9be542",
+   "stratum": "3.x/large"
+  },
+  {
+   "path": "APIs/firebrowse.org/1.1.38/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 30,
+   "bytes": 111624,
+   "sha256": "93475b4025c372db5450a589881bbb7e6a510bd7de763c5be16340f8b3b5e6f1",
+   "stratum": "2.0/medium"
+  },
+  {
+   "path": "APIs/freesound.org/2.0.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 2,
+   "bytes": 7875,
+   "sha256": "90a914fb62f0f75ff6dae0e51abee06637a31077babe50276a2ad55ceea77361",
+   "stratum": "2.0/small"
+  },
+  {
+   "path": "APIs/geodesystems.com/1.0.0/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 241,
+   "bytes": 920350,
+   "sha256": "4ffc832250e21d2c0217950772f062550f43b5c03b96edee7f3a5b4314a6f943",
+   "stratum": "3.x/large"
+  },
+  {
+   "path": "APIs/getpostman.com/1.20.0/openapi.yaml",
+   "openapi": "3.0.3",
+   "operations": 57,
+   "bytes": 218520,
+   "sha256": "6efaf82339f2dc8035ed077ca361b9fc56eb1bd30c44b355409736c521bbe1af",
+   "stratum": "3.x/large"
+  },
+  {
+   "path": "APIs/gisgraphy.com/4.0.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 6,
+   "bytes": 52048,
+   "sha256": "9e5af4ddd67cafe66332cd34e9570ae1ccfcac5fb270720159dee3d5ddb6cf70",
+   "stratum": "2.0/small"
+  },
+  {
+   "path": "APIs/globalwinescore.com/8234aab51481d37a30757d925b7f4221a659427e/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 2,
+   "bytes": 15118,
+   "sha256": "01a2f431532ebd2ca50abf72d7a2c1704271419552c49120e8113e70ef3d70a5",
+   "stratum": "3.x/small"
+  },
+  {
+   "path": "APIs/goog.io/0.1.0/openapi.yaml",
+   "openapi": "3.0.2",
+   "operations": 6,
+   "bytes": 609847,
+   "sha256": "b211c2f114a071514f90dae1046d9bab8f170e62e8efff0189cf1fe420e528e0",
+   "stratum": "3.x/small"
+  },
+  {
+   "path": "APIs/greip.io/1.0.0/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 9,
+   "bytes": 27286,
+   "sha256": "6bdd90eb0884285c43111751db298126ec72f80337dbcca39c63b9b69747f520",
+   "stratum": "3.x/small"
+  },
+  {
+   "path": "APIs/groundhog-day.com/1.2.1/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 5,
+   "bytes": 29922,
+   "sha256": "e650f1b3c7a245d65e9f10c82c60906bd2a97a04defb1ded1c0523334125ecaf",
+   "stratum": "3.x/small"
+  },
+  {
+   "path": "APIs/gsa.gov/0.1/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 5,
+   "bytes": 6448,
+   "sha256": "9923b43b29abbcf931d793c4fcb6766746f2b75b6b61b574ab8a37043fee3d89",
+   "stratum": "2.0/small"
+  },
+  {
+   "path": "APIs/haloapi.com/profile/1.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 3,
+   "bytes": 9031,
+   "sha256": "4af05b20979b8df9634b4a0df189a3d9c838cf194b6b104364ff674350345fb9",
+   "stratum": "2.0/small"
+  },
+  {
+   "path": "APIs/hillbillysoftware.com/shinobi/v1/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 58,
+   "bytes": 57166,
+   "sha256": "bec3aefdb3fac00011a87d11dd9813b65bff4d4c749049f19a8811689c4b7315",
+   "stratum": "2.0/large"
+  },
+  {
+   "path": "APIs/ideaconsult.net/nanoreg/4.0.0/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 13,
+   "bytes": 43447,
+   "sha256": "9cad055d6e6216110393ecdacd6682519cf548e434badbe29dfafc6b7418d289",
+   "stratum": "3.x/medium"
+  },
+  {
+   "path": "APIs/ijenko.net/3.0.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 67,
+   "bytes": 90199,
+   "sha256": "2dcb029bb8b8dc2270dab62a9bc92f1806060b42d83febf696946b34eb4d4493",
+   "stratum": "2.0/large"
+  },
+  {
+   "path": "APIs/isendpro.com/1.1.1/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 14,
+   "bytes": 51037,
+   "sha256": "1a07499b8f1f5f9e0334f6bb420eb892e92f781ead92c93534e4825712b0683b",
+   "stratum": "3.x/medium"
+  },
+  {
+   "path": "APIs/jira.local/1.0.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 324,
+   "bytes": 185830,
+   "sha256": "56b26630d101639e065c3340408a79b92d6857d9102ceb5d3452ba2a9a207c58",
+   "stratum": "2.0/large"
+  },
+  {
+   "path": "APIs/jokes.one/1.1/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 12,
+   "bytes": 27068,
+   "sha256": "8e027e02e84e70f20a01e07c9228d7b43d684d47e4f5a814b204ed44740fa259",
+   "stratum": "2.0/medium"
+  },
+  {
+   "path": "APIs/mandrillapp.com/1.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 90,
+   "bytes": 88651,
+   "sha256": "7ed2f7aba228fd4fa4cd708c4b482f726f846ca02f6a0c8d0bde0cd1c68d8e63",
+   "stratum": "2.0/large"
+  },
+  {
+   "path": "APIs/mon-voyage-pas-cher.com/0.0.1/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 11,
+   "bytes": 43678,
+   "sha256": "79ca29415f4eef7cdeff4793c5e42c669655a9ab8e10754d6f14a2d2f8dd361d",
+   "stratum": "2.0/medium"
+  },
+  {
+   "path": "APIs/naviplancentral.com/factfinder/v1/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 151,
+   "bytes": 249430,
+   "sha256": "f8c4c712a1504ac31b4fde1f7e3a43d7b69727ecad5730a90c64c067efd5d38b",
+   "stratum": "2.0/large"
+  },
+  {
+   "path": "APIs/nba.com/version/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 91,
+   "bytes": 130450,
+   "sha256": "83ba0a00ad66ba30c11463ad65298e4b3f3ff58f2ceb83e19964475cee1d867b",
+   "stratum": "2.0/large"
+  },
+  {
+   "path": "APIs/netlify.com/2.16.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 120,
+   "bytes": 88494,
+   "sha256": "4062d09821a3ed212b48c5709650032a5fa4ad7cbed2c98bcf9cda1cdec4eea0",
+   "stratum": "2.0/large"
+  },
+  {
+   "path": "APIs/nrel.gov/building-case-studies/1.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 2,
+   "bytes": 3720,
+   "sha256": "1395856f05a0825511df96c4c1d272384bb48fbcf8fd8fbca3bf40437cbed0ca",
+   "stratum": "2.0/small"
+  },
+  {
+   "path": "APIs/openapi.space/1.0.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 15,
+   "bytes": 15729,
+   "sha256": "2bed369db276338b2cf49ddc6cee65448951828fd109f690dba413bb7a7350a9",
+   "stratum": "2.0/medium"
+  },
+  {
+   "path": "APIs/opencagedata.com/1/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 1,
+   "bytes": 6949,
+   "sha256": "94f387f40d453cc77fdc8cd1b545f8c511a25e0608bbcf421db808b6f744f7e5",
+   "stratum": "2.0/small"
+  },
+  {
+   "path": "APIs/orbit.love/v1/openapi.yaml",
+   "openapi": "3.0.1",
+   "operations": 33,
+   "bytes": 117879,
+   "sha256": "2e5c6dce384d979a4fabfc44ef86371849cf63fb1c508f9bc66df98063e07b59",
+   "stratum": "3.x/medium"
+  },
+  {
+   "path": "APIs/osisoft.com/1.11.1.5383/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 413,
+   "bytes": 847980,
+   "sha256": "0f76f7644ef875bc65899dc03e4a2ba25610ae7dff5c5c7220a275021c297c94",
+   "stratum": "2.0/large"
+  },
+  {
+   "path": "APIs/owler.com/1.0.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 13,
+   "bytes": 26935,
+   "sha256": "01a6d33cb0bff88e2489153cebf03691d16c657f03332881bf34f110ea160351",
+   "stratum": "2.0/medium"
+  },
+  {
+   "path": "APIs/paccurate.io/0.1.1/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 1,
+   "bytes": 27611,
+   "sha256": "2401a4a5b29abe37e5bd8ba43e39ad6b8a2ef0e5a103120ea176563dab0ac561",
+   "stratum": "2.0/small"
+  },
+  {
+   "path": "APIs/pandascore.co/2.23.1/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 56,
+   "bytes": 1039358,
+   "sha256": "c897eef05f5948bf9329516408143580ab063b288c646b86fc5338a29b050d50",
+   "stratum": "3.x/large"
+  },
+  {
+   "path": "APIs/powerdns.local/0.0.13/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 32,
+   "bytes": 38513,
+   "sha256": "99347fb9a0ba82b4316258051421e73e535419ccb0e4c7e1037b9ab92d2074b1",
+   "stratum": "2.0/medium"
+  },
+  {
+   "path": "APIs/quarantine.country/1.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 6,
+   "bytes": 7397,
+   "sha256": "b9c151dfc5b6eb315a0bc7d103498f0eca31522c6ce7e2d2d494175fdfc51f5e",
+   "stratum": "2.0/small"
+  },
+  {
+   "path": "APIs/rapidapi.com/1.0.0/openapi.yaml",
+   "openapi": "3.0.3",
+   "operations": 5,
+   "bytes": 30864,
+   "sha256": "d4740359b657c687ff1327b3a109e2a2cfb892af1cd3b6a4f3d74aae7208e568",
+   "stratum": "3.x/small"
+  },
+  {
+   "path": "APIs/reloadly.com/1.0.0/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 2,
+   "bytes": 3003,
+   "sha256": "2bac0401f50a1f9f0043b196488d8fae2e32d15bf62abd6f2196803f61b60365",
+   "stratum": "3.x/small"
+  },
+  {
+   "path": "APIs/reversepp.com/1.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 8,
+   "bytes": 5362,
+   "sha256": "4ac8dc3268bb51b95347e44055e5db0ce64dcf5d33a296d68d2c258e996e3f3c",
+   "stratum": "2.0/small"
+  },
+  {
+   "path": "APIs/ritc.io/1.0.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 66,
+   "bytes": 75735,
+   "sha256": "e4972e424eade591e54b333291cd280675f2be7189dd8368be2dad9a97d8f7df",
+   "stratum": "2.0/large"
+  },
+  {
+   "path": "APIs/rottentomatoes.com/1.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 18,
+   "bytes": 14563,
+   "sha256": "8e9f478244cfd08d9ba56c5d0cafd04859a5b0d84283949e9d6fc85089864b19",
+   "stratum": "2.0/medium"
+  },
+  {
+   "path": "APIs/rubrikinc.github.io/v1/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 454,
+   "bytes": 1569134,
+   "sha256": "1e6b586567de6e093930927cd08aadbd18571091ebf97c5be5c23b37130b6196",
+   "stratum": "3.x/large"
+  },
+  {
+   "path": "APIs/runscope.com/1.0.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 29,
+   "bytes": 34526,
+   "sha256": "6af5641166882716425507ea13e86fefe2760c8f331ed055349bd5955a7f7f39",
+   "stratum": "2.0/medium"
+  },
+  {
+   "path": "APIs/salesforce.local/einstein/2.0.1/openapi.yaml",
+   "openapi": "3.0.1",
+   "operations": 45,
+   "bytes": 77681,
+   "sha256": "185443e05b5ddaad2728402daa9cdf0ca76dee3f7428ca709818839ee5d40b18",
+   "stratum": "3.x/medium"
+  },
+  {
+   "path": "APIs/simplyrets.com/1.0.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 4,
+   "bytes": 53935,
+   "sha256": "cabc7e755185ccd752d431a8496af85ea6abb7d9eb0f7aa8d8f27a36956a6388",
+   "stratum": "2.0/small"
+  },
+  {
+   "path": "APIs/spinitron.com/1.0.0/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 9,
+   "bytes": 30169,
+   "sha256": "9c1a3b4863b64a26fb02c0b88d82a61f5bfa47ed19bf3458d497b670940709bc",
+   "stratum": "3.x/small"
+  },
+  {
+   "path": "APIs/spoonacular.com/1.1/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 99,
+   "bytes": 809896,
+   "sha256": "bd2f8b16a625e78d99cf71bdcd5531537050b58973950d96ff5865f257297764",
+   "stratum": "3.x/large"
+  },
+  {
+   "path": "APIs/staging-ecotaco.com/1.0.0/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 27,
+   "bytes": 69675,
+   "sha256": "4f369dc5548930a4961006aaa399e94538e3e74bff4200d7687ed40aead78aaf",
+   "stratum": "3.x/medium"
+  },
+  {
+   "path": "APIs/storecove.com/2.0.1/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 29,
+   "bytes": 271637,
+   "sha256": "3155c65971a8e4652a408e0bc4dfb937b395f490e738635dbbaba0671e1165b0",
+   "stratum": "3.x/medium"
+  },
+  {
+   "path": "APIs/surrey.ca/trafficloops/0.1/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 2,
+   "bytes": 3372,
+   "sha256": "50e47bb48acefd1bd220cca3b6f60cc8348cfc1738ea35d613923acad8dcef00",
+   "stratum": "2.0/small"
+  },
+  {
+   "path": "APIs/swaggerhub.com/1.0.66/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 87,
+   "bytes": 148401,
+   "sha256": "49e5f754a1a0aceac1a30ec76dd6b1e64f34f750764e48b391af7c31497b2967",
+   "stratum": "2.0/large"
+  },
+  {
+   "path": "APIs/taxamo.com/1/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 36,
+   "bytes": 118033,
+   "sha256": "bdd24229f5ba8f36acd3df803109b5ae157802d81d69f2951faa200831d7d771",
+   "stratum": "2.0/medium"
+  },
+  {
+   "path": "APIs/thenounproject.com/1.0.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 13,
+   "bytes": 9790,
+   "sha256": "ea185c11abae576c4660620f22b857caea20f68e29e3c7127bbb6bf25c37f473",
+   "stratum": "2.0/medium"
+  },
+  {
+   "path": "APIs/tokenmetrics.com/1.0.0/openapi.yaml",
+   "openapi": "3.0.3",
+   "operations": 14,
+   "bytes": 8922,
+   "sha256": "f69903d239d15ce61dc8b427e78e7bd20469fc6aaca2e8dbe6ee3c9ba1a0bafd",
+   "stratum": "3.x/medium"
+  },
+  {
+   "path": "APIs/tradematic.com/1.0.2/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 67,
+   "bytes": 63405,
+   "sha256": "6509f8f98cd4cbae00ad792be1fb3aab92f057d63671006862c7cbb1473526fe",
+   "stratum": "2.0/large"
+  },
+  {
+   "path": "APIs/tsapi.net/v1/openapi.yaml",
+   "openapi": "3.0.1",
+   "operations": 3,
+   "bytes": 10133,
+   "sha256": "8a4631b3cf1dd5ada913c9782232c433ba404721411969a4c3941e83d41974db",
+   "stratum": "3.x/small"
+  },
+  {
+   "path": "APIs/tyk.com/1.9/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 18,
+   "bytes": 29390,
+   "sha256": "8dd340666b52222f0557eb4d2f3d87dd761668300e1afb6a16cdd0cfd9fd9b2e",
+   "stratum": "2.0/medium"
+  },
+  {
+   "path": "APIs/uebermaps.com/2.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 56,
+   "bytes": 45342,
+   "sha256": "f96e7d42dd30fec64bac8a0fcca799b382083ef30f0aa74508ea44db067c208e",
+   "stratum": "2.0/large"
+  },
+  {
+   "path": "APIs/va.gov/benefits/1.0.0/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 6,
+   "bytes": 68252,
+   "sha256": "6218aac5832aad5b5445e2b85640c296b8c4b585152ab7e71f580305c0f8376a",
+   "stratum": "3.x/small"
+  },
+  {
+   "path": "APIs/velopayments.com/2.35.57/openapi.yaml",
+   "openapi": "3.0.2",
+   "operations": 100,
+   "bytes": 671270,
+   "sha256": "a2b5868353e77c96386a5be3d948a575e318a2d9e48dbf8b016e4664eefed133",
+   "stratum": "3.x/large"
+  },
+  {
+   "path": "APIs/visiblethread.com/1.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 12,
+   "bytes": 23157,
+   "sha256": "d46aa45b96982a98c61dbc078828da950bc4adc494a7b2e3dafe7eeeeb67e0c1",
+   "stratum": "2.0/medium"
+  },
+  {
+   "path": "APIs/visualcrossing.com/weather/4.6/openapi.yaml",
+   "openapi": "3.0.1",
+   "operations": 5,
+   "bytes": 9947,
+   "sha256": "e451fe1ad00104551b300fb39c4b86c145f5bca67079117a855940f3b2de06da",
+   "stratum": "3.x/small"
+  },
+  {
+   "path": "APIs/walletobjects.googleapis.com/pay-passes/v1/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 95,
+   "bytes": 359701,
+   "sha256": "fb0955079fcc32a103b9987cf99827b274e66a0015758b091f69c60ee0a87325",
+   "stratum": "3.x/large"
+  },
+  {
+   "path": "APIs/windows.net/batch-BatchService/2018-08-01.7.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 73,
+   "bytes": 692761,
+   "sha256": "e194924faa679958a57d0c38bc051f166e2946b4e719dfa0c29ee49762f5deb6",
+   "stratum": "2.0/large"
+  },
+  {
+   "path": "APIs/wmata.com/rail-station/1.0/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 16,
+   "bytes": 145933,
+   "sha256": "9b7b8863525cd91f36bdf929d6fefe1c5c973297ddcff92d344c3fb0358243d7",
+   "stratum": "2.0/medium"
+  },
+  {
+   "path": "APIs/zapier.com/nla/1.0.0/openapi.yaml",
+   "openapi": "3.0.2",
+   "operations": 5,
+   "bytes": 30189,
+   "sha256": "71429f5800d4f17cbfa420dea28d0ca0cf50dadd471f5083dbbfcb6abb2a93c0",
+   "stratum": "3.x/small"
+  },
+  {
+   "path": "APIs/zoomconnect.com/1/swagger.yaml",
+   "openapi": "2.0",
+   "operations": 54,
+   "bytes": 61374,
+   "sha256": "c6966dab95abcaf6fb88eb447ccb70d587f3cd1a7f64f66cc3df27568263a13c",
+   "stratum": "2.0/large"
+  },
+  {
+   "path": "APIs/zuora.com/2021-08-20/openapi.yaml",
+   "openapi": "3.0.0",
+   "operations": 428,
+   "bytes": 6774553,
+   "sha256": "204073a9642562169ef896910a5f5b27a08d4ec5a672540e646a7cfeaed856c5",
+   "stratum": "3.x/large"
+  }
+ ]
+}
