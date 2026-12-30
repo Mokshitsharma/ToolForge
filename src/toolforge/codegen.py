@@ -79,7 +79,12 @@ def _render_tool(tool: ToolDesign, ep: Endpoint) -> str:
     if by_loc["query"]:
         # OpenAPI's default for an object in the query is one parameter per property.
         exploded = {p.name for p in chosen if p.location == "query" and p.exploded}
-        named = [item for item in by_loc["query"] if item[0] not in exploded]
+        joined = {p.name for p in chosen if p.location == "query" and p.joined}
+        named = [
+            (name, f"_join({ident})" if name in joined else ident)
+            for name, ident in by_loc["query"]
+            if name not in exploded
+        ]
         spread = [f"**({ident} or {{}})" for name, ident in by_loc["query"] if name in exploded]
         call.append("params={" + ", ".join([*(f"{name!r}: {ident}" for name, ident in named), *spread]) + "}")
     if by_loc["header"]:
@@ -87,6 +92,9 @@ def _render_tool(tool: ToolDesign, ep: Endpoint) -> str:
     if by_loc["body"]:
         if ep.body_is_raw:
             call.append(f"json={by_loc['body'][0][1]}")
+        elif ep.body_is_form:
+            deep = sorted(p.name for p in chosen if p.location == "body" and p.bracketed)
+            call.append(f"form=_form({_dict_expr(by_loc['body'])}, {deep!r})")
         else:
             call.append(f"json=_drop_none({_dict_expr(by_loc['body'])})")
 
@@ -181,6 +189,34 @@ def _drop_none(values: dict[str, Any]) -> dict[str, Any]:
     return {k: v for k, v in values.items() if v is not None}
 
 
+def _join(value: Any) -> Any:
+    """A list sent as one comma-separated query value."""
+    return ",".join(map(str, value)) if isinstance(value, list) else value
+
+
+def _form(values: dict[str, Any], bracketed: list[str]) -> dict[str, Any]:
+    """Fields of a form-encoded body. Lists repeat the field; objects go as JSON text, or as
+    name[key]=value where the spec asks for it."""
+    out: dict[str, Any] = {}
+
+    def spread(name: str, value: Any) -> None:
+        items = value.items() if isinstance(value, dict) else enumerate(value) if isinstance(value, list) else None
+        if items is None:
+            out[name] = value
+            return
+        for key, item in items:
+            spread(f"{name}[{key}]", item)
+
+    for name, value in _drop_none(values).items():
+        if name in bracketed:
+            spread(name, value)
+        elif isinstance(value, list):
+            out[name] = [_json.dumps(v) if isinstance(v, (dict, list)) else v for v in value]
+        else:
+            out[name] = _json.dumps(value) if isinstance(value, dict) else value
+    return out
+
+
 def _redact(text: str) -> str:
     """Never echo the credential back to the agent or into logs."""
     return text.replace(API_KEY, "***") if API_KEY else text
@@ -253,6 +289,7 @@ def _request(
     params: dict[str, Any] | None = None,
     headers: dict[str, Any] | None = None,
     json: Any = None,
+    form: dict[str, Any] | None = None,
 ) -> Any:
     if _breaker_open():
         return {"error": "circuit open: the API failed repeatedly; try again shortly"}
@@ -280,7 +317,9 @@ def _request(
         try:
             timeout = httpx.Timeout(TIMEOUT_S, connect=min(10.0, TIMEOUT_S))
             with httpx.Client(timeout=timeout) as client:
-                resp, body = _send(client, method, url, params=params, headers=headers, json=json)
+                resp, body = _send(
+                    client, method, url, params=params, headers=headers, json=json, data=form
+                )
         except PermissionError as exc:
             return {"error": f"blocked: {exc}"}
         except httpx.HTTPError as exc:

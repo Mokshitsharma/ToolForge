@@ -51,9 +51,9 @@ def test_relative_and_templated_server_urls_are_resolved():
     assert parse_spec(doc).base_url == "https://eu.example.com"
 
 
-def test_rejects_swagger_2():
+def test_rejects_other_versions():
     with pytest.raises(SpecError):
-        parse_spec({"swagger": "2.0", "paths": {}})
+        parse_spec({"swagger": "1.2", "paths": {}})
 
 
 def test_ref_cycles_do_not_hang():

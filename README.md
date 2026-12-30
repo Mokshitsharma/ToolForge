@@ -13,6 +13,7 @@
 - **18 of 18** real public OpenAPI specs parsed (1,887 endpoints)
 - **73%** of disguised security flaws caught on a held-out planted set (22 of 30), with **0** false alarms on 20 clean servers
 - **38 of 59** generated tools passed live calls on ten more public APIs
+- Reads OpenAPI 3.x and Swagger 2.0, with JSON and form-encoded bodies (all **212** of Stripe's form endpoints)
 
 [**Research notes**](docs/RESEARCH_NOTES.md)
 <!-- /headline -->
@@ -150,7 +151,7 @@ flowchart LR
 
 | Stage | What it does |
 |---|---|
-| `read_spec` | Parses OpenAPI 3.x (JSON/YAML, file or URL): resolves `$ref`s where they are read (cycle-safe, bounded), flattens params and bodies, resolves relative and templated server URLs. Deterministic, so the endpoint list is ground truth. |
+| `read_spec` | Parses OpenAPI 3.x and Swagger 2.0 (JSON/YAML, file or URL): resolves `$ref`s where they are read (cycle-safe, bounded), flattens params and JSON or form-encoded bodies, resolves relative and templated server URLs. Deterministic, so the endpoint list is ground truth. |
 | `design` | An LLM picks which endpoints become tools and writes names and descriptions as a schema-validated `ToolPlan`. Large specs are compacted to fit the model's context budget. |
 | `check_plan` | Rejects plans that reference unknown endpoints or params, drop required params, or use invalid names. Errors, and malformed JSON, go back to the designer. |
 | `review` | Pauses the graph (`interrupt()`) until a human approves, rejects, or asks for changes. Skipped with `--yes`. |
@@ -215,7 +216,7 @@ localhost by default. Put authentication in front of it before exposing it (the
 ## Tests
 
 ```bash
-pytest          # 330 tests (327 passed, 3 skipped on 2026-12-23), offline: heuristic agents + a local fake API
+pytest          # 384 tests (380 passed, 4 skipped on 2026-12-30), offline: heuristic agents + a local fake API
 ```
 
 CI (`.github/workflows/ci.yml`) runs the suite on Python 3.11 to 3.13 and fails if any

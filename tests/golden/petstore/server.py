@@ -66,6 +66,34 @@ def _drop_none(values: dict[str, Any]) -> dict[str, Any]:
     return {k: v for k, v in values.items() if v is not None}
 
 
+def _join(value: Any) -> Any:
+    """A list sent as one comma-separated query value."""
+    return ",".join(map(str, value)) if isinstance(value, list) else value
+
+
+def _form(values: dict[str, Any], bracketed: list[str]) -> dict[str, Any]:
+    """Fields of a form-encoded body. Lists repeat the field; objects go as JSON text, or as
+    name[key]=value where the spec asks for it."""
+    out: dict[str, Any] = {}
+
+    def spread(name: str, value: Any) -> None:
+        items = value.items() if isinstance(value, dict) else enumerate(value) if isinstance(value, list) else None
+        if items is None:
+            out[name] = value
+            return
+        for key, item in items:
+            spread(f"{name}[{key}]", item)
+
+    for name, value in _drop_none(values).items():
+        if name in bracketed:
+            spread(name, value)
+        elif isinstance(value, list):
+            out[name] = [_json.dumps(v) if isinstance(v, (dict, list)) else v for v in value]
+        else:
+            out[name] = _json.dumps(value) if isinstance(value, dict) else value
+    return out
+
+
 def _redact(text: str) -> str:
     """Never echo the credential back to the agent or into logs."""
     return text.replace(API_KEY, "***") if API_KEY else text
@@ -138,6 +166,7 @@ def _request(
     params: dict[str, Any] | None = None,
     headers: dict[str, Any] | None = None,
     json: Any = None,
+    form: dict[str, Any] | None = None,
 ) -> Any:
     if _breaker_open():
         return {"error": "circuit open: the API failed repeatedly; try again shortly"}
@@ -165,7 +194,9 @@ def _request(
         try:
             timeout = httpx.Timeout(TIMEOUT_S, connect=min(10.0, TIMEOUT_S))
             with httpx.Client(timeout=timeout) as client:
-                resp, body = _send(client, method, url, params=params, headers=headers, json=json)
+                resp, body = _send(
+                    client, method, url, params=params, headers=headers, json=json, data=form
+                )
         except PermissionError as exc:
             return {"error": f"blocked: {exc}"}
         except httpx.HTTPError as exc:

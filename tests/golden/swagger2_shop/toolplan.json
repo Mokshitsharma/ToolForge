@@ -1,0 +1,41 @@
+{
+  "server_name": "old_shop",
+  "summary": "Tools for the Old Shop API",
+  "tools": [
+    {
+      "name": "list_items",
+      "op_key": "listItems",
+      "description": "List items",
+      "params": [
+        "tags",
+        "ids"
+      ]
+    },
+    {
+      "name": "get_item",
+      "op_key": "getItem",
+      "description": "Get one item",
+      "params": [
+        "itemId"
+      ]
+    },
+    {
+      "name": "add_item",
+      "op_key": "addItem",
+      "description": "Add an item",
+      "params": [
+        "name",
+        "price"
+      ]
+    },
+    {
+      "name": "login",
+      "op_key": "login",
+      "description": "Log in",
+      "params": [
+        "user",
+        "scopes"
+      ]
+    }
+  ]
+}

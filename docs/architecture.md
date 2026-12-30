@@ -1,7 +1,7 @@
 # ToolForge System Design & Architecture
 
 ## 1. System Overview
-ToolForge is an automated compiler and security hardening pipeline that transforms OpenAPI 3.0/3.1 specifications into production-ready Model Context Protocol (MCP) tool servers. It guarantees offline reproducibility, schema validation, tool selection filtering, and AST code safety audits.
+ToolForge is an automated compiler and security hardening pipeline that transforms OpenAPI 3.0/3.1 and Swagger 2.0 specifications into production-ready Model Context Protocol (MCP) tool servers. It guarantees offline reproducibility, schema validation, tool selection filtering, and AST code safety audits.
 
 ---
 

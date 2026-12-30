@@ -1,4 +1,4 @@
-"""Load an OpenAPI 3.x document and flatten it into an ApiSpec.
+"""Load an OpenAPI 3.x or Swagger 2.0 document and flatten it into an ApiSpec.
 
 This stage is deliberately deterministic: the endpoint list is ground truth that the
 designer agent may choose from, but never invent.
@@ -10,7 +10,7 @@ import json
 import re
 from pathlib import Path
 from typing import Any, get_args
-from urllib.parse import urljoin
+from urllib.parse import urljoin, urlsplit
 
 import yaml
 
@@ -25,15 +25,17 @@ _PARAM_TYPES: tuple[ParamType, ...] = get_args(ParamType)
 MAX_EXPANDED_NODES = 2_000_000
 MAX_REF_DEPTH = 64
 # How many levels of objects and lists below each part are ever looked at.
+FORM_TYPE = "application/x-www-form-urlencoded"
 INFO_DEPTH = 1
 SERVERS_DEPTH = 4  # [server] -> variables -> variable -> default
 AUTH_DEPTH = 2  # scheme name -> scheme -> type/in/name
 PARAMS_DEPTH = 3  # [param] -> schema -> type/properties
+V2_PARAMS_DEPTH = 5  # [param] -> schema -> properties -> property -> type/properties
 BODY_DEPTH = 6  # content -> media type -> schema -> properties -> property -> type/properties
 
 
 class SpecError(ValueError):
-    """The document is not a usable OpenAPI 3.x spec."""
+    """The document is not a usable OpenAPI 3.x or Swagger 2.0 spec."""
 
 
 def load_document(source: str) -> dict[str, Any]:
@@ -136,8 +138,7 @@ def _derive_op_key(method: str, path: str) -> str:
 
 def _parse_auth(components: dict[str, Any]) -> AuthScheme:
     schemes = _d(components.get("securitySchemes"))
-    for scheme in schemes.values():
-        scheme = _d(scheme)
+    for scheme in map(_d, schemes.values()):
         kind = scheme.get("type")
         if kind == "http" and str(scheme.get("scheme", "")).lower() == "bearer":
             return AuthScheme(kind="bearer", name="Authorization")
@@ -162,12 +163,33 @@ def _parse_params(raw_params: list[dict[str, Any]]) -> list[Param]:
                 description=_s(p.get("description")),
                 exploded=loc == "query" and _schema_type(p.get("schema")) == "object"
                 and p.get("style", "form") == "form" and p.get("explode", True) is not False,
+                joined=loc == "query" and _schema_type(p.get("schema")) == "array"
+                and p.get("style", "form") == "form" and p.get("explode") is False,
             )
         )
     return params
 
 
+def _parse_form(media: dict[str, Any]) -> list[Param]:
+    schema = _d(media.get("schema"))
+    required = {r for r in _l(schema.get("required")) if isinstance(r, str)}
+    encoding = _d(media.get("encoding"))
+    return [
+        Param(
+            name=name,
+            location="body",
+            type=_schema_type(prop),
+            required=name in required,
+            description=_s(_d(prop).get("description")),
+            bracketed=_d(encoding.get(name)).get("style") == "deepObject",
+        )
+        for name, prop in _d(schema.get("properties")).items()
+        if isinstance(name, str) and name.strip()
+    ]
+
+
 def _parse_body(body: dict[str, Any]) -> tuple[list[Param], bool]:
+    """Parameters of a JSON body, and whether the whole body is one parameter."""
     content = _d(body.get("content"))
     media = _d(content.get("application/json")) or next(
         (_d(v) for k, v in content.items() if isinstance(k, str) and k.endswith("+json") and _d(v)), {}
@@ -201,6 +223,39 @@ def _parse_body(body: dict[str, Any]) -> tuple[list[Param], bool]:
     ], True
 
 
+def _v2_operation(params: list[dict[str, Any]], consumes: list[Any]) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Swagger 2.0 keeps the body among the parameters, and a parameter's type on the parameter itself.
+    Returns the same operation the OpenAPI 3 way: (parameters, requestBody)."""
+    plain, body = [], {}
+    fields: dict[str, Any] = {}
+    for p in params:
+        if p.get("in") == "body":
+            kinds = [c for c in consumes if isinstance(c, str)] or ["application/json"]
+            body = {
+                "content": {kind: {"schema": p.get("schema")} for kind in kinds},
+                "required": p.get("required"),
+                "description": p.get("description"),
+            }
+        elif p.get("in") == "formData" and p.get("type") != "file" and _s(p.get("name")):
+            fields[_s(p["name"])] = p
+        else:
+            plain.append({**p, "schema": p, "explode": p.get("collectionFormat") == "multi"})
+    if fields and (FORM_TYPE in consumes or not consumes):
+        required = [name for name, p in fields.items() if p.get("required") is True]
+        body = {"content": {FORM_TYPE: {"schema": {"properties": fields, "required": required}}}}
+    return plain, body
+
+
+def _v2_servers(doc: dict[str, Any], source: str) -> list[Any]:
+    base = _s(doc.get("basePath")) or "/"
+    host = _s(doc.get("host")) or (urlsplit(source).netloc if source.startswith(("http://", "https://")) else "")
+    if not host:
+        return [{"url": base}]
+    schemes = [s for s in _l(doc.get("schemes")) if s in ("http", "https")]
+    scheme = "https" if "https" in schemes or not schemes else "http"
+    return [{"url": f"{scheme}://{host}/{base.lstrip('/')}"}]
+
+
 def _base_url(servers: list[Any], source: str) -> str:
     """First server URL, with {variables} filled from their defaults and relative URLs
     (common in real specs, e.g. "/api/v3") resolved against where the spec came from."""
@@ -225,19 +280,22 @@ def parse_spec(doc: dict[str, Any], source: str = "") -> ApiSpec:
 
 def _parse_spec(doc: dict[str, Any], source: str) -> ApiSpec:
     version = str(doc.get("openapi", ""))
-    if not version.startswith("3."):
+    v2 = str(doc.get("swagger", "")) in ("2.0", "2")  # unquoted YAML reads 2.0 as a number
+    if not version.startswith("3.") and not v2:
         raise SpecError(
-            f"only OpenAPI 3.x is supported (got {version or doc.get('swagger') or 'unknown'})"
+            f"only OpenAPI 3.x and Swagger 2.0 are supported (got {version or doc.get('swagger') or 'unknown'})"
         )
+    params_depth = V2_PARAMS_DEPTH if v2 else PARAMS_DEPTH
     budget = _Budget(MAX_EXPANDED_NODES)
 
     def resolve(node: Any, depth: int) -> Any:
         return _resolve(node, doc, budget=budget, depth=depth)
 
     info = _d(resolve(doc.get("info"), INFO_DEPTH))
-    servers = _l(resolve(doc.get("servers"), SERVERS_DEPTH))
-    components = _d(resolve(doc.get("components"), 1))
-    components["securitySchemes"] = resolve(components.get("securitySchemes"), AUTH_DEPTH)
+    servers = _v2_servers(doc, source) if v2 else _l(resolve(doc.get("servers"), SERVERS_DEPTH))
+    components = {} if v2 else _d(resolve(doc.get("components"), 1))
+    schemes = doc.get("securityDefinitions") if v2 else components.get("securitySchemes")
+    components["securitySchemes"] = resolve(schemes, AUTH_DEPTH)
     endpoints: list[Endpoint] = []
     used_keys: set[str] = set()
 
@@ -245,7 +303,7 @@ def _parse_spec(doc: dict[str, Any], source: str) -> ApiSpec:
         item = resolve(item, 1)
         if not isinstance(item, dict) or not isinstance(path, str):
             continue
-        shared = [p for p in _l(resolve(item.get("parameters"), PARAMS_DEPTH)) if isinstance(p, dict)]
+        shared = [p for p in _l(resolve(item.get("parameters"), params_depth)) if isinstance(p, dict)]
         for method in HTTP_METHODS:
             op = item.get(method)
             if not isinstance(op, dict):
@@ -255,11 +313,18 @@ def _parse_spec(doc: dict[str, Any], source: str) -> ApiSpec:
             merged.update(
                 {
                     (str(p.get("name")), str(p.get("in"))): p
-                    for p in _l(resolve(op.get("parameters"), PARAMS_DEPTH))
+                    for p in _l(resolve(op.get("parameters"), params_depth))
                     if isinstance(p, dict)
                 }
             )
-            body_params, raw = _parse_body(_d(resolve(op.get("requestBody"), BODY_DEPTH)))
+            op_params = list(merged.values())
+            if v2:
+                consumes = _l(op.get("consumes")) or _l(doc.get("consumes"))
+                op_params, body = _v2_operation(op_params, consumes)
+            else:
+                body = _d(resolve(op.get("requestBody"), BODY_DEPTH))
+            body_params, raw = _parse_body(body)
+            form = [] if body_params else _parse_form(_d(_d(body.get("content")).get(FORM_TYPE)))
 
             key = _s(op.get("operationId")) or _derive_op_key(method, path)
             base, n = key, 2
@@ -274,8 +339,9 @@ def _parse_spec(doc: dict[str, Any], source: str) -> ApiSpec:
                     path=path,
                     summary=_s(op.get("summary")),
                     description=_s(op.get("description")),
-                    params=_parse_params(list(merged.values())) + body_params,
+                    params=_parse_params(op_params) + body_params + form,
                     body_is_raw=raw,
+                    body_is_form=bool(form),
                 )
             )
 

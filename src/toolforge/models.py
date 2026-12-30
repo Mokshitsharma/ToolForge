@@ -17,6 +17,8 @@ class Param(BaseModel):
     required: bool = False
     description: str = ""
     exploded: bool = False  # a query object sent as one parameter per property
+    joined: bool = False  # a query array sent as one comma-separated value, not repeated
+    bracketed: bool = False  # a form value sent as name[key]=value (deepObject)
 
 
 class Endpoint(BaseModel):
@@ -27,6 +29,7 @@ class Endpoint(BaseModel):
     description: str = ""
     params: list[Param] = Field(default_factory=list)
     body_is_raw: bool = False  # True when the whole JSON body is one opaque `body` param
+    body_is_form: bool = False  # sent as application/x-www-form-urlencoded, not JSON
 
     @property
     def read_only(self) -> bool:

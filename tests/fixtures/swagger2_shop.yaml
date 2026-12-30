@@ -1,0 +1,42 @@
+swagger: 2.0
+info: {title: Old Shop, version: "1"}
+host: shop.example.com
+basePath: /v2
+schemes: [http, https]
+consumes: [application/json]
+securityDefinitions:
+  key: {type: apiKey, in: header, name: X-Shop-Key}
+parameters:
+  itemId: {name: itemId, in: path, required: true, type: integer}
+definitions:
+  Item:
+    type: object
+    required: [name]
+    properties:
+      name: {type: string, description: Shown to buyers}
+      price: {type: number}
+paths:
+  /items:
+    get:
+      operationId: listItems
+      summary: List items
+      parameters:
+        - {name: tags, in: query, type: array, items: {type: string}, collectionFormat: csv}
+        - {name: ids, in: query, type: array, items: {type: integer}, collectionFormat: multi}
+    post:
+      operationId: addItem
+      summary: Add an item
+      parameters:
+        - {name: item, in: body, required: true, schema: {$ref: "#/definitions/Item"}}
+  /items/{itemId}:
+    parameters:
+      - $ref: "#/parameters/itemId"
+    get: {operationId: getItem, summary: Get one item}
+  /login:
+    post:
+      operationId: login
+      summary: Log in
+      consumes: [application/x-www-form-urlencoded]
+      parameters:
+        - {name: user, in: formData, required: true, type: string}
+        - {name: scopes, in: formData, type: array, items: {type: string}}
