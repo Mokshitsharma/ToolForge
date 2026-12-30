@@ -73,9 +73,10 @@ class HeuristicDesigner:
         ranked = sorted(api.endpoints, key=lambda e: (not e.read_only, e.path))
         tools, names = [], set()
         for ep in ranked[:max_tools]:
-            name = snake(ep.op_key)
-            while name in names:
-                name = f"{name}_2"[:64]
+            base = name = snake(ep.op_key)
+            n = 2
+            while name in names:  # cut the name, not the number, or two long names never differ
+                name, n = f"{base[: 63 - len(str(n))]}_{n}", n + 1
             names.add(name)
             desc = ep.summary or ep.description or f"{ep.method} {ep.path}"
             tools.append(

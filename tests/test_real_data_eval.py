@@ -1,14 +1,15 @@
 """The real-data evaluation itself: which calls it may make, how it scores them, and its request guard."""
 
 import asyncio
+import os
 
 import pytest
 import yaml
 
 from scripts import real_data_eval as rde
 from toolforge.codegen import write_server
-from toolforge.designer import HeuristicDesigner
-from toolforge.spec_loader import load_spec
+from toolforge.designer import HeuristicDesigner, check_plan
+from toolforge.spec_loader import load_spec, parse_spec
 
 THING = {"type": "object", "properties": {"id": {"type": "integer"}, "name": {"type": "string"}}}
 
@@ -20,6 +21,9 @@ def _op(schema, **extra):
 @pytest.fixture
 def drive(mock_api, tmp_path):
     """Build a server for `paths`, then make the calls the evaluation would make."""
+    if os.name == "nt":
+        pytest.skip("the evaluation's command line is quoted for POSIX shells")
+
     def _drive(paths, values=None):
         spec = tmp_path / "openapi.yaml"
         spec.write_text(yaml.safe_dump({"openapi": "3.0.0", "info": {"title": "Shop", "version": "1"},
@@ -102,3 +106,12 @@ def test_sample_is_disjoint_and_the_right_size():
     assert len(data["final"]) == len(providers["final"]) == 100
     assert not providers["dev"] & providers["final"]
     assert not (providers["dev"] | providers["final"]) & rde.USED
+
+
+def test_long_tool_names_that_start_alike_stay_distinct():
+    """Found by the final run: this used to loop forever."""
+    paths = {f"/{'very_long_segment_' * 4}{end}": _op(THING) for end in ("a", "b", "c")}
+    api = parse_spec({"openapi": "3.0.0", "info": {"title": "Shop"}, "paths": paths})
+    plan = HeuristicDesigner().design(api, 12, [])
+    assert check_plan(plan, api, 12) == []
+    assert len({t.name for t in plan.tools}) == 3
