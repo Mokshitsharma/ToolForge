@@ -1,0 +1,100 @@
+{
+ "servers": {
+  "passed": 99,
+  "total": 100,
+  "rate": 0.99,
+  "ci_low": 0.9455406146079193,
+  "ci_high": 0.9997468539670227
+ },
+ "by_stratum": {
+  "2.0/large": {
+   "passed": 17,
+   "total": 17,
+   "rate": 1.0,
+   "ci_low": 0.8049356770309066,
+   "ci_high": 1.0
+  },
+  "2.0/medium": {
+   "passed": 17,
+   "total": 17,
+   "rate": 1.0,
+   "ci_low": 0.8049356770309066,
+   "ci_high": 1.0
+  },
+  "2.0/small": {
+   "passed": 16,
+   "total": 16,
+   "rate": 1.0,
+   "ci_low": 0.7940927857921773,
+   "ci_high": 1.0
+  },
+  "3.x/large": {
+   "passed": 16,
+   "total": 16,
+   "rate": 1.0,
+   "ci_low": 0.7940927857921773,
+   "ci_high": 1.0
+  },
+  "3.x/medium": {
+   "passed": 17,
+   "total": 17,
+   "rate": 1.0,
+   "ci_low": 0.8049356770309066,
+   "ci_high": 1.0
+  },
+  "3.x/small": {
+   "passed": 16,
+   "total": 17,
+   "rate": 0.9411764705882353,
+   "ci_low": 0.7131106033327792,
+   "ci_high": 0.9985118256087333
+  }
+ },
+ "all live calls": {
+  "passed": 12,
+  "total": 51,
+  "rate": 0.23529411764705882,
+  "ci_low": 0.1279081002518278,
+  "ci_high": 0.3749305083598585,
+  "cluster_ci": [
+   0.05127118644067798,
+   0.45454545454545453
+  ],
+  "apis": 17
+ },
+ "without dead APIs": {
+  "passed": 12,
+  "total": 23,
+  "rate": 0.5217391304347826,
+  "ci_low": 0.30587800149137345,
+  "ci_high": 0.7318038138244467,
+  "cluster_ci": [
+   0.1875,
+   0.8947368421052632
+  ],
+  "apis": 7
+ },
+ "causes": {
+  "dead: no connection": 17,
+  "pass": 12,
+  "not made: plain HTTP cannot leave this machine": 10,
+  "api: not found (404/410)": 5,
+  "api: answer does not match the spec": 5,
+  "dead: HTTP 5xx": 4,
+  "api: refuses without a key (401/403)": 4,
+  "api: rejects the spec's own example (4xx)": 3,
+  "toolforge: answer not returned": 1
+ },
+ "dead_apis": [
+  "bikewise.org",
+  "dev.to",
+  "demo.uat.naviplancentral.com",
+  "stats.nba.com",
+  "devdata.osisoft.com",
+  "api.quarantine.country",
+  "polls.apiblueprint.org",
+  "api.swaggerhub.com",
+  "api.tokenmetrics.com",
+  "uebermaps.com"
+ ]
+}

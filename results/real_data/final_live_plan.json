@@ -1,0 +1,761 @@
+{
+ "skipped": {
+  "(tool) needs a key or login": 521,
+  "(tool) not GET": 111,
+  "(tool) required input has no example in the spec": 106,
+  "(tool) text or responses show a key is needed": 83,
+  "(tool) callable, over the limit of 5 per API": 20,
+  "(tool) no public server address in the spec": 17,
+  "(tool) GET that may change data": 3,
+  "(API) server was not built": 1
+ },
+ "apis": [
+  {
+   "path": "APIs/ably.io/platform/1.1.0/openapi.yaml",
+   "base_url": "https://rest.ably.io",
+   "host": "rest.ably.io",
+   "calls": [
+    {
+     "tool": "get_time",
+     "values": [],
+     "url": "https://rest.ably.io/time",
+     "type": "array",
+     "properties": []
+    }
+   ]
+  },
+  {
+   "path": "APIs/bbci.co.uk/1.0/openapi.yaml",
+   "base_url": "https://ibl.api.bbci.co.uk/ibl/v1",
+   "host": "ibl.api.bbci.co.uk",
+   "calls": [
+    {
+     "tool": "get_categories",
+     "values": [
+      {
+       "name": "lang",
+       "in": "query",
+       "value": "en"
+      }
+     ],
+     "url": "https://ibl.api.bbci.co.uk/ibl/v1/categories",
+     "type": null,
+     "properties": []
+    },
+    {
+     "tool": "get_channels",
+     "values": [
+      {
+       "name": "lang",
+       "in": "query",
+       "value": "en"
+      }
+     ],
+     "url": "https://ibl.api.bbci.co.uk/ibl/v1/channels",
+     "type": null,
+     "properties": []
+    }
+   ]
+  },
+  {
+   "path": "APIs/bikewise.org/v2/openapi.yaml",
+   "base_url": "https://bikewise.org/api",
+   "host": "bikewise.org",
+   "calls": [
+    {
+     "tool": "get_version_incidents_format",
+     "values": [],
+     "url": "https://bikewise.org/api/v2/incidents",
+     "type": null,
+     "properties": []
+    },
+    {
+     "tool": "get_version_locations_format",
+     "values": [],
+     "url": "https://bikewise.org/api/v2/locations",
+     "type": null,
+     "properties": []
+    },
+    {
+     "tool": "get_version_locations_markers_format",
+     "values": [],
+     "url": "https://bikewise.org/api/v2/locations/markers",
+     "type": null,
+     "properties": []
+    }
+   ]
+  },
+  {
+   "path": "APIs/clever-cloud.com/1.0.0/openapi.yaml",
+   "base_url": "https://api.clever-cloud.com/v2",
+   "host": "api.clever-cloud.com",
+   "calls": [
+    {
+     "tool": "get_openapi",
+     "values": [],
+     "url": "https://api.clever-cloud.com/v2//openapi",
+     "type": null,
+     "properties": []
+    },
+    {
+     "tool": "get_github",
+     "values": [],
+     "url": "https://api.clever-cloud.com/v2/github",
+     "type": "object",
+     "properties": [
+      "transactionId"
+     ]
+    },
+    {
+     "tool": "get_github_applications",
+     "values": [],
+     "url": "https://api.clever-cloud.com/v2/github/applications",
+     "type": "array",
+     "properties": []
+    },
+    {
+     "tool": "get_github_callback",
+     "values": [],
+     "url": "https://api.clever-cloud.com/v2/github/callback",
+     "type": null,
+     "properties": []
+    },
+    {
+     "tool": "get_github_emails",
+     "values": [],
+     "url": "https://api.clever-cloud.com/v2/github/emails",
+     "type": "array",
+     "properties": []
+    }
+   ]
+  },
+  {
+   "path": "APIs/dev.to/1.0.0/openapi.yaml",
+   "base_url": "https://dev.to/api",
+   "host": "dev.to",
+   "calls": [
+    {
+     "tool": "get_articles",
+     "values": [],
+     "url": "https://dev.to/api/api/articles",
+     "type": "array",
+     "properties": []
+    },
+    {
+     "tool": "get_latest_articles",
+     "values": [],
+     "url": "https://dev.to/api/api/articles/latest",
+     "type": "array",
+     "properties": []
+    },
+    {
+     "tool": "get_comments_by_article_id",
+     "values": [],
+     "url": "https://dev.to/api/api/comments",
+     "type": "array",
+     "properties": []
+    },
+    {
+     "tool": "get_comment_by_id",
+     "values": [
+      {
+       "name": "id",
+       "in": "path",
+       "value": "321"
+      }
+     ],
+     "url": "https://dev.to/api/api/comments/321",
+     "type": null,
+     "properties": []
+    }
+   ]
+  },
+  {
+   "path": "APIs/epa.gov/cwa/2019.10.15/swagger.yaml",
+   "base_url": "https://echodata.epa.gov/echo",
+   "host": "echodata.epa.gov",
+   "calls": [
+    {
+     "tool": "get_cwa_rest_services_get_facilities",
+     "values": [],
+     "url": "https://echodata.epa.gov/echo/cwa_rest_services.get_facilities",
+     "type": "object",
+     "properties": [
+      "Results"
+     ]
+    },
+    {
+     "tool": "get_cwa_rest_services_get_facility_info",
+     "values": [],
+     "url": "https://echodata.epa.gov/echo/cwa_rest_services.get_facility_info",
+     "type": "object",
+     "properties": [
+      "Results"
+     ]
+    },
+    {
+     "tool": "get_cwa_rest_services_metadata",
+     "values": [],
+     "url": "https://echodata.epa.gov/echo/cwa_rest_services.metadata",
+     "type": "object",
+     "properties": [
+      "Results"
+     ]
+    },
+    {
+     "tool": "get_rest_lookups_bp_tribes",
+     "values": [],
+     "url": "https://echodata.epa.gov/echo/rest_lookups.bp_tribes",
+     "type": "object",
+     "properties": [
+      "Results"
+     ]
+    },
+    {
+     "tool": "get_rest_lookups_cwa_parameters",
+     "values": [],
+     "url": "https://echodata.epa.gov/echo/rest_lookups.cwa_parameters",
+     "type": "object",
+     "properties": [
+      "Results"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "APIs/firebrowse.org/1.1.38/swagger.yaml",
+   "base_url": "http://firebrowse.org/api/v1",
+   "host": "firebrowse.org",
+   "calls": [
+    {
+     "tool": "all",
+     "values": [],
+     "url": "http://firebrowse.org/api/v1/Analyses/CopyNumber/Genes/All",
+     "type": null,
+     "properties": []
+    },
+    {
+     "tool": "amplified",
+     "values": [],
+     "url": "http://firebrowse.org/api/v1/Analyses/CopyNumber/Genes/Amplified",
+     "type": null,
+     "properties": []
+    },
+    {
+     "tool": "deleted",
+     "values": [],
+     "url": "http://firebrowse.org/api/v1/Analyses/CopyNumber/Genes/Deleted",
+     "type": null,
+     "properties": []
+    },
+    {
+     "tool": "focal",
+     "values": [],
+     "url": "http://firebrowse.org/api/v1/Analyses/CopyNumber/Genes/Focal",
+     "type": null,
+     "properties": []
+    },
+    {
+     "tool": "thresholded",
+     "values": [],
+     "url": "http://firebrowse.org/api/v1/Analyses/CopyNumber/Genes/Thresholded",
+     "type": null,
+     "properties": []
+    }
+   ]
+  },
+  {
+   "path": "APIs/freesound.org/2.0.0/swagger.yaml",
+   "base_url": "http://www.freesound.org/apiv2",
+   "host": "www.freesound.org",
+   "calls": [
+    {
+     "tool": "search_text",
+     "values": [],
+     "url": "http://www.freesound.org/apiv2/search/text",
+     "type": "array",
+     "properties": []
+    }
+   ]
+  },
+  {
+   "path": "APIs/groundhog-day.com/1.2.1/openapi.yaml",
+   "base_url": "https://virtserver.swaggerhub.com/pcraig3/groundhog-day-api/1.2.1",
+   "host": "virtserver.swaggerhub.com",
+   "calls": [
+    {
+     "tool": "root",
+     "values": [],
+     "url": "https://virtserver.swaggerhub.com/pcraig3/groundhog-day-api/1.2.1/api/v1",
+     "type": "object",
+     "properties": [
+      "_links",
+      "message"
+     ]
+    },
+    {
+     "tool": "groundhogs",
+     "values": [],
+     "url": "https://virtserver.swaggerhub.com/pcraig3/groundhog-day-api/1.2.1/api/v1/groundhogs",
+     "type": "object",
+     "properties": [
+      "groundhogs"
+     ]
+    },
+    {
+     "tool": "predictions",
+     "values": [],
+     "url": "https://virtserver.swaggerhub.com/pcraig3/groundhog-day-api/1.2.1/api/v1/predictions",
+     "type": "object",
+     "properties": [
+      "predictions"
+     ]
+    },
+    {
+     "tool": "spec",
+     "values": [],
+     "url": "https://virtserver.swaggerhub.com/pcraig3/groundhog-day-api/1.2.1/api/v1/spec",
+     "type": null,
+     "properties": []
+    }
+   ]
+  },
+  {
+   "path": "APIs/ideaconsult.net/nanoreg/4.0.0/openapi.yaml",
+   "base_url": "https://api.ideaconsult.net/nanoreg1",
+   "host": "api.ideaconsult.net",
+   "calls": [
+    {
+     "tool": "get_investigation_results",
+     "values": [
+      {
+       "name": "db",
+       "in": "path",
+       "value": "nanoreg1"
+      },
+      {
+       "name": "type",
+       "in": "query",
+       "value": "bystudytype"
+      },
+      {
+       "name": "search",
+       "in": "query",
+       "value": "PC_GRANULOMETRY_SECTION"
+      }
+     ],
+     "url": "https://api.ideaconsult.net/nanoreg1/enm/nanoreg1/investigation",
+     "type": "object",
+     "properties": [
+      "_childDocuments_",
+      "assay",
+      "document_uuid",
+      "effectendpoint",
+      "endpoint",
+      "endpointcategory",
+      "err",
+      "errQualifier",
+      "guidance",
+      "investigation",
+      "loQualifier",
+      "loValue",
+      "name",
+      "owner_name",
+      "publicname",
+      "reference",
+      "reference_owner",
+      "reference_year",
+      "resulttype",
+      "s_uuid",
+      "studyResultType",
+      "substanceType",
+      "textValue",
+      "topcategory",
+      "type_s",
+      "unit",
+      "upQualifier",
+      "upValue",
+      "updated"
+     ]
+    },
+    {
+     "tool": "search_by_identifier",
+     "values": [
+      {
+       "name": "db",
+       "in": "path",
+       "value": "nanoreg1"
+      },
+      {
+       "name": "term",
+       "in": "path",
+       "value": "search"
+      },
+      {
+       "name": "representation",
+       "in": "path",
+       "value": "all"
+      }
+     ],
+     "url": "https://api.ideaconsult.net/nanoreg1/enm/nanoreg1/query/compound/search/all",
+     "type": "object",
+     "properties": [
+      "dataEntry",
+      "feature",
+      "model_uri",
+      "query"
+     ]
+    },
+    {
+     "tool": "search_by_similarity",
+     "values": [
+      {
+       "name": "db",
+       "in": "path",
+       "value": "nanoreg1"
+      }
+     ],
+     "url": "https://api.ideaconsult.net/nanoreg1/enm/nanoreg1/query/similarity",
+     "type": "object",
+     "properties": [
+      "dataEntry",
+      "feature",
+      "model_uri",
+      "query"
+     ]
+    },
+    {
+     "tool": "search_by_smarts",
+     "values": [
+      {
+       "name": "db",
+       "in": "path",
+       "value": "nanoreg1"
+      }
+     ],
+     "url": "https://api.ideaconsult.net/nanoreg1/enm/nanoreg1/query/smarts",
+     "type": "object",
+     "properties": [
+      "dataEntry",
+      "feature",
+      "model_uri",
+      "query"
+     ]
+    },
+    {
+     "tool": "get_endpoint_summary",
+     "values": [
+      {
+       "name": "db",
+       "in": "path",
+       "value": "nanoreg1"
+      }
+     ],
+     "url": "https://api.ideaconsult.net/nanoreg1/enm/nanoreg1/query/study",
+     "type": "object",
+     "properties": [
+      "facet"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "APIs/naviplancentral.com/factfinder/v1/swagger.yaml",
+   "base_url": "https://demo.uat.naviplancentral.com/factfinder",
+   "host": "demo.uat.naviplancentral.com",
+   "calls": [
+    {
+     "tool": "account_types_get_by_country",
+     "values": [
+      {
+       "name": "country",
+       "in": "query",
+       "value": "UnitedStates"
+      }
+     ],
+     "url": "https://demo.uat.naviplancentral.com/factfinder/api/AccountTypes",
+     "type": "object",
+     "properties": [
+      "accountTypes"
+     ]
+    },
+    {
+     "tool": "critical_illness_insurance_policy_types_get_by_country",
+     "values": [
+      {
+       "name": "country",
+       "in": "query",
+       "value": "UnitedStates"
+      }
+     ],
+     "url": "https://demo.uat.naviplancentral.com/factfinder/api/CriticalIllnessInsurancePolicyTypes",
+     "type": "object",
+     "properties": [
+      "insurancePolicyTypes"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "APIs/nba.com/version/swagger.yaml",
+   "base_url": "https://stats.nba.com/stats",
+   "host": "stats.nba.com",
+   "calls": [
+    {
+     "tool": "get_boxscore",
+     "values": [],
+     "url": "https://stats.nba.com/stats/boxscore",
+     "type": null,
+     "properties": []
+    },
+    {
+     "tool": "get_boxscoreadvanced",
+     "values": [],
+     "url": "https://stats.nba.com/stats/boxscoreadvanced",
+     "type": null,
+     "properties": []
+    },
+    {
+     "tool": "get_boxscorefourfactors",
+     "values": [],
+     "url": "https://stats.nba.com/stats/boxscorefourfactors",
+     "type": null,
+     "properties": []
+    },
+    {
+     "tool": "get_boxscoremisc",
+     "values": [],
+     "url": "https://stats.nba.com/stats/boxscoremisc",
+     "type": null,
+     "properties": []
+    },
+    {
+     "tool": "get_boxscorescoring",
+     "values": [],
+     "url": "https://stats.nba.com/stats/boxscorescoring",
+     "type": null,
+     "properties": []
+    }
+   ]
+  },
+  {
+   "path": "APIs/osisoft.com/1.11.1.5383/swagger.yaml",
+   "base_url": "https://devdata.osisoft.com/piwebapi",
+   "host": "devdata.osisoft.com",
+   "calls": [
+    {
+     "tool": "home_get",
+     "values": [],
+     "url": "https://devdata.osisoft.com/piwebapi/",
+     "type": "object",
+     "properties": [
+      "Links",
+      "WebException"
+     ]
+    },
+    {
+     "tool": "analysis_get_analyses_query",
+     "values": [],
+     "url": "https://devdata.osisoft.com/piwebapi/analyses/search",
+     "type": "object",
+     "properties": [
+      "Items",
+      "Links"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "APIs/quarantine.country/1.0/swagger.yaml",
+   "base_url": "https://api.quarantine.country/api/v1",
+   "host": "api.quarantine.country",
+   "calls": [
+    {
+     "tool": "get_summary_latest",
+     "values": [],
+     "url": "https://api.quarantine.country/api/v1/summary/latest",
+     "type": "object",
+     "properties": [
+      "data",
+      "status",
+      "type"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "APIs/reloadly.com/1.0.0/openapi.yaml",
+   "base_url": "https://polls.apiblueprint.org",
+   "host": "polls.apiblueprint.org",
+   "calls": [
+    {
+     "tool": "list_all_questions",
+     "values": [],
+     "url": "https://polls.apiblueprint.org/questions",
+     "type": null,
+     "properties": []
+    }
+   ]
+  },
+  {
+   "path": "APIs/surrey.ca/trafficloops/0.1/swagger.yaml",
+   "base_url": "http://gis.surrey.ca:8080/fmedatastreaming/TrafficLoopCount",
+   "host": "gis.surrey.ca",
+   "calls": [
+    {
+     "tool": "get_trafficloopcounts_fmw",
+     "values": [],
+     "url": "http://gis.surrey.ca:8080/fmedatastreaming/TrafficLoopCount/TrafficLoopCounts.fmw",
+     "type": null,
+     "properties": []
+    },
+    {
+     "tool": "get_trafficloops_fmw",
+     "values": [],
+     "url": "http://gis.surrey.ca:8080/fmedatastreaming/TrafficLoopCount/TrafficLoops.fmw",
+     "type": null,
+     "properties": []
+    }
+   ]
+  },
+  {
+   "path": "APIs/swaggerhub.com/1.0.66/swagger.yaml",
+   "base_url": "https://api.swaggerhub.com",
+   "host": "api.swaggerhub.com",
+   "calls": [
+    {
+     "tool": "search_apis",
+     "values": [],
+     "url": "https://api.swaggerhub.com/apis",
+     "type": null,
+     "properties": []
+    }
+   ]
+  },
+  {
+   "path": "APIs/thenounproject.com/1.0.0/swagger.yaml",
+   "base_url": "http://api.thenounproject.com",
+   "host": "api.thenounproject.com",
+   "calls": [
+    {
+     "tool": "get_all_collections",
+     "values": [],
+     "url": "http://api.thenounproject.com/collections",
+     "type": null,
+     "properties": []
+    },
+    {
+     "tool": "get_recent_icons",
+     "values": [],
+     "url": "http://api.thenounproject.com/icons/recent_uploads",
+     "type": null,
+     "properties": []
+    }
+   ]
+  },
+  {
+   "path": "APIs/tokenmetrics.com/1.0.0/openapi.yaml",
+   "base_url": "https://api.tokenmetrics.com",
+   "host": "api.tokenmetrics.com",
+   "calls": [
+    {
+     "tool": "correlation",
+     "values": [],
+     "url": "https://api.tokenmetrics.com/v1/correlation",
+     "type": null,
+     "properties": []
+    },
+    {
+     "tool": "indices",
+     "values": [],
+     "url": "https://api.tokenmetrics.com/v1/indices",
+     "type": null,
+     "properties": []
+    },
+    {
+     "tool": "investor_grades",
+     "values": [],
+     "url": "https://api.tokenmetrics.com/v1/investor-grades",
+     "type": null,
+     "properties": []
+    },
+    {
+     "tool": "market_indicator",
+     "values": [],
+     "url": "https://api.tokenmetrics.com/v1/market-indicator",
+     "type": null,
+     "properties": []
+    },
+    {
+     "tool": "price",
+     "values": [],
+     "url": "https://api.tokenmetrics.com/v1/price",
+     "type": null,
+     "properties": []
+    }
+   ]
+  },
+  {
+   "path": "APIs/uebermaps.com/2.0/swagger.yaml",
+   "base_url": "https://uebermaps.com/api/v2",
+   "host": "uebermaps.com",
+   "calls": [
+    {
+     "tool": "get_collaborator_invitations",
+     "values": [],
+     "url": "https://uebermaps.com/api/v2/collaborator_invitations",
+     "type": "array",
+     "properties": []
+    },
+    {
+     "tool": "get_events",
+     "values": [],
+     "url": "https://uebermaps.com/api/v2/events",
+     "type": "array",
+     "properties": []
+    },
+    {
+     "tool": "get_maps",
+     "values": [],
+     "url": "https://uebermaps.com/api/v2/maps",
+     "type": "array",
+     "properties": []
+    },
+    {
+     "tool": "get_maps_search",
+     "values": [],
+     "url": "https://uebermaps.com/api/v2/maps/search",
+     "type": null,
+     "properties": [
+      "counts",
+      "created_at",
+      "description",
+      "id",
+      "map_settings",
+      "owner_id",
+      "picture_url",
+      "title",
+      "updated_at",
+      "visibility"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "APIs/velopayments.com/2.35.57/openapi.yaml",
+   "base_url": "https://api.sandbox.velopayments.com",
+   "host": "api.sandbox.velopayments.com",
+   "calls": [
+    {
+     "tool": "list_supported_countries_v1",
+     "values": [],
+     "url": "https://api.sandbox.velopayments.com/v1/supportedCountries",
+     "type": "object",
+     "properties": [
+      "countries"
+     ]
+    }
+   ]
+  }
+ ]
+}

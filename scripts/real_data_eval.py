@@ -22,6 +22,7 @@ import os
 import random
 import re
 import shlex
+import signal
 import subprocess
 import sys
 import tempfile
@@ -46,6 +47,7 @@ SEED = 20261230
 SPLITS = {"dev": 40, "final": 100}
 MAX_TOOLS = 12  # the CLI default
 MAX_CALLS = 5
+BUILD_TIMEOUT_S = 120  # a build that hangs is a failed build
 SAMPLE = ROOT / "benchmarks" / "real_data" / "sample.json"
 OUT = ROOT / "results" / "real_data"
 SERVERS = ROOT / "generated" / "real_data"  # git-ignored
@@ -169,8 +171,15 @@ async def _list(server: str) -> list[str]:
             return [t["name"] for t in await mcp_client.list_tools(session)]
 
 
+def _timed_out(*_: Any) -> None:
+    raise TimeoutError(f"no result after {BUILD_TIMEOUT_S} s")
+
+
 def _build(job: tuple[str, str, str]) -> dict[str, Any]:
     directory, split, rel = job
+    if hasattr(signal, "SIGALRM"):
+        signal.signal(signal.SIGALRM, _timed_out)
+        signal.alarm(BUILD_TIMEOUT_S)
     out = server_dir(split, rel)
     row: dict[str, Any] = {"path": rel, "ok": False}
     start = time.perf_counter()
@@ -191,6 +200,8 @@ def _build(job: tuple[str, str, str]) -> dict[str, Any]:
                 row.update(stage="start", error=f"listed {len(listed)} of {len(planned)} planned tools")
     except BaseException as exc:
         row.update(stage="read_spec" if not out.exists() else "start", error=root_error(exc))
+    if hasattr(signal, "SIGALRM"):
+        signal.alarm(0)
     row["seconds"] = round(time.perf_counter() - start, 1)
     return row
 

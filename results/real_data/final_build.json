@@ -1,0 +1,706 @@
+{
+ "mode": "offline heuristic designer (no LLM)",
+ "max_tools": 12,
+ "specs": [
+  {
+   "path": "APIs/6-dot-authentiqio.appspot.com/6/openapi.yaml",
+   "ok": true,
+   "base_url": "https://6-dot-authentiqio.appspot.com",
+   "tools": 12,
+   "seconds": 2.4
+  },
+  {
+   "path": "APIs/ably.io/platform/1.1.0/openapi.yaml",
+   "ok": true,
+   "base_url": "https://rest.ably.io",
+   "tools": 12,
+   "seconds": 2.5
+  },
+  {
+   "path": "APIs/adafruit.com/2.0.0/swagger.yaml",
+   "ok": true,
+   "base_url": "https://io.adafruit.com/api/v2",
+   "tools": 12,
+   "seconds": 2.5
+  },
+  {
+   "path": "APIs/airbyte.local/config/1.0.0/openapi.yaml",
+   "ok": true,
+   "base_url": "http://airbyte.local",
+   "tools": 12,
+   "seconds": 2.6
+  },
+  {
+   "path": "APIs/amentum.space/global-magnet/1.3.0/openapi.yaml",
+   "ok": true,
+   "base_url": "/wmm",
+   "tools": 1,
+   "seconds": 2.3
+  },
+  {
+   "path": "APIs/anchore.io/0.1.20/openapi.yaml",
+   "ok": true,
+   "base_url": "",
+   "tools": 12,
+   "seconds": 2.7
+  },
+  {
+   "path": "APIs/apimatic.io/1.0/openapi.yaml",
+   "ok": true,
+   "base_url": "https://apimatic.io/api/transform",
+   "tools": 1,
+   "seconds": 2.2
+  },
+  {
+   "path": "APIs/appveyor.com/1.0.0/swagger.yaml",
+   "ok": true,
+   "base_url": "https://ci.appveyor.com/api",
+   "tools": 12,
+   "seconds": 2.5
+  },
+  {
+   "path": "APIs/ato.gov.au/0.0.6/openapi.yaml",
+   "ok": true,
+   "base_url": "//api.abr.ato.gov.au",
+   "tools": 12,
+   "seconds": 2.4
+  },
+  {
+   "path": "APIs/avaza.com/v1/swagger.yaml",
+   "ok": true,
+   "base_url": "https://api.avaza.com",
+   "tools": 12,
+   "seconds": 2.6
+  },
+  {
+   "path": "APIs/azure.com/machinelearningservices-execution/2019-09-30/swagger.yaml",
+   "ok": true,
+   "base_url": "https://azure.local",
+   "tools": 4,
+   "seconds": 2.3
+  },
+  {
+   "path": "APIs/bandsintown.com/3.0.0/swagger.yaml",
+   "ok": true,
+   "base_url": "https://rest.bandsintown.com",
+   "tools": 2,
+   "seconds": 2.2
+  },
+  {
+   "path": "APIs/bbc.com/1.0.0/openapi.yaml",
+   "ok": true,
+   "base_url": "https://programmes.api.bbc.com",
+   "tools": 12,
+   "seconds": 2.6
+  },
+  {
+   "path": "APIs/bbci.co.uk/1.0/openapi.yaml",
+   "ok": true,
+   "base_url": "https://ibl.api.bbci.co.uk/ibl/v1",
+   "tools": 12,
+   "seconds": 2.4
+  },
+  {
+   "path": "APIs/beanstream.com/1.0.1/swagger.yaml",
+   "ok": true,
+   "base_url": "https://www.beanstream.com/api/v1",
+   "tools": 12,
+   "seconds": 2.4
+  },
+  {
+   "path": "APIs/bigdatacloud.net/1.0.0/openapi.yaml",
+   "ok": true,
+   "base_url": "https://api.bigdatacloud.net",
+   "tools": 2,
+   "seconds": 2.2
+  },
+  {
+   "path": "APIs/bikewise.org/v2/openapi.yaml",
+   "ok": true,
+   "base_url": "https://bikewise.org/api",
+   "tools": 4,
+   "seconds": 2.2
+  },
+  {
+   "path": "APIs/bkk.hu/1.0.1/openapi.yaml",
+   "ok": true,
+   "base_url": "https://futar.bkk.hu/api/query/v1/ws",
+   "tools": 12,
+   "seconds": 2.6
+  },
+  {
+   "path": "APIs/braze.com/1.0.0/openapi.yaml",
+   "ok": true,
+   "base_url": "https://rest.iad-01.braze.com",
+   "tools": 12,
+   "seconds": 2.4
+  },
+  {
+   "path": "APIs/britbox.co.uk/3.730.300-ref-1-39-0/openapi.yaml",
+   "ok": true,
+   "base_url": "/api",
+   "tools": 12,
+   "seconds": 2.8
+  },
+  {
+   "path": "APIs/bulksms.com/1.0.0/openapi.yaml",
+   "ok": true,
+   "base_url": "https://api.bulksms.com/v1",
+   "tools": 12,
+   "seconds": 2.5
+  },
+  {
+   "path": "APIs/chompthis.com/1.0.0-oas3/openapi.yaml",
+   "ok": true,
+   "base_url": "https://chompthis.com/api/v2",
+   "tools": 4,
+   "seconds": 2.2
+  },
+  {
+   "path": "APIs/citrixonline.com/scim/NA/swagger.yaml",
+   "ok": true,
+   "base_url": "https://api.citrixonline.com/identity/v1",
+   "tools": 12,
+   "seconds": 2.5
+  },
+  {
+   "path": "APIs/clever-cloud.com/1.0.0/openapi.yaml",
+   "ok": true,
+   "base_url": "https://api.clever-cloud.com/v2",
+   "tools": 12,
+   "seconds": 2.7
+  },
+  {
+   "path": "APIs/clicksend.com/1.0.0/openapi.yaml",
+   "ok": true,
+   "base_url": "https://rest.clicksend.com/v3",
+   "tools": 12,
+   "seconds": 3.0
+  },
+  {
+   "path": "APIs/climate.com/4.0.11/openapi.yaml",
+   "ok": true,
+   "base_url": "https://platform.climate.com",
+   "tools": 12,
+   "seconds": 2.4
+  },
+  {
+   "path": "APIs/cnab-online.herokuapp.com/1.0.0/swagger.yaml",
+   "ok": true,
+   "base_url": "https://cnab-online.herokuapp.com/v1",
+   "tools": 4,
+   "seconds": 2.3
+  },
+  {
+   "path": "APIs/codat.io/sync-for-expenses/prealpha/openapi.yaml",
+   "ok": true,
+   "base_url": "https://api.codat.io",
+   "tools": 12,
+   "seconds": 2.3
+  },
+  {
+   "path": "APIs/code-scan.com/1.0.0/swagger.yaml",
+   "ok": true,
+   "base_url": "https://app.code-scan.com/api",
+   "tools": 2,
+   "seconds": 2.2
+  },
+  {
+   "path": "APIs/cybertaxonomy.eu/1.0/swagger.yaml",
+   "ok": true,
+   "base_url": "http://cybertaxonomy.eu/eu-bon/utis/1.0",
+   "tools": 2,
+   "seconds": 2.2
+  },
+  {
+   "path": "APIs/cycat.org/0.9/swagger.yaml",
+   "ok": true,
+   "base_url": "",
+   "tools": 12,
+   "seconds": 2.5
+  },
+  {
+   "path": "APIs/dev.to/1.0.0/openapi.yaml",
+   "ok": true,
+   "base_url": "https://dev.to/api",
+   "tools": 12,
+   "seconds": 2.4
+  },
+  {
+   "path": "APIs/discourse.local/latest/openapi.yaml",
+   "ok": true,
+   "base_url": "http://discourse.local",
+   "tools": 12,
+   "seconds": 2.8
+  },
+  {
+   "path": "APIs/easypdfserver.com/1/openapi.yaml",
+   "ok": true,
+   "base_url": "https://api.easypdfserver.com",
+   "tools": 1,
+   "seconds": 2.1
+  },
+  {
+   "path": "APIs/epa.gov/cwa/2019.10.15/swagger.yaml",
+   "ok": true,
+   "base_url": "https://echodata.epa.gov/echo",
+   "tools": 12,
+   "seconds": 2.9
+  },
+  {
+   "path": "APIs/files.com/0.0.1/openapi.yaml",
+   "ok": true,
+   "base_url": "//app.files.com/api/rest/v1",
+   "tools": 12,
+   "seconds": 3.5
+  },
+  {
+   "path": "APIs/firebrowse.org/1.1.38/swagger.yaml",
+   "ok": true,
+   "base_url": "http://firebrowse.org/api/v1",
+   "tools": 12,
+   "seconds": 2.5
+  },
+  {
+   "path": "APIs/freesound.org/2.0.0/swagger.yaml",
+   "ok": true,
+   "base_url": "http://www.freesound.org/apiv2",
+   "tools": 2,
+   "seconds": 2.3
+  },
+  {
+   "path": "APIs/geodesystems.com/1.0.0/openapi.yaml",
+   "ok": true,
+   "base_url": "https://geodesystems.com:443",
+   "tools": 12,
+   "seconds": 4.3
+  },
+  {
+   "path": "APIs/getpostman.com/1.20.0/openapi.yaml",
+   "ok": true,
+   "base_url": "https://api.getpostman.com",
+   "tools": 12,
+   "seconds": 3.2
+  },
+  {
+   "path": "APIs/gisgraphy.com/4.0.0/swagger.yaml",
+   "ok": true,
+   "base_url": "https://free.gisgraphy.com",
+   "tools": 6,
+   "seconds": 2.7
+  },
+  {
+   "path": "APIs/globalwinescore.com/8234aab51481d37a30757d925b7f4221a659427e/openapi.yaml",
+   "ok": true,
+   "base_url": "https://api.globalwinescore.com",
+   "tools": 2,
+   "seconds": 2.5
+  },
+  {
+   "path": "APIs/goog.io/0.1.0/openapi.yaml",
+   "ok": true,
+   "base_url": "https://api.goog.io",
+   "tools": 6,
+   "seconds": 3.0
+  },
+  {
+   "path": "APIs/greip.io/1.0.0/openapi.yaml",
+   "ok": true,
+   "base_url": "https://gregeoip.com",
+   "tools": 9,
+   "seconds": 2.8
+  },
+  {
+   "path": "APIs/groundhog-day.com/1.2.1/openapi.yaml",
+   "ok": true,
+   "base_url": "https://virtserver.swaggerhub.com/pcraig3/groundhog-day-api/1.2.1",
+   "tools": 5,
+   "seconds": 2.8
+  },
+  {
+   "path": "APIs/gsa.gov/0.1/swagger.yaml",
+   "ok": true,
+   "base_url": "https://discovery.gsa.gov",
+   "tools": 5,
+   "seconds": 2.7
+  },
+  {
+   "path": "APIs/haloapi.com/profile/1.0/swagger.yaml",
+   "ok": true,
+   "base_url": "https://www.haloapi.com/profile",
+   "tools": 3,
+   "seconds": 2.3
+  },
+  {
+   "path": "APIs/hillbillysoftware.com/shinobi/v1/swagger.yaml",
+   "ok": true,
+   "base_url": "https://api.hillbillysoftware.com",
+   "tools": 12,
+   "seconds": 2.5
+  },
+  {
+   "path": "APIs/ideaconsult.net/nanoreg/4.0.0/openapi.yaml",
+   "ok": true,
+   "base_url": "https://api.ideaconsult.net/nanoreg1",
+   "tools": 12,
+   "seconds": 2.4
+  },
+  {
+   "path": "APIs/ijenko.net/3.0.0/swagger.yaml",
+   "ok": true,
+   "base_url": "https://ioe2api.ijenko.net",
+   "tools": 12,
+   "seconds": 2.4
+  },
+  {
+   "path": "APIs/isendpro.com/1.1.1/openapi.yaml",
+   "ok": true,
+   "base_url": "https://apirest.isendpro.com/cgi-bin",
+   "tools": 12,
+   "seconds": 2.4
+  },
+  {
+   "path": "APIs/jira.local/1.0.0/swagger.yaml",
+   "ok": true,
+   "base_url": "http://jira.local:8080/jira/rest",
+   "tools": 12,
+   "seconds": 2.5
+  },
+  {
+   "path": "APIs/jokes.one/1.1/swagger.yaml",
+   "ok": true,
+   "base_url": "https://api.jokes.one",
+   "tools": 12,
+   "seconds": 2.4
+  },
+  {
+   "path": "APIs/mandrillapp.com/1.0/swagger.yaml",
+   "ok": true,
+   "base_url": "https://mandrillapp.com/api/1.0",
+   "tools": 12,
+   "seconds": 2.4
+  },
+  {
+   "path": "APIs/mon-voyage-pas-cher.com/0.0.1/swagger.yaml",
+   "ok": true,
+   "base_url": "https://api.mon-voyage-pas-cher.com",
+   "tools": 11,
+   "seconds": 2.4
+  },
+  {
+   "path": "APIs/naviplancentral.com/factfinder/v1/swagger.yaml",
+   "ok": true,
+   "base_url": "https://demo.uat.naviplancentral.com/factfinder",
+   "tools": 12,
+   "seconds": 2.6
+  },
+  {
+   "path": "APIs/nba.com/version/swagger.yaml",
+   "ok": true,
+   "base_url": "https://stats.nba.com/stats",
+   "tools": 12,
+   "seconds": 2.5
+  },
+  {
+   "path": "APIs/netlify.com/2.16.0/swagger.yaml",
+   "ok": true,
+   "base_url": "https://api.netlify.com/api/v1",
+   "tools": 12,
+   "seconds": 2.4
+  },
+  {
+   "path": "APIs/nrel.gov/building-case-studies/1.0/swagger.yaml",
+   "ok": true,
+   "base_url": "/api/building-case-studies",
+   "tools": 2,
+   "seconds": 2.2
+  },
+  {
+   "path": "APIs/openapi.space/1.0.0/swagger.yaml",
+   "ok": true,
+   "base_url": "https://openapi.space/api/v1",
+   "tools": 12,
+   "seconds": 2.3
+  },
+  {
+   "path": "APIs/opencagedata.com/1/swagger.yaml",
+   "ok": true,
+   "base_url": "https://api.opencagedata.com/geocode",
+   "tools": 1,
+   "seconds": 2.2
+  },
+  {
+   "path": "APIs/orbit.love/v1/openapi.yaml",
+   "ok": true,
+   "base_url": "https://app.orbit.love/api/v1",
+   "tools": 12,
+   "seconds": 2.5
+  },
+  {
+   "path": "APIs/osisoft.com/1.11.1.5383/swagger.yaml",
+   "ok": true,
+   "base_url": "https://devdata.osisoft.com/piwebapi",
+   "tools": 12,
+   "seconds": 3.2
+  },
+  {
+   "path": "APIs/owler.com/1.0.0/swagger.yaml",
+   "ok": true,
+   "base_url": "https://api.owler.com",
+   "tools": 12,
+   "seconds": 2.4
+  },
+  {
+   "path": "APIs/paccurate.io/0.1.1/swagger.yaml",
+   "ok": true,
+   "base_url": "",
+   "tools": 1,
+   "seconds": 2.3
+  },
+  {
+   "path": "APIs/pandascore.co/2.23.1/openapi.yaml",
+   "ok": true,
+   "base_url": "https://api.pandascore.co",
+   "tools": 12,
+   "seconds": 3.4
+  },
+  {
+   "path": "APIs/powerdns.local/0.0.13/swagger.yaml",
+   "ok": true,
+   "base_url": "/api/v1",
+   "tools": 12,
+   "seconds": 2.3
+  },
+  {
+   "path": "APIs/quarantine.country/1.0/swagger.yaml",
+   "ok": true,
+   "base_url": "https://api.quarantine.country/api/v1",
+   "tools": 6,
+   "seconds": 2.2
+  },
+  {
+   "path": "APIs/rapidapi.com/1.0.0/openapi.yaml",
+   "ok": true,
+   "base_url": "https://moon-phase.p.rapidapi.com",
+   "tools": 5,
+   "seconds": 2.2
+  },
+  {
+   "path": "APIs/reloadly.com/1.0.0/openapi.yaml",
+   "ok": true,
+   "base_url": "https://polls.apiblueprint.org",
+   "tools": 2,
+   "seconds": 2.2
+  },
+  {
+   "path": "APIs/reversepp.com/1.0/swagger.yaml",
+   "ok": true,
+   "base_url": "",
+   "tools": 8,
+   "seconds": 2.2
+  },
+  {
+   "path": "APIs/ritc.io/1.0.0/swagger.yaml",
+   "ok": true,
+   "base_url": "https://api.ritc.io",
+   "tools": 12,
+   "seconds": 2.3
+  },
+  {
+   "path": "APIs/rottentomatoes.com/1.0/swagger.yaml",
+   "ok": true,
+   "base_url": "http://api.rottentomatoes.com/api/public/v1.0",
+   "tools": 12,
+   "seconds": 2.4
+  },
+  {
+   "path": "APIs/rubrikinc.github.io/v1/openapi.yaml",
+   "ok": true,
+   "base_url": "/api/v1",
+   "tools": 12,
+   "seconds": 3.6
+  },
+  {
+   "path": "APIs/runscope.com/1.0.0/swagger.yaml",
+   "ok": true,
+   "base_url": "https://api.runscope.com",
+   "tools": 12,
+   "seconds": 2.3
+  },
+  {
+   "path": "APIs/salesforce.local/einstein/2.0.1/openapi.yaml",
+   "ok": true,
+   "base_url": "http://salesforce.local",
+   "tools": 12,
+   "seconds": 2.4
+  },
+  {
+   "path": "APIs/simplyrets.com/1.0.0/swagger.yaml",
+   "ok": true,
+   "base_url": "https://api.simplyrets.com",
+   "tools": 4,
+   "seconds": 2.3
+  },
+  {
+   "path": "APIs/spinitron.com/1.0.0/openapi.yaml",
+   "ok": true,
+   "base_url": "https://spinitron.com/api",
+   "tools": 9,
+   "seconds": 2.3
+  },
+  {
+   "path": "APIs/spoonacular.com/1.1/openapi.yaml",
+   "ok": true,
+   "base_url": "https://api.spoonacular.com",
+   "tools": 12,
+   "seconds": 3.1
+  },
+  {
+   "path": "APIs/staging-ecotaco.com/1.0.0/openapi.yaml",
+   "ok": true,
+   "base_url": "http://api.staging-ecotaco.com",
+   "tools": 12,
+   "seconds": 2.3
+  },
+  {
+   "path": "APIs/storecove.com/2.0.1/openapi.yaml",
+   "ok": true,
+   "base_url": "https://api.storecove.com/api/v2",
+   "tools": 12,
+   "seconds": 2.6
+  },
+  {
+   "path": "APIs/surrey.ca/trafficloops/0.1/swagger.yaml",
+   "ok": true,
+   "base_url": "http://gis.surrey.ca:8080/fmedatastreaming/TrafficLoopCount",
+   "tools": 2,
+   "seconds": 2.2
+  },
+  {
+   "path": "APIs/swaggerhub.com/1.0.66/swagger.yaml",
+   "ok": true,
+   "base_url": "https://api.swaggerhub.com",
+   "tools": 12,
+   "seconds": 2.5
+  },
+  {
+   "path": "APIs/taxamo.com/1/swagger.yaml",
+   "ok": true,
+   "base_url": "https://api.taxamo.com",
+   "tools": 12,
+   "seconds": 2.4
+  },
+  {
+   "path": "APIs/thenounproject.com/1.0.0/swagger.yaml",
+   "ok": true,
+   "base_url": "http://api.thenounproject.com",
+   "tools": 12,
+   "seconds": 2.3
+  },
+  {
+   "path": "APIs/tokenmetrics.com/1.0.0/openapi.yaml",
+   "ok": true,
+   "base_url": "https://api.tokenmetrics.com",
+   "tools": 12,
+   "seconds": 2.4
+  },
+  {
+   "path": "APIs/tradematic.com/1.0.2/swagger.yaml",
+   "ok": true,
+   "base_url": "https://api.tradematic.com",
+   "tools": 12,
+   "seconds": 2.4
+  },
+  {
+   "path": "APIs/tsapi.net/v1/openapi.yaml",
+   "ok": true,
+   "base_url": "",
+   "tools": 3,
+   "seconds": 2.2
+  },
+  {
+   "path": "APIs/tyk.com/1.9/swagger.yaml",
+   "ok": true,
+   "base_url": "https://tyk.local",
+   "tools": 12,
+   "seconds": 2.3
+  },
+  {
+   "path": "APIs/uebermaps.com/2.0/swagger.yaml",
+   "ok": true,
+   "base_url": "https://uebermaps.com/api/v2",
+   "tools": 12,
+   "seconds": 2.3
+  },
+  {
+   "path": "APIs/va.gov/benefits/1.0.0/openapi.yaml",
+   "ok": true,
+   "base_url": "https://sandbox-api.va.gov/services/vba_documents/v1",
+   "tools": 6,
+   "seconds": 2.2
+  },
+  {
+   "path": "APIs/velopayments.com/2.35.57/openapi.yaml",
+   "ok": true,
+   "base_url": "https://api.sandbox.velopayments.com",
+   "tools": 12,
+   "seconds": 3.0
+  },
+  {
+   "path": "APIs/visiblethread.com/1.0/swagger.yaml",
+   "ok": true,
+   "base_url": "https://api.visiblethread.com/api/v1",
+   "tools": 12,
+   "seconds": 2.4
+  },
+  {
+   "path": "APIs/visualcrossing.com/weather/4.6/openapi.yaml",
+   "ok": false,
+   "stage": "read_spec",
+   "error": "TimeoutError: no result after 120 s",
+   "seconds": 120.0
+  },
+  {
+   "path": "APIs/walletobjects.googleapis.com/pay-passes/v1/openapi.yaml",
+   "ok": true,
+   "base_url": "https://walletobjects.googleapis.com",
+   "tools": 12,
+   "seconds": 2.7
+  },
+  {
+   "path": "APIs/windows.net/batch-BatchService/2018-08-01.7.0/swagger.yaml",
+   "ok": true,
+   "base_url": "https://batch.core.windows.net",
+   "tools": 12,
+   "seconds": 3.0
+  },
+  {
+   "path": "APIs/wmata.com/rail-station/1.0/swagger.yaml",
+   "ok": true,
+   "base_url": "https://api.wmata.com/Rail.svc",
+   "tools": 12,
+   "seconds": 2.4
+  },
+  {
+   "path": "APIs/zapier.com/nla/1.0.0/openapi.yaml",
+   "ok": true,
+   "base_url": "https://nla.zapier.com",
+   "tools": 5,
+   "seconds": 2.1
+  },
+  {
+   "path": "APIs/zoomconnect.com/1/swagger.yaml",
+   "ok": true,
+   "base_url": "https://www.zoomconnect.com/app",
+   "tools": 12,
+   "seconds": 2.3
+  },
+  {
+   "path": "APIs/zuora.com/2021-08-20/openapi.yaml",
+   "ok": true,
+   "base_url": "https://rest.zuora.com",
+   "tools": 12,
+   "seconds": 7.2
+  }
+ ]
+}

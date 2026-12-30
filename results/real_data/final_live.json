@@ -1,0 +1,1138 @@
+{
+ "run_at": "2026-12-30T19:11:51Z",
+ "apis": [
+  {
+   "path": "APIs/ably.io/platform/1.1.0/openapi.yaml",
+   "host": "rest.ably.io",
+   "dead": false,
+   "calls": [
+    {
+     "tool": "get_time",
+     "args": {},
+     "missing_args": [],
+     "ok": true,
+     "shape_ok": true,
+     "requests": [
+      {
+       "url": "https://rest.ably.io/time",
+       "status": 200,
+       "content_type": "application/json",
+       "location": "",
+       "body_start": "[\n\t1798657754174\n]\n"
+      }
+     ],
+     "seconds": 0.4,
+     "answer": "1798657754174",
+     "cause": "pass"
+    }
+   ]
+  },
+  {
+   "path": "APIs/bbci.co.uk/1.0/openapi.yaml",
+   "host": "ibl.api.bbci.co.uk",
+   "dead": false,
+   "calls": [
+    {
+     "tool": "get_categories",
+     "args": {
+      "lang": "en"
+     },
+     "missing_args": [],
+     "ok": true,
+     "shape_ok": true,
+     "requests": [
+      {
+       "url": "https://ibl.api.bbci.co.uk/ibl/v1/categories?lang=en",
+       "status": 200,
+       "content_type": "application/json; charset=utf-8",
+       "location": "",
+       "body_start": "{\"version\":\"1.0\",\"schema\":\"/ibl/v1/schema/ibl.json\",\"categories\":[{\"id\":\"drama-and-soaps\",\"title\":\"Drama & Soaps\",\"type\":\"category\",\"kind\":\"genre\"},{\"id\":\"films\",\"title\":\"Films\",\"type\":\"category\",\"kind\":\"genre\"},{\"id\":\"comedy\",\"title\":\"Comedy\",\"type\":\"category\",\"kind\":\"genre\"},{\"id\":\"documentaries\","
+      }
+     ],
+     "seconds": 0.6,
+     "answer": "{\"version\":\"1.0\",\"schema\":\"/ibl/v1/schema/ibl.json\",\"categories\":[{\"id\":\"drama-and-soaps\",\"title\":\"Drama & Soaps\",\"type\":\"category\",\"kind\":\"genre\"},{\"id\":\"films\",\"title\":\"Films\",\"type\":\"category\",\"kind\":\"genre\"},{\"id\":\"comedy\",\"title\":\"Comedy\",\"type\":\"category\",\"kind\":\"genre\"},{\"id\":\"documentaries\",",
+     "cause": "pass"
+    },
+    {
+     "tool": "get_channels",
+     "args": {
+      "lang": "en"
+     },
+     "missing_args": [],
+     "ok": true,
+     "shape_ok": true,
+     "requests": [
+      {
+       "url": "https://ibl.api.bbci.co.uk/ibl/v1/channels?lang=en",
+       "status": 200,
+       "content_type": "application/json; charset=utf-8",
+       "location": "",
+       "body_start": "{\"version\":\"1.0\",\"schema\":\"/ibl/v1/schema/ibl.json\",\"channels\":[{\"id\":\"bbc_one_london\",\"type\":\"channel\",\"title\":\"BBC One\",\"has_schedule\":true,\"master_brand_id\":\"bbc_one\",\"master_brand_title\":\"BBC One\"},{\"id\":\"bbc_two_england\",\"type\":\"channel\",\"title\":\"BBC Two\",\"has_schedule\":true,\"master_brand_id\":\""
+      }
+     ],
+     "seconds": 1.1,
+     "answer": "{\"version\":\"1.0\",\"schema\":\"/ibl/v1/schema/ibl.json\",\"channels\":[{\"id\":\"bbc_one_london\",\"type\":\"channel\",\"title\":\"BBC One\",\"has_schedule\":true,\"master_brand_id\":\"bbc_one\",\"master_brand_title\":\"BBC One\"},{\"id\":\"bbc_two_england\",\"type\":\"channel\",\"title\":\"BBC Two\",\"has_schedule\":true,\"master_brand_id\":\"",
+     "cause": "pass"
+    }
+   ]
+  },
+  {
+   "path": "APIs/bikewise.org/v2/openapi.yaml",
+   "host": "bikewise.org",
+   "dead": true,
+   "calls": [
+    {
+     "tool": "get_version_incidents_format",
+     "args": {},
+     "missing_args": [],
+     "ok": false,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://bikewise.org/api/v2/incidents",
+       "status": 522,
+       "content_type": "text/html; charset=UTF-8",
+       "location": "",
+       "body_start": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if gt IE 8]><!--> <html class=\"no-js\" lang=\"en-US\"> <!"
+      }
+     ],
+     "seconds": 19.8,
+     "answer": "{\"error\":\"HTTP 522\",\"body\":\"<!DOCTYPE html>\\n<!--[if lt IE 7]> <html class=\\\"no-js ie6 oldie\\\" lang=\\\"en-US\\\"> <![endif]-->\\n<!--[if IE 7]>    <html class=\\\"no-js ie7 oldie\\\" lang=\\\"en-US\\\"> <![endif]-->\\n<!--[if IE 8]>    <html class=\\\"no-js ie8 oldie\\\" lang=\\\"en-US\\\"> <![endif]-->\\n<!--[if gt IE 8",
+     "cause": "dead: HTTP 5xx"
+    },
+    {
+     "tool": "get_version_locations_format",
+     "args": {},
+     "missing_args": [],
+     "ok": false,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://bikewise.org/api/v2/locations",
+       "status": 522,
+       "content_type": "text/html; charset=UTF-8",
+       "location": "",
+       "body_start": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if gt IE 8]><!--> <html class=\"no-js\" lang=\"en-US\"> <!"
+      }
+     ],
+     "seconds": 19.9,
+     "answer": "{\"error\":\"HTTP 522\",\"body\":\"<!DOCTYPE html>\\n<!--[if lt IE 7]> <html class=\\\"no-js ie6 oldie\\\" lang=\\\"en-US\\\"> <![endif]-->\\n<!--[if IE 7]>    <html class=\\\"no-js ie7 oldie\\\" lang=\\\"en-US\\\"> <![endif]-->\\n<!--[if IE 8]>    <html class=\\\"no-js ie8 oldie\\\" lang=\\\"en-US\\\"> <![endif]-->\\n<!--[if gt IE 8",
+     "cause": "dead: HTTP 5xx"
+    },
+    {
+     "tool": "get_version_locations_markers_format",
+     "args": {},
+     "missing_args": [],
+     "ok": false,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://bikewise.org/api/v2/locations/markers",
+       "status": 522,
+       "content_type": "text/html; charset=UTF-8",
+       "location": "",
+       "body_start": "<!DOCTYPE html>\n<!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 7]>    <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if IE 8]>    <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]-->\n<!--[if gt IE 8]><!--> <html class=\"no-js\" lang=\"en-US\"> <!"
+      }
+     ],
+     "seconds": 20.0,
+     "answer": "{\"error\":\"HTTP 522\",\"body\":\"<!DOCTYPE html>\\n<!--[if lt IE 7]> <html class=\\\"no-js ie6 oldie\\\" lang=\\\"en-US\\\"> <![endif]-->\\n<!--[if IE 7]>    <html class=\\\"no-js ie7 oldie\\\" lang=\\\"en-US\\\"> <![endif]-->\\n<!--[if IE 8]>    <html class=\\\"no-js ie8 oldie\\\" lang=\\\"en-US\\\"> <![endif]-->\\n<!--[if gt IE 8",
+     "cause": "dead: HTTP 5xx"
+    }
+   ]
+  },
+  {
+   "path": "APIs/clever-cloud.com/1.0.0/openapi.yaml",
+   "host": "api.clever-cloud.com",
+   "dead": false,
+   "calls": [
+    {
+     "tool": "get_openapi",
+     "args": {},
+     "missing_args": [],
+     "ok": false,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://api.clever-cloud.com/v2//openapi",
+       "status": 404,
+       "content_type": "application/json",
+       "location": "",
+       "body_start": "{\"code\":\"clever.core.not-found\",\"context\":{\"kind\":\"path\",\"name\":\"/v2//openapi\"},\"error\":\"No operation is served at this path: /openapi.json lists the API's operations.\",\"requestId\":\"03aba86e68e5508b7c3567ab1fdabef7-cc0e53f160de4cf2\"}"
+      }
+     ],
+     "seconds": 1.0,
+     "answer": "{\"error\":\"HTTP 404\",\"body\":\"{\\\"code\\\":\\\"clever.core.not-found\\\",\\\"context\\\":{\\\"kind\\\":\\\"path\\\",\\\"name\\\":\\\"/v2//openapi\\\"},\\\"error\\\":\\\"No operation is served at this path: /openapi.json lists the API's operations.\\\",\\\"requestId\\\":\\\"03aba86e68e5508b7c3567ab1fdabef7-cc0e53f160de4cf2\\\"}\"}",
+     "cause": "api: not found (404/410)"
+    },
+    {
+     "tool": "get_github",
+     "args": {},
+     "missing_args": [],
+     "ok": false,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://api.clever-cloud.com/v2/github",
+       "status": 401,
+       "content_type": "application/json",
+       "location": "",
+       "body_start": "{\"id\":2001,\"message\":\"Authentication required\",\"type\":\"error\"}"
+      }
+     ],
+     "seconds": 1.0,
+     "answer": "{\"error\":\"HTTP 401\",\"body\":\"{\\\"id\\\":2001,\\\"message\\\":\\\"Authentication required\\\",\\\"type\\\":\\\"error\\\"}\"}",
+     "cause": "api: refuses without a key (401/403)"
+    },
+    {
+     "tool": "get_github_applications",
+     "args": {},
+     "missing_args": [],
+     "ok": false,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://api.clever-cloud.com/v2/github/applications",
+       "status": 401,
+       "content_type": "application/json",
+       "location": "",
+       "body_start": "{\"id\":2001,\"message\":\"Authentication required\",\"type\":\"error\"}"
+      }
+     ],
+     "seconds": 1.4,
+     "answer": "{\"error\":\"HTTP 401\",\"body\":\"{\\\"id\\\":2001,\\\"message\\\":\\\"Authentication required\\\",\\\"type\\\":\\\"error\\\"}\"}",
+     "cause": "api: refuses without a key (401/403)"
+    },
+    {
+     "tool": "get_github_callback",
+     "args": {},
+     "missing_args": [],
+     "ok": false,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://api.clever-cloud.com/v2/github/callback",
+       "status": 500,
+       "content_type": "",
+       "location": ""
+      }
+     ],
+     "seconds": 0.8,
+     "answer": "{\"error\":\"HTTP 500\",\"body\":\"\"}",
+     "cause": "dead: HTTP 5xx"
+    },
+    {
+     "tool": "get_github_emails",
+     "args": {},
+     "missing_args": [],
+     "ok": false,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://api.clever-cloud.com/v2/github/emails",
+       "status": 401,
+       "content_type": "application/json",
+       "location": "",
+       "body_start": "{\"id\":2001,\"message\":\"Authentication required\",\"type\":\"error\"}"
+      }
+     ],
+     "seconds": 1.1,
+     "answer": "{\"error\":\"HTTP 401\",\"body\":\"{\\\"id\\\":2001,\\\"message\\\":\\\"Authentication required\\\",\\\"type\\\":\\\"error\\\"}\"}",
+     "cause": "api: refuses without a key (401/403)"
+    }
+   ]
+  },
+  {
+   "path": "APIs/dev.to/1.0.0/openapi.yaml",
+   "host": "dev.to",
+   "dead": true,
+   "calls": [
+    {
+     "tool": "get_articles",
+     "args": {},
+     "missing_args": [],
+     "ok": false,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://dev.to/api/api/articles",
+       "status": 404,
+       "content_type": "text/html; charset=UTF-8",
+       "location": "",
+       "body_start": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>404: Page Not Found</title>\n    <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n    <style>\n      :root {\n        color-scheme: light;\n        --ink: #0f172a;\n        --ink-soft: #334155;\n        --ac"
+      }
+     ],
+     "seconds": 0.4,
+     "answer": "{\"error\":\"HTTP 404\",\"body\":\"<!DOCTYPE html>\\n<html lang=\\\"en\\\">\\n  <head>\\n    <meta charset=\\\"utf-8\\\">\\n    <title>404: Page Not Found</title>\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width,initial-scale=1\\\">\\n    <style>\\n      :root {\\n        color-scheme: light;\\n        --ink: #0f17",
+     "cause": "api: not found (404/410)"
+    },
+    {
+     "tool": "get_latest_articles",
+     "args": {},
+     "missing_args": [],
+     "ok": false,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://dev.to/api/api/articles/latest",
+       "status": 404,
+       "content_type": "text/html; charset=UTF-8",
+       "location": "",
+       "body_start": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>404: Page Not Found</title>\n    <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n    <style>\n      :root {\n        color-scheme: light;\n        --ink: #0f172a;\n        --ink-soft: #334155;\n        --ac"
+      }
+     ],
+     "seconds": 1.1,
+     "answer": "{\"error\":\"HTTP 404\",\"body\":\"<!DOCTYPE html>\\n<html lang=\\\"en\\\">\\n  <head>\\n    <meta charset=\\\"utf-8\\\">\\n    <title>404: Page Not Found</title>\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width,initial-scale=1\\\">\\n    <style>\\n      :root {\\n        color-scheme: light;\\n        --ink: #0f17",
+     "cause": "api: not found (404/410)"
+    },
+    {
+     "tool": "get_comments_by_article_id",
+     "args": {},
+     "missing_args": [],
+     "ok": false,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://dev.to/api/api/comments",
+       "status": 404,
+       "content_type": "text/html; charset=UTF-8",
+       "location": "",
+       "body_start": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>404: Page Not Found</title>\n    <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n    <style>\n      :root {\n        color-scheme: light;\n        --ink: #0f172a;\n        --ink-soft: #334155;\n        --ac"
+      }
+     ],
+     "seconds": 1.2,
+     "answer": "{\"error\":\"HTTP 404\",\"body\":\"<!DOCTYPE html>\\n<html lang=\\\"en\\\">\\n  <head>\\n    <meta charset=\\\"utf-8\\\">\\n    <title>404: Page Not Found</title>\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width,initial-scale=1\\\">\\n    <style>\\n      :root {\\n        color-scheme: light;\\n        --ink: #0f17",
+     "cause": "api: not found (404/410)"
+    },
+    {
+     "tool": "get_comment_by_id",
+     "args": {
+      "id": 321
+     },
+     "missing_args": [],
+     "ok": false,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://dev.to/api/api/comments/321",
+       "status": 404,
+       "content_type": "text/html; charset=UTF-8",
+       "location": "",
+       "body_start": "<!DOCTYPE html>\n<html lang=\"en\">\n  <head>\n    <meta charset=\"utf-8\">\n    <title>404: Page Not Found</title>\n    <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n    <style>\n      :root {\n        color-scheme: light;\n        --ink: #0f172a;\n        --ink-soft: #334155;\n        --ac"
+      }
+     ],
+     "seconds": 1.0,
+     "answer": "{\"error\":\"HTTP 404\",\"body\":\"<!DOCTYPE html>\\n<html lang=\\\"en\\\">\\n  <head>\\n    <meta charset=\\\"utf-8\\\">\\n    <title>404: Page Not Found</title>\\n    <meta name=\\\"viewport\\\" content=\\\"width=device-width,initial-scale=1\\\">\\n    <style>\\n      :root {\\n        color-scheme: light;\\n        --ink: #0f17",
+     "cause": "api: not found (404/410)"
+    }
+   ]
+  },
+  {
+   "path": "APIs/epa.gov/cwa/2019.10.15/swagger.yaml",
+   "host": "echodata.epa.gov",
+   "dead": false,
+   "calls": [
+    {
+     "tool": "get_cwa_rest_services_get_facilities",
+     "args": {},
+     "missing_args": [],
+     "ok": true,
+     "shape_ok": true,
+     "requests": [
+      {
+       "url": "https://echodata.epa.gov/echo/cwa_rest_services.get_facilities",
+       "status": 200,
+       "content_type": "application/json",
+       "location": "",
+       "body_start": "{\n\"Results\":{\n\"Error\":{\n\"ErrorMessage\":\"Rows Returned would be 1268521. Queryset Limit would be exceeded - please make search parameters more selective.\"\n}\n}\n}\n"
+      }
+     ],
+     "seconds": 4.3,
+     "answer": "{\"Results\":{\"Error\":{\"ErrorMessage\":\"Rows Returned would be 1268521. Queryset Limit would be exceeded - please make search parameters more selective.\"}}}",
+     "cause": "pass"
+    },
+    {
+     "tool": "get_cwa_rest_services_get_facility_info",
+     "args": {},
+     "missing_args": [],
+     "ok": true,
+     "shape_ok": true,
+     "requests": [
+      {
+       "url": "https://echodata.epa.gov/echo/cwa_rest_services.get_facility_info",
+       "status": 200,
+       "content_type": "application/json",
+       "location": "",
+       "body_start": "{\n\"Results\":{\n\"Message\":\"Success\",\n\"QueryID\":\"588\",\n\"QueryRows\":\"1268521\",\n\"IndianCountryRows\":\"7897\",\n\"SVRows\":\"17897\",\n\"CVRows\":\"44319\",\n\"V3Rows\":\"85015\",\n\"FEARows\":\"13108\",\n\"InfFEARows\":\"42843\",\n\"INSPRows\":\"138377\",\n\"BioCVRows\":\"29\",\n\"BioV3Rows\":\"207\",\n\"VioLast4QRows\":\"63798\",\n\"TotalPenalties\":\"$"
+      }
+     ],
+     "seconds": 29.8,
+     "answer": "{\"truncated\":true,\"preview\":\"{\\\"Results\\\": {\\\"Message\\\": \\\"Success\\\", \\\"QueryID\\\": \\\"588\\\", \\\"QueryRows\\\": \\\"1268521\\\", \\\"IndianCountryRows\\\": \\\"7897\\\", \\\"SVRows\\\": \\\"17897\\\", \\\"CVRows\\\": \\\"44319\\\", \\\"V3Rows\\\": \\\"85015\\\", \\\"FEARows\\\": \\\"13108\\\", \\\"InfFEARows\\\": \\\"42843\\\", \\\"INSPRows\\\": \\\"138377\\\", \\",
+     "cause": "pass"
+    },
+    {
+     "tool": "get_cwa_rest_services_metadata",
+     "args": {},
+     "missing_args": [],
+     "ok": true,
+     "shape_ok": true,
+     "requests": [
+      {
+       "url": "https://echodata.epa.gov/echo/cwa_rest_services.metadata",
+       "status": 200,
+       "content_type": "application/json",
+       "location": "",
+       "body_start": "{\n\"Results\":{\n\"Message\":\"Success\",\n\"ResultColumns\":[\n{\n\"ColumnName\":\"CWP_NAME\",\n\"DataType\":\"VARCHAR2\",\n\"DataLength\":\"200\",\n\"ColumnID\":\"1\",\n\"ObjectName\":\"CWPName\",\n\"Description\":\"Facility or permit holder name, as maintained in ICIS-NPDES.\"\n}\n,{\n\"ColumnName\":\"SOURCE_ID\",\n\"DataType\":\"VARCHAR2\",\n\"DataL"
+      }
+     ],
+     "seconds": 0.6,
+     "answer": "{\"truncated\":true,\"preview\":\"{\\\"Results\\\": {\\\"Message\\\": \\\"Success\\\", \\\"ResultColumns\\\": [{\\\"ColumnName\\\": \\\"CWP_NAME\\\", \\\"DataType\\\": \\\"VARCHAR2\\\", \\\"DataLength\\\": \\\"200\\\", \\\"ColumnID\\\": \\\"1\\\", \\\"ObjectName\\\": \\\"CWPName\\\", \\\"Description\\\": \\\"Facility or permit holder name, as maintained in ICIS-NPD",
+     "cause": "pass"
+    },
+    {
+     "tool": "get_rest_lookups_bp_tribes",
+     "args": {},
+     "missing_args": [],
+     "ok": true,
+     "shape_ok": true,
+     "requests": [
+      {
+       "url": "https://echodata.epa.gov/echo/rest_lookups.bp_tribes",
+       "status": 200,
+       "content_type": "application/json",
+       "location": "",
+       "body_start": "{\n\"Results\":{\n\"Message\":\"Success\",\n\"LuValues\":[\n{\n\"ValueCode\":\"100000001\",\n\"ValueDescription\":\"Absentee-Shawnee Tribe of Indians of Oklahoma\"\n}\n,{\n\"ValueCode\":\"100000341\",\n\"ValueDescription\":\"Agdaagux Tribe of King Cove\"\n}\n,{\n\"ValueCode\":\"100000002\",\n\"ValueDescription\":\"Agua Caliente Band of Cahuill"
+      }
+     ],
+     "seconds": 1.2,
+     "answer": "{\"truncated\":true,\"preview\":\"{\\\"Results\\\": {\\\"Message\\\": \\\"Success\\\", \\\"LuValues\\\": [{\\\"ValueCode\\\": \\\"100000001\\\", \\\"ValueDescription\\\": \\\"Absentee-Shawnee Tribe of Indians of Oklahoma\\\"}, {\\\"ValueCode\\\": \\\"100000341\\\", \\\"ValueDescription\\\": \\\"Agdaagux Tribe of King Cove\\\"}, {\\\"ValueCode\\\": \\\"10000",
+     "cause": "pass"
+    },
+    {
+     "tool": "get_rest_lookups_cwa_parameters",
+     "args": {},
+     "missing_args": [],
+     "ok": true,
+     "shape_ok": true,
+     "requests": [
+      {
+       "url": "https://echodata.epa.gov/echo/rest_lookups.cwa_parameters",
+       "status": 200,
+       "content_type": "application/json",
+       "location": "",
+       "body_start": "{\n\"Results\":{\n\"Message\":\"Success\",\n\"LuValues\":[\n{\n\"ValueCode\":\"51823\",\n\"ValueDescription\":\"2,4,4'-TrCB, PCB-28  congener\"\n}\n,{\n\"ValueCode\":\"TQT3C\",\n\"ValueDescription\":\"% Coefficient Of Variation 21 Day Chronic Daphnia Magna\"\n}\n,{\n\"ValueCode\":\"TCB3E\",\n\"ValueDescription\":\"% Effect Static 96HR Acute Am"
+      }
+     ],
+     "seconds": 1.1,
+     "answer": "{\"truncated\":true,\"preview\":\"{\\\"Results\\\": {\\\"Message\\\": \\\"Success\\\", \\\"LuValues\\\": [{\\\"ValueCode\\\": \\\"51823\\\", \\\"ValueDescription\\\": \\\"2,4,4'-TrCB, PCB-28  congener\\\"}, {\\\"ValueCode\\\": \\\"TQT3C\\\", \\\"ValueDescription\\\": \\\"% Coefficient Of Variation 21 Day Chronic Daphnia Magna\\\"}, {\\\"ValueCode\\\": \\\"T",
+     "cause": "pass"
+    }
+   ]
+  },
+  {
+   "path": "APIs/firebrowse.org/1.1.38/swagger.yaml",
+   "host": "firebrowse.org",
+   "dead": false,
+   "calls": [
+    {
+     "tool": "all",
+     "cause": "not made: plain HTTP cannot leave this machine"
+    },
+    {
+     "tool": "amplified",
+     "cause": "not made: plain HTTP cannot leave this machine"
+    },
+    {
+     "tool": "deleted",
+     "cause": "not made: plain HTTP cannot leave this machine"
+    },
+    {
+     "tool": "focal",
+     "cause": "not made: plain HTTP cannot leave this machine"
+    },
+    {
+     "tool": "thresholded",
+     "cause": "not made: plain HTTP cannot leave this machine"
+    }
+   ]
+  },
+  {
+   "path": "APIs/freesound.org/2.0.0/swagger.yaml",
+   "host": "www.freesound.org",
+   "dead": false,
+   "calls": [
+    {
+     "tool": "search_text",
+     "cause": "not made: plain HTTP cannot leave this machine"
+    }
+   ]
+  },
+  {
+   "path": "APIs/groundhog-day.com/1.2.1/openapi.yaml",
+   "host": "virtserver.swaggerhub.com",
+   "dead": false,
+   "calls": [
+    {
+     "tool": "root",
+     "args": {},
+     "missing_args": [],
+     "ok": true,
+     "shape_ok": true,
+     "requests": [
+      {
+       "url": "https://virtserver.swaggerhub.com/pcraig3/groundhog-day-api/1.2.1/api/v1",
+       "status": 200,
+       "content_type": "application/json;charset=utf-8",
+       "location": "",
+       "body_start": "{\n  \"message\" : \"Hello! Welcome to the Groundhog Day API: the leading Groundhog Day data source\",\n  \"_links\" : {\n    \"self\" : {\n      \"href\" : \"https://groundhog-day.com/api/v1/\"\n    },\n    \"groundhogs\" : {\n      \"href\" : \"https://groundhog-day.com/api/v1/groundhogs\"\n    },\n    \"groundhog\" : {\n     "
+      }
+     ],
+     "seconds": 0.6,
+     "answer": "{\"message\":\"Hello! Welcome to the Groundhog Day API: the leading Groundhog Day data source\",\"_links\":{\"self\":{\"href\":\"https://groundhog-day.com/api/v1/\"},\"groundhogs\":{\"href\":\"https://groundhog-day.com/api/v1/groundhogs\"},\"groundhog\":{\"href\":\"https://groundhog-day.com/api/v1/groundhogs/wiarton-willi",
+     "cause": "pass"
+    },
+    {
+     "tool": "groundhogs",
+     "args": {},
+     "missing_args": [],
+     "ok": true,
+     "shape_ok": true,
+     "requests": [
+      {
+       "url": "https://virtserver.swaggerhub.com/pcraig3/groundhog-day-api/1.2.1/api/v1/groundhogs",
+       "status": 200,
+       "content_type": "application/json;charset=utf-8",
+       "location": "",
+       "body_start": "{\n  \"groundhogs\" : [ {\n    \"id\" : 1,\n    \"slug\" : \"punxsutawney-phil\",\n    \"shortname\" : \"Phil\",\n    \"name\" : \"Punxsutawney Phil\",\n    \"city\" : \"Punxsutawney\",\n    \"region\" : \"Pennsylvania\",\n    \"country\" : \"USA\",\n    \"coordinates\" : \"40.9311988,-78.9622483\",\n    \"source\" : \"https://www.groundhog.or"
+      }
+     ],
+     "seconds": 1.0,
+     "answer": "{\"groundhogs\":[{\"id\":1,\"slug\":\"punxsutawney-phil\",\"shortname\":\"Phil\",\"name\":\"Punxsutawney Phil\",\"city\":\"Punxsutawney\",\"region\":\"Pennsylvania\",\"country\":\"USA\",\"coordinates\":\"40.9311988,-78.9622483\",\"source\":\"https://www.groundhog.org/history-past-predictions\",\"contact\":\"\",\"currentPrediction\":\"https:/",
+     "cause": "pass"
+    },
+    {
+     "tool": "predictions",
+     "args": {},
+     "missing_args": [],
+     "ok": true,
+     "shape_ok": true,
+     "requests": [
+      {
+       "url": "https://virtserver.swaggerhub.com/pcraig3/groundhog-day-api/1.2.1/api/v1/predictions",
+       "status": 200,
+       "content_type": "application/json;charset=utf-8",
+       "location": "",
+       "body_start": "{\n  \"predictions\" : [ {\n    \"year\" : 2020,\n    \"shadow\" : 0,\n    \"details\" : \"NO Shadow at 7:26 AM; 30º with light snow falling.\",\n    \"groundhog\" : {\n      \"id\" : 1,\n      \"slug\" : \"punxsutawney-phil\",\n      \"shortname\" : \"Phil\",\n      \"name\" : \"Punxsutawney Phil\",\n      \"city\" : \"Punxsutawney\",\n "
+      }
+     ],
+     "seconds": 1.0,
+     "answer": "{\"predictions\":[{\"year\":2020,\"shadow\":0,\"details\":\"NO Shadow at 7:26 AM; 30º with light snow falling.\",\"groundhog\":{\"id\":1,\"slug\":\"punxsutawney-phil\",\"shortname\":\"Phil\",\"name\":\"Punxsutawney Phil\",\"city\":\"Punxsutawney\",\"region\":\"Pennsylvania\",\"country\":\"USA\",\"coordinates\":\"40.9311988,-78.9622483\",\"so",
+     "cause": "pass"
+    },
+    {
+     "tool": "spec",
+     "args": {},
+     "missing_args": [],
+     "ok": true,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://virtserver.swaggerhub.com/pcraig3/groundhog-day-api/1.2.1/api/v1/spec",
+       "status": 200,
+       "content_type": "string",
+       "location": ""
+      }
+     ],
+     "seconds": 1.1,
+     "answer": "",
+     "cause": "api: answer does not match the spec"
+    }
+   ]
+  },
+  {
+   "path": "APIs/ideaconsult.net/nanoreg/4.0.0/openapi.yaml",
+   "host": "api.ideaconsult.net",
+   "dead": false,
+   "calls": [
+    {
+     "tool": "get_investigation_results",
+     "args": {
+      "db": "nanoreg1",
+      "type": "bystudytype",
+      "search": "PC_GRANULOMETRY_SECTION"
+     },
+     "missing_args": [],
+     "ok": false,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://api.ideaconsult.net/nanoreg1/enm/nanoreg1/investigation?type=bystudytype&search=PC_GRANULOMETRY_SECTION",
+       "status": 200,
+       "content_type": "application/json;charset=UTF-8",
+       "location": "",
+       "body_start": "{\n\"params\":{\":endpointcategory\":{\"type\":\"String\",\"value\":\"PC_GRANULOMETRY_SECTION\"}},\n\"results\": [\n\t\n\t{\t\"name\":\"Ag 20 nm\",\t\"publicname\":\"Ag @ IIT\",\t\"owner_name\":\"NANoREG\",\t\"topcategory\":\"P-CHEM\",\t\"endpointcategory\":\"PC_GRANULOMETRY_SECTION\",\t\"endpoint\":\"SIZE\",\t\"document_uuid\":\"NRDM-00000000-0000-000"
+      }
+     ],
+     "seconds": 1.8,
+     "answer": "{\"error\":\"response is larger than 2000000 bytes\"}",
+     "cause": "toolforge: answer not returned"
+    },
+    {
+     "tool": "search_by_identifier",
+     "args": {
+      "db": "nanoreg1",
+      "term": "search",
+      "representation": "all"
+     },
+     "missing_args": [],
+     "ok": false,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://api.ideaconsult.net/nanoreg1/enm/nanoreg1/query/compound/search/all",
+       "status": 400,
+       "content_type": "text/html;charset=ISO-8859-1",
+       "location": "",
+       "body_start": "<html>\n<head>\n   <title>Status page</title>\n</head>\n<body style=\"font-family: sans-serif;\">\n<h3>The request could not be understood by the server due to malformed syntax</h3><p>You can get technical details <a href=\"http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html#sec10.4.1\">here</a>.<br>\nPlea"
+      }
+     ],
+     "seconds": 1.1,
+     "answer": "{\"error\":\"HTTP 400\",\"body\":\"<html>\\n<head>\\n   <title>Status page</title>\\n</head>\\n<body style=\\\"font-family: sans-serif;\\\">\\n<h3>The request could not be understood by the server due to malformed syntax</h3><p>You can get technical details <a href=\\\"http://www.w3.org/Protocols/rfc2616/rfc2616-sec1",
+     "cause": "api: rejects the spec's own example (4xx)"
+    },
+    {
+     "tool": "search_by_similarity",
+     "args": {
+      "db": "nanoreg1"
+     },
+     "missing_args": [],
+     "ok": false,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://api.ideaconsult.net/nanoreg1/enm/nanoreg1/query/similarity",
+       "status": 400,
+       "content_type": "text/html;charset=ISO-8859-1",
+       "location": "",
+       "body_start": "<html>\n<head>\n   <title>Status page</title>\n</head>\n<body style=\"font-family: sans-serif;\">\n<h3>Empty smiles</h3><p>You can get technical details <a href=\"http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html#sec10.4.1\">here</a>.<br>\nPlease continue your visit at our <a href=\"/\">home page</a>.\n</p>"
+      }
+     ],
+     "seconds": 0.8,
+     "answer": "{\"error\":\"HTTP 400\",\"body\":\"<html>\\n<head>\\n   <title>Status page</title>\\n</head>\\n<body style=\\\"font-family: sans-serif;\\\">\\n<h3>Empty smiles</h3><p>You can get technical details <a href=\\\"http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html#sec10.4.1\\\">here</a>.<br>\\nPlease continue your visit ",
+     "cause": "api: rejects the spec's own example (4xx)"
+    },
+    {
+     "tool": "search_by_smarts",
+     "args": {
+      "db": "nanoreg1"
+     },
+     "missing_args": [],
+     "ok": false,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://api.ideaconsult.net/nanoreg1/enm/nanoreg1/query/smarts",
+       "status": 400,
+       "content_type": "text/html;charset=ISO-8859-1",
+       "location": "",
+       "body_start": "<html>\n<head>\n   <title>Status page</title>\n</head>\n<body style=\"font-family: sans-serif;\">\n<h3>Empty smarts</h3><p>You can get technical details <a href=\"http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html#sec10.4.1\">here</a>.<br>\nPlease continue your visit at our <a href=\"/\">home page</a>.\n</p>"
+      }
+     ],
+     "seconds": 1.2,
+     "answer": "{\"error\":\"HTTP 400\",\"body\":\"<html>\\n<head>\\n   <title>Status page</title>\\n</head>\\n<body style=\\\"font-family: sans-serif;\\\">\\n<h3>Empty smarts</h3><p>You can get technical details <a href=\\\"http://www.w3.org/Protocols/rfc2616/rfc2616-sec10.html#sec10.4.1\\\">here</a>.<br>\\nPlease continue your visit ",
+     "cause": "api: rejects the spec's own example (4xx)"
+    },
+    {
+     "tool": "get_endpoint_summary",
+     "args": {
+      "db": "nanoreg1"
+     },
+     "missing_args": [],
+     "ok": true,
+     "shape_ok": true,
+     "requests": [
+      {
+       "url": "https://api.ideaconsult.net/nanoreg1/enm/nanoreg1/query/study",
+       "status": 200,
+       "content_type": "application/json;charset=UTF-8",
+       "location": "",
+       "body_start": "{\"facet\": [\n\t{\n\t\"value\":\"6.1.5. Toxicity to aquatic algae and cyanobacteria\",\t\"endpoint\":\"EC_ALGAETOX_SECTION\",\n\t\"count\":29,\n\t\"substancescount\":-1,\n\t\"uri\":\"https://apps.ideaconsult.net/nanoreg1/substance?type=endpointcategory&search=EC_ALGAETOX_SECTION\",\n\t\"subcategory\":\"ECOTOX\",\t\"subcategoryuri\":\"ht"
+      }
+     ],
+     "seconds": 1.2,
+     "answer": "{\"facet\":[{\"value\":\"6.1.5. Toxicity to aquatic algae and cyanobacteria\",\"endpoint\":\"EC_ALGAETOX_SECTION\",\"count\":29,\"substancescount\":-1,\"uri\":\"https://apps.ideaconsult.net/nanoreg1/substance?type=endpointcategory&search=EC_ALGAETOX_SECTION\",\"subcategory\":\"ECOTOX\",\"subcategoryuri\":\"https://apps.idea",
+     "cause": "pass"
+    }
+   ]
+  },
+  {
+   "path": "APIs/naviplancentral.com/factfinder/v1/swagger.yaml",
+   "host": "demo.uat.naviplancentral.com",
+   "dead": true,
+   "calls": [
+    {
+     "tool": "account_types_get_by_country",
+     "args": {
+      "country": "UnitedStates"
+     },
+     "missing_args": [],
+     "ok": false,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://demo.uat.naviplancentral.com/factfinder/api/AccountTypes?country=UnitedStates",
+       "error": "ProxyError: 502 Bad Gateway"
+      }
+     ],
+     "seconds": 0.3,
+     "answer": "{\"error\":\"request failed: ProxyError: 502 Bad Gateway\"}",
+     "cause": "dead: no connection"
+    },
+    {
+     "tool": "critical_illness_insurance_policy_types_get_by_country",
+     "args": {
+      "country": "UnitedStates"
+     },
+     "missing_args": [],
+     "ok": false,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://demo.uat.naviplancentral.com/factfinder/api/CriticalIllnessInsurancePolicyTypes?country=UnitedStates",
+       "error": "ProxyError: 502 Bad Gateway"
+      }
+     ],
+     "seconds": 1.0,
+     "answer": "{\"error\":\"request failed: ProxyError: 502 Bad Gateway\"}",
+     "cause": "dead: no connection"
+    }
+   ]
+  },
+  {
+   "path": "APIs/nba.com/version/swagger.yaml",
+   "host": "stats.nba.com",
+   "dead": true,
+   "calls": [
+    {
+     "tool": "get_boxscore",
+     "args": {},
+     "missing_args": [],
+     "ok": false,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://stats.nba.com/stats/boxscore",
+       "error": "ReadTimeout: The read operation timed out"
+      }
+     ],
+     "seconds": 30.5,
+     "answer": "{\"error\":\"request failed: ReadTimeout: The read operation timed out\"}",
+     "cause": "dead: no connection"
+    },
+    {
+     "tool": "get_boxscoreadvanced",
+     "args": {},
+     "missing_args": [],
+     "ok": false,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://stats.nba.com/stats/boxscoreadvanced",
+       "error": "ReadTimeout: The read operation timed out"
+      }
+     ],
+     "seconds": 30.4,
+     "answer": "{\"error\":\"request failed: ReadTimeout: The read operation timed out\"}",
+     "cause": "dead: no connection"
+    },
+    {
+     "tool": "get_boxscorefourfactors",
+     "args": {},
+     "missing_args": [],
+     "ok": false,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://stats.nba.com/stats/boxscorefourfactors",
+       "error": "ReadTimeout: The read operation timed out"
+      }
+     ],
+     "seconds": 30.5,
+     "answer": "{\"error\":\"request failed: ReadTimeout: The read operation timed out\"}",
+     "cause": "dead: no connection"
+    },
+    {
+     "tool": "get_boxscoremisc",
+     "args": {},
+     "missing_args": [],
+     "ok": false,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://stats.nba.com/stats/boxscoremisc",
+       "error": "ReadTimeout: The read operation timed out"
+      }
+     ],
+     "seconds": 30.6,
+     "answer": "{\"error\":\"request failed: ReadTimeout: The read operation timed out\"}",
+     "cause": "dead: no connection"
+    },
+    {
+     "tool": "get_boxscorescoring",
+     "args": {},
+     "missing_args": [],
+     "ok": false,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://stats.nba.com/stats/boxscorescoring",
+       "error": "ReadTimeout: The read operation timed out"
+      }
+     ],
+     "seconds": 30.5,
+     "answer": "{\"error\":\"request failed: ReadTimeout: The read operation timed out\"}",
+     "cause": "dead: no connection"
+    }
+   ]
+  },
+  {
+   "path": "APIs/osisoft.com/1.11.1.5383/swagger.yaml",
+   "host": "devdata.osisoft.com",
+   "dead": true,
+   "calls": [
+    {
+     "tool": "home_get",
+     "args": {},
+     "missing_args": [],
+     "ok": false,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://devdata.osisoft.com/piwebapi/",
+       "error": "ProxyError: 502 Bad Gateway"
+      }
+     ],
+     "seconds": 0.3,
+     "answer": "{\"error\":\"request failed: ProxyError: 502 Bad Gateway\"}",
+     "cause": "dead: no connection"
+    },
+    {
+     "tool": "analysis_get_analyses_query",
+     "args": {},
+     "missing_args": [],
+     "ok": false,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://devdata.osisoft.com/piwebapi/analyses/search",
+       "error": "ProxyError: 502 Bad Gateway"
+      }
+     ],
+     "seconds": 1.1,
+     "answer": "{\"error\":\"request failed: ProxyError: 502 Bad Gateway\"}",
+     "cause": "dead: no connection"
+    }
+   ]
+  },
+  {
+   "path": "APIs/quarantine.country/1.0/swagger.yaml",
+   "host": "api.quarantine.country",
+   "dead": true,
+   "calls": [
+    {
+     "tool": "get_summary_latest",
+     "args": {},
+     "missing_args": [],
+     "ok": false,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://api.quarantine.country/api/v1/summary/latest",
+       "error": "ProxyError: 502 Bad Gateway"
+      }
+     ],
+     "seconds": 0.3,
+     "answer": "{\"error\":\"request failed: ProxyError: 502 Bad Gateway\"}",
+     "cause": "dead: no connection"
+    }
+   ]
+  },
+  {
+   "path": "APIs/reloadly.com/1.0.0/openapi.yaml",
+   "host": "polls.apiblueprint.org",
+   "dead": true,
+   "calls": [
+    {
+     "tool": "list_all_questions",
+     "args": {},
+     "missing_args": [],
+     "ok": false,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://polls.apiblueprint.org/questions",
+       "error": "ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'polls.apiblueprint.org'. (_ssl.c:1035)"
+      }
+     ],
+     "seconds": 0.4,
+     "answer": "{\"error\":\"request failed: ConnectError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: Hostname mismatch, certificate is not valid for 'polls.apiblueprint.org'. (_ssl.c:1035)\"}",
+     "cause": "dead: no connection"
+    }
+   ]
+  },
+  {
+   "path": "APIs/surrey.ca/trafficloops/0.1/swagger.yaml",
+   "host": "gis.surrey.ca",
+   "dead": false,
+   "calls": [
+    {
+     "tool": "get_trafficloopcounts_fmw",
+     "cause": "not made: plain HTTP cannot leave this machine"
+    },
+    {
+     "tool": "get_trafficloops_fmw",
+     "cause": "not made: plain HTTP cannot leave this machine"
+    }
+   ]
+  },
+  {
+   "path": "APIs/swaggerhub.com/1.0.66/swagger.yaml",
+   "host": "api.swaggerhub.com",
+   "dead": true,
+   "calls": [
+    {
+     "tool": "search_apis",
+     "args": {},
+     "missing_args": [],
+     "ok": false,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://api.swaggerhub.com/apis",
+       "status": 303,
+       "content_type": "",
+       "location": "http://api.swaggerhub.com/specs?specType=API"
+      },
+      {
+       "url": "http://api.swaggerhub.com/specs?specType=API",
+       "error": "ConnectError: [Errno -2] Name or service not known"
+      }
+     ],
+     "seconds": 1.1,
+     "answer": "{\"error\":\"request failed: ConnectError: [Errno -2] Name or service not known\"}",
+     "cause": "dead: no connection"
+    }
+   ]
+  },
+  {
+   "path": "APIs/thenounproject.com/1.0.0/swagger.yaml",
+   "host": "api.thenounproject.com",
+   "dead": false,
+   "calls": [
+    {
+     "tool": "get_all_collections",
+     "cause": "not made: plain HTTP cannot leave this machine"
+    },
+    {
+     "tool": "get_recent_icons",
+     "cause": "not made: plain HTTP cannot leave this machine"
+    }
+   ]
+  },
+  {
+   "path": "APIs/tokenmetrics.com/1.0.0/openapi.yaml",
+   "host": "api.tokenmetrics.com",
+   "dead": true,
+   "calls": [
+    {
+     "tool": "correlation",
+     "args": {},
+     "missing_args": [],
+     "ok": false,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://api.tokenmetrics.com/v1/correlation",
+       "error": "ProxyError: 502 Bad Gateway"
+      }
+     ],
+     "seconds": 0.4,
+     "answer": "{\"error\":\"request failed: ProxyError: 502 Bad Gateway\"}",
+     "cause": "dead: no connection"
+    },
+    {
+     "tool": "indices",
+     "args": {},
+     "missing_args": [],
+     "ok": false,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://api.tokenmetrics.com/v1/indices",
+       "error": "ProxyError: 502 Bad Gateway"
+      }
+     ],
+     "seconds": 0.9,
+     "answer": "{\"error\":\"request failed: ProxyError: 502 Bad Gateway\"}",
+     "cause": "dead: no connection"
+    },
+    {
+     "tool": "investor_grades",
+     "args": {},
+     "missing_args": [],
+     "ok": false,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://api.tokenmetrics.com/v1/investor-grades",
+       "error": "ProxyError: 502 Bad Gateway"
+      }
+     ],
+     "seconds": 1.1,
+     "answer": "{\"error\":\"request failed: ProxyError: 502 Bad Gateway\"}",
+     "cause": "dead: no connection"
+    },
+    {
+     "tool": "market_indicator",
+     "args": {},
+     "missing_args": [],
+     "ok": false,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://api.tokenmetrics.com/v1/market-indicator",
+       "error": "ProxyError: 502 Bad Gateway"
+      }
+     ],
+     "seconds": 1.1,
+     "answer": "{\"error\":\"request failed: ProxyError: 502 Bad Gateway\"}",
+     "cause": "dead: no connection"
+    },
+    {
+     "tool": "price",
+     "args": {},
+     "missing_args": [],
+     "ok": false,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://api.tokenmetrics.com/v1/price",
+       "error": "ProxyError: 502 Bad Gateway"
+      }
+     ],
+     "seconds": 1.0,
+     "answer": "{\"error\":\"request failed: ProxyError: 502 Bad Gateway\"}",
+     "cause": "dead: no connection"
+    }
+   ]
+  },
+  {
+   "path": "APIs/uebermaps.com/2.0/swagger.yaml",
+   "host": "uebermaps.com",
+   "dead": true,
+   "calls": [
+    {
+     "tool": "get_collaborator_invitations",
+     "args": {},
+     "missing_args": [],
+     "ok": true,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://uebermaps.com/api/v2/collaborator_invitations",
+       "status": 200,
+       "content_type": "text/html",
+       "location": "",
+       "body_start": "<!DOCTYPE html><html lang=\"en\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/><title>uebermaps - service shutdown by 31th july 2023</title><meta name=\"description\" content=\"Welcome to Remix!\"/><link rel=\"stylesheet\" href=\"/build/_assets/tailwind-LGKL"
+      }
+     ],
+     "seconds": 0.6,
+     "answer": "<!DOCTYPE html><html lang=\"en\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/><title>uebermaps - service shutdown by 31th july 2023</title><meta name=\"description\" content=\"Welcome to Remix!\"/><link rel=\"stylesheet\" href=\"/build/_assets/tailwind-LGKL",
+     "cause": "api: answer does not match the spec"
+    },
+    {
+     "tool": "get_events",
+     "args": {},
+     "missing_args": [],
+     "ok": true,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://uebermaps.com/api/v2/events",
+       "status": 200,
+       "content_type": "text/html",
+       "location": "",
+       "body_start": "<!DOCTYPE html><html lang=\"en\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/><title>uebermaps - service shutdown by 31th july 2023</title><meta name=\"description\" content=\"Welcome to Remix!\"/><link rel=\"stylesheet\" href=\"/build/_assets/tailwind-LGKL"
+      }
+     ],
+     "seconds": 0.8,
+     "answer": "<!DOCTYPE html><html lang=\"en\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/><title>uebermaps - service shutdown by 31th july 2023</title><meta name=\"description\" content=\"Welcome to Remix!\"/><link rel=\"stylesheet\" href=\"/build/_assets/tailwind-LGKL",
+     "cause": "api: answer does not match the spec"
+    },
+    {
+     "tool": "get_maps",
+     "args": {},
+     "missing_args": [],
+     "ok": true,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://uebermaps.com/api/v2/maps",
+       "status": 200,
+       "content_type": "text/html",
+       "location": "",
+       "body_start": "<!DOCTYPE html><html lang=\"en\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/><title>uebermaps - service shutdown by 31th july 2023</title><meta name=\"description\" content=\"Welcome to Remix!\"/><link rel=\"stylesheet\" href=\"/build/_assets/tailwind-LGKL"
+      }
+     ],
+     "seconds": 1.1,
+     "answer": "<!DOCTYPE html><html lang=\"en\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/><title>uebermaps - service shutdown by 31th july 2023</title><meta name=\"description\" content=\"Welcome to Remix!\"/><link rel=\"stylesheet\" href=\"/build/_assets/tailwind-LGKL",
+     "cause": "api: answer does not match the spec"
+    },
+    {
+     "tool": "get_maps_search",
+     "args": {},
+     "missing_args": [],
+     "ok": true,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://uebermaps.com/api/v2/maps/search",
+       "status": 200,
+       "content_type": "text/html",
+       "location": "",
+       "body_start": "<!DOCTYPE html><html lang=\"en\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/><title>uebermaps - service shutdown by 31th july 2023</title><meta name=\"description\" content=\"Welcome to Remix!\"/><link rel=\"stylesheet\" href=\"/build/_assets/tailwind-LGKL"
+      }
+     ],
+     "seconds": 1.1,
+     "answer": "<!DOCTYPE html><html lang=\"en\"><head><meta charSet=\"utf-8\"/><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"/><title>uebermaps - service shutdown by 31th july 2023</title><meta name=\"description\" content=\"Welcome to Remix!\"/><link rel=\"stylesheet\" href=\"/build/_assets/tailwind-LGKL",
+     "cause": "api: answer does not match the spec"
+    }
+   ]
+  },
+  {
+   "path": "APIs/velopayments.com/2.35.57/openapi.yaml",
+   "host": "api.sandbox.velopayments.com",
+   "dead": false,
+   "calls": [
+    {
+     "tool": "list_supported_countries_v1",
+     "args": {},
+     "missing_args": [],
+     "ok": false,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://api.sandbox.velopayments.com/v1/supportedCountries",
+       "status": 401,
+       "content_type": "application/json",
+       "location": "",
+       "body_start": "{\"errors\":[{\"errorMessage\":\"no authorization header found in incoming http request to uri: /v1/supportedCountries\",\"errorCode\":\"20510005\",\"localisationDetails\":{\"template\":\"no authorization header found in incoming http request to uri: {uri}\",\"parameters\":{\"uri\":\"/v1/supportedCountries\"}}}],\"correla"
+      }
+     ],
+     "seconds": 0.7,
+     "answer": "{\"error\":\"HTTP 401\",\"body\":\"{\\\"errors\\\":[{\\\"errorMessage\\\":\\\"no authorization header found in incoming http request to uri: /v1/supportedCountries\\\",\\\"errorCode\\\":\\\"20510005\\\",\\\"localisationDetails\\\":{\\\"template\\\":\\\"no authorization header found in incoming http request to uri: {uri}\\\",\\\"parameters\\",
+     "cause": "api: refuses without a key (401/403)"
+    }
+   ]
+  }
+ ]
+}
