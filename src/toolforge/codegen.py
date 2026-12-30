@@ -291,6 +291,8 @@ def _request(
     json: Any = None,
     form: dict[str, Any] | None = None,
 ) -> Any:
+    if not urlsplit(BASE_URL).hostname:  # some specs give no server, or only a path such as /api/v2
+        return {"error": "no API address: the spec gives none. Set the *_BASE_URL variable named at the top of server.py"}
     if _breaker_open():
         return {"error": "circuit open: the API failed repeatedly; try again shortly"}
     params = _drop_none(params or {})

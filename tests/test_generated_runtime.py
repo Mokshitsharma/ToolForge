@@ -45,6 +45,11 @@ def test_redirect_to_another_host_is_blocked(load, mock_api):
     assert out["error"].startswith("blocked: host not allowed")
 
 
+@pytest.mark.parametrize("base_url", ["unset", "/api/2"])
+def test_a_spec_without_a_server_address_says_what_to_set(load, base_url):
+    assert "BASE_URL" in load(base_url)["_request"]("GET", "/pets")["error"]
+
+
 def test_redirect_on_same_host_is_followed(load, mock_api):
     mock_api.route("GET", "/old", lambda r: (301, {"Location": "/pets"}, None))
     mock_api.route("GET", "/pets", lambda r: (200, {}, {"ok": True}))

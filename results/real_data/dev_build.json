@@ -1,0 +1,286 @@
+{
+ "mode": "offline heuristic designer (no LLM)",
+ "max_tools": 12,
+ "specs": [
+  {
+   "path": "APIs/adobe.com/aem/3.7.1-pre.0/openapi.yaml",
+   "ok": true,
+   "base_url": "",
+   "tools": 12,
+   "seconds": 2.7
+  },
+  {
+   "path": "APIs/bhagavadgita.io/1.0/openapi.yaml",
+   "ok": true,
+   "base_url": "",
+   "tools": 6,
+   "seconds": 2.6
+  },
+  {
+   "path": "APIs/billbee.io/v1/openapi.yaml",
+   "ok": true,
+   "base_url": "https://app.billbee.io",
+   "tools": 12,
+   "seconds": 2.8
+  },
+  {
+   "path": "APIs/browshot.com/1.17.0/swagger.yaml",
+   "ok": true,
+   "base_url": "https://api.browshot.com/api/v1",
+   "tools": 12,
+   "seconds": 2.7
+  },
+  {
+   "path": "APIs/channel4.com/1.0.0/swagger.yaml",
+   "ok": true,
+   "base_url": "https://channel4.com/pmlsd",
+   "tools": 12,
+   "seconds": 2.4
+  },
+  {
+   "path": "APIs/clickmeter.com/v2/openapi.yaml",
+   "ok": true,
+   "base_url": "http://apiv2.clickmeter.com:80",
+   "tools": 12,
+   "seconds": 2.6
+  },
+  {
+   "path": "APIs/crucible.local/1.0.0/swagger.yaml",
+   "ok": true,
+   "base_url": "http://crucible.local/context",
+   "tools": 12,
+   "seconds": 2.3
+  },
+  {
+   "path": "APIs/data.gov/3.0/swagger.yaml",
+   "ok": true,
+   "base_url": "https://api.data.gov/regulations/v3",
+   "tools": 3,
+   "seconds": 2.2
+  },
+  {
+   "path": "APIs/elevenlabs.io/1.0/openapi.yaml",
+   "ok": true,
+   "base_url": "",
+   "tools": 12,
+   "seconds": 2.4
+  },
+  {
+   "path": "APIs/firmalyzer.com/iotvas/1.0/openapi.yaml",
+   "ok": true,
+   "base_url": "/api/v1",
+   "tools": 8,
+   "seconds": 2.3
+  },
+  {
+   "path": "APIs/frankiefinancial.io/1.5.3/swagger.yaml",
+   "ok": true,
+   "base_url": "https://api.demo.frankiefinancial.io/compliance/v1.2",
+   "tools": 12,
+   "seconds": 2.6
+  },
+  {
+   "path": "APIs/geodatasource.com/1.0/openapi.yaml",
+   "ok": true,
+   "base_url": "https://api.geodatasource.com",
+   "tools": 1,
+   "seconds": 2.2
+  },
+  {
+   "path": "APIs/getsandbox.com/v1/swagger.yaml",
+   "ok": true,
+   "base_url": "https://getsandbox.com/api",
+   "tools": 9,
+   "seconds": 2.3
+  },
+  {
+   "path": "APIs/hubhopper.com/v5/swagger.yaml",
+   "ok": true,
+   "base_url": "https://apis.hubhopper.com/partner",
+   "tools": 7,
+   "seconds": 2.3
+  },
+  {
+   "path": "APIs/ideal-postcodes.co.uk/3.7.0/openapi.yaml",
+   "ok": true,
+   "base_url": "https://api.ideal-postcodes.co.uk/v1",
+   "tools": 12,
+   "seconds": 2.5
+  },
+  {
+   "path": "APIs/ip2proxy.com/1.0/openapi.yaml",
+   "ok": true,
+   "base_url": "https://api.ip2proxy.com",
+   "tools": 1,
+   "seconds": 2.2
+  },
+  {
+   "path": "APIs/iqualify.com/v1/openapi.yaml",
+   "ok": true,
+   "base_url": "https://api.iqualify.com/v1",
+   "tools": 12,
+   "seconds": 2.4
+  },
+  {
+   "path": "APIs/jellyfin.local/v1/openapi.yaml",
+   "ok": true,
+   "base_url": "http://jellyfin.local",
+   "tools": 12,
+   "seconds": 4.0
+  },
+  {
+   "path": "APIs/koomalooma.com/1.0/swagger.yaml",
+   "ok": true,
+   "base_url": "https://api.koomalooma.com/api",
+   "tools": 2,
+   "seconds": 2.1
+  },
+  {
+   "path": "APIs/launchdarkly.com/5.3.0/swagger.yaml",
+   "ok": true,
+   "base_url": "https://app.launchdarkly.com/api/v2",
+   "tools": 12,
+   "seconds": 2.4
+  },
+  {
+   "path": "APIs/linode.com/4.151.1/openapi.yaml",
+   "ok": true,
+   "base_url": "https://api.linode.com/v4",
+   "tools": 12,
+   "seconds": 3.2
+  },
+  {
+   "path": "APIs/n-auth.com/2.2/swagger.yaml",
+   "ok": true,
+   "base_url": "https://api.nextauth.com",
+   "tools": 12,
+   "seconds": 2.3
+  },
+  {
+   "path": "APIs/neowsapp.com/1.0/openapi.yaml",
+   "ok": true,
+   "base_url": "http://www.neowsapp.com",
+   "tools": 7,
+   "seconds": 2.3
+  },
+  {
+   "path": "APIs/netlicensing.io/2.x/openapi.yaml",
+   "ok": true,
+   "base_url": "https://go.netlicensing.io/core/v2/rest",
+   "tools": 12,
+   "seconds": 2.4
+  },
+  {
+   "path": "APIs/pendo.io/1.0.0/swagger.yaml",
+   "ok": true,
+   "base_url": "https://api.feedback.eu.pendo.io",
+   "tools": 12,
+   "seconds": 2.3
+  },
+  {
+   "path": "APIs/quotes.rest/5.1/openapi.yaml",
+   "ok": true,
+   "base_url": "https://quotes.rest",
+   "tools": 12,
+   "seconds": 2.4
+  },
+  {
+   "path": "APIs/rbaskets.in/1.0.0/swagger.yaml",
+   "ok": true,
+   "base_url": "https://rbaskets.in",
+   "tools": 12,
+   "seconds": 2.3
+  },
+  {
+   "path": "APIs/redirection.io/1.1.0/swagger.yaml",
+   "ok": true,
+   "base_url": "https://api.redirection.io",
+   "tools": 12,
+   "seconds": 2.4
+  },
+  {
+   "path": "APIs/sheerseo.com/0.0.1/swagger.yaml",
+   "ok": true,
+   "base_url": "https://www.sheerseo.com/seo/api",
+   "tools": 4,
+   "seconds": 2.2
+  },
+  {
+   "path": "APIs/shipengine.com/1.1.202304191404/openapi.yaml",
+   "ok": true,
+   "base_url": "https://api.shipengine.com",
+   "tools": 12,
+   "seconds": 2.8
+  },
+  {
+   "path": "APIs/shotstack.io/v1/openapi.yaml",
+   "ok": true,
+   "base_url": "https://api.shotstack.io/v1",
+   "tools": 5,
+   "seconds": 2.2
+  },
+  {
+   "path": "APIs/slicebox.local/2.0/swagger.yaml",
+   "ok": true,
+   "base_url": "http://slicebox.local/api",
+   "tools": 12,
+   "seconds": 2.5
+  },
+  {
+   "path": "APIs/stormglass.io/1.0.1/swagger.yaml",
+   "ok": true,
+   "base_url": "https://api.stormglass.io",
+   "tools": 1,
+   "seconds": 2.1
+  },
+  {
+   "path": "APIs/synq.fm/1.9.1/swagger.yaml",
+   "ok": true,
+   "base_url": "https://api.synq.fm/v1",
+   "tools": 7,
+   "seconds": 2.2
+  },
+  {
+   "path": "APIs/truora.com/1.0.0/openapi.yaml",
+   "ok": true,
+   "base_url": "https://api.truora.com",
+   "tools": 12,
+   "seconds": 3.0
+  },
+  {
+   "path": "APIs/victorops.com/0.0.3/swagger.yaml",
+   "ok": true,
+   "base_url": "https://api.victorops.com",
+   "tools": 12,
+   "seconds": 2.4
+  },
+  {
+   "path": "APIs/visualstudio.com/v1/openapi.yaml",
+   "ok": true,
+   "base_url": "https://online.visualstudio.com",
+   "tools": 12,
+   "seconds": 2.6
+  },
+  {
+   "path": "APIs/voodoomfg.com/2.0.0/swagger.yaml",
+   "ok": true,
+   "base_url": "/api/2",
+   "tools": 11,
+   "seconds": 2.3
+  },
+  {
+   "path": "APIs/waterlinked.com/1.0.0/swagger.yaml",
+   "ok": true,
+   "base_url": "http://demo.waterlinked.com",
+   "tools": 12,
+   "seconds": 2.3
+  },
+  {
+   "path": "APIs/winsms.co.za/1.0.0/swagger.yaml",
+   "ok": true,
+   "base_url": "https://www.winsms.co.za/api/rest/v1",
+   "tools": 11,
+   "seconds": 2.3
+  }
+ ]
+}

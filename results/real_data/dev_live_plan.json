@@ -1,0 +1,110 @@
+{
+ "skipped": {
+  "(tool) needs a key or login": 287,
+  "(tool) not GET": 39,
+  "(tool) text or responses show a key is needed": 21,
+  "(tool) required input has no example in the spec": 13,
+  "(tool) no public server address in the spec": 9,
+  "(tool) callable, over the limit of 5 per API": 6,
+  "(tool) GET that may change data": 1
+ },
+ "apis": [
+  {
+   "path": "APIs/frankiefinancial.io/1.5.3/swagger.yaml",
+   "base_url": "https://api.demo.frankiefinancial.io/compliance/v1.2",
+   "host": "api.demo.frankiefinancial.io",
+   "calls": [
+    {
+     "tool": "status_check",
+     "values": [],
+     "url": "https://api.demo.frankiefinancial.io/compliance/v1.2/ruok",
+     "type": "object",
+     "properties": [
+      "asknicely1",
+      "asknicely2",
+      "asknicely3",
+      "asknicely4",
+      "asknicely5",
+      "asknicely6",
+      "asknicely7",
+      "commit",
+      "puppy"
+     ]
+    }
+   ]
+  },
+  {
+   "path": "APIs/pendo.io/1.0.0/swagger.yaml",
+   "base_url": "https://api.feedback.eu.pendo.io",
+   "host": "api.feedback.eu.pendo.io",
+   "calls": [
+    {
+     "tool": "get_health_check_ping",
+     "values": [],
+     "url": "https://api.feedback.eu.pendo.io/health-check/ping",
+     "type": null,
+     "properties": []
+    }
+   ]
+  },
+  {
+   "path": "APIs/waterlinked.com/1.0.0/swagger.yaml",
+   "base_url": "http://demo.waterlinked.com",
+   "host": "demo.waterlinked.com",
+   "calls": [
+    {
+     "tool": "about_api_version",
+     "values": [],
+     "url": "http://demo.waterlinked.com/api/",
+     "type": "object",
+     "properties": [
+      "versions"
+     ]
+    },
+    {
+     "tool": "about_get",
+     "values": [],
+     "url": "http://demo.waterlinked.com/api/v1/about",
+     "type": "object",
+     "properties": [
+      "chipid",
+      "hardware_revision",
+      "product_id",
+      "product_name",
+      "variant",
+      "version",
+      "version_short"
+     ]
+    },
+    {
+     "tool": "about_led",
+     "values": [],
+     "url": "http://demo.waterlinked.com/api/v1/about/led",
+     "type": null,
+     "properties": []
+    },
+    {
+     "tool": "about_status",
+     "values": [],
+     "url": "http://demo.waterlinked.com/api/v1/about/status",
+     "type": "object",
+     "properties": [
+      "battery",
+      "gps",
+      "imu"
+     ]
+    },
+    {
+     "tool": "about_temperature",
+     "values": [],
+     "url": "http://demo.waterlinked.com/api/v1/about/temperature",
+     "type": "object",
+     "properties": [
+      "board",
+      "water"
+     ]
+    }
+   ]
+  }
+ ]
+}

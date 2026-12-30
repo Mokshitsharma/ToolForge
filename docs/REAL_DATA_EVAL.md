@@ -23,6 +23,8 @@ live calls pass.
 
 - GET only, no key: the operation asks for no login, and either says so or the spec describes no login at all. Required inputs
   that look like credentials and paths that look like they change data rule a tool out.
+- Added before the first live call: where a spec describes no login, a tool is also ruled out if the text, a parameter or a
+  documented 401/403 response shows that a key is needed.
 - Inputs come only from the spec's own examples, defaults and enums. A tool with a required input the spec gives no value for is not
   called, because a made-up id tests nothing. The number skipped is reported.
 - The first 5 such tools per API. A guard inside the server process refuses other methods, allows 5 requests per API

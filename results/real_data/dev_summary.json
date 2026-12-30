@@ -1,0 +1,80 @@
+{
+ "servers": {
+  "passed": 40,
+  "total": 40,
+  "rate": 1.0,
+  "ci_low": 0.9119026971211976,
+  "ci_high": 1.0
+ },
+ "by_stratum": {
+  "2.0/large": {
+   "passed": 7,
+   "total": 7,
+   "rate": 1.0,
+   "ci_low": 0.5903836027749965,
+   "ci_high": 1.0
+  },
+  "2.0/medium": {
+   "passed": 7,
+   "total": 7,
+   "rate": 1.0,
+   "ci_low": 0.5903836027749965,
+   "ci_high": 1.0
+  },
+  "2.0/small": {
+   "passed": 7,
+   "total": 7,
+   "rate": 1.0,
+   "ci_low": 0.5903836027749965,
+   "ci_high": 1.0
+  },
+  "3.x/large": {
+   "passed": 7,
+   "total": 7,
+   "rate": 1.0,
+   "ci_low": 0.5903836027749965,
+   "ci_high": 1.0
+  },
+  "3.x/medium": {
+   "passed": 6,
+   "total": 6,
+   "rate": 1.0,
+   "ci_low": 0.5407418735600993,
+   "ci_high": 1.0
+  },
+  "3.x/small": {
+   "passed": 6,
+   "total": 6,
+   "rate": 1.0,
+   "ci_low": 0.5407418735600993,
+   "ci_high": 1.0
+  }
+ },
+ "all live calls": {
+  "passed": 0,
+  "total": 2,
+  "rate": 0.0,
+  "ci_low": 0.0,
+  "ci_high": 0.841886116991581,
+  "cluster_ci": [
+   0.0,
+   0.0
+  ],
+  "apis": 2
+ },
+ "without dead APIs": {
+  "passed": 0,
+  "total": 0,
+  "rate": null,
+  "ci_low": null,
+  "ci_high": null
+ },
+ "causes": {
+  "not made: plain HTTP cannot leave this machine": 5,
+  "dead: no connection": 2
+ },
+ "dead_apis": [
+  "api.demo.frankiefinancial.io",
+  "api.feedback.eu.pendo.io"
+ ]
+}

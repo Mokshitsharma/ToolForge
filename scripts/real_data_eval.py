@@ -18,6 +18,7 @@ import asyncio
 import hashlib
 import ipaddress
 import json
+import os
 import random
 import re
 import shlex
@@ -211,6 +212,7 @@ def build(directory: Path, split: str, again: bool) -> None:
 # --- plan: which live calls? Read from the raw spec, not from ToolForge's parser --------
 
 SECRET = re.compile(r"key|token|auth|secret|passw|session|signature|client.?id|app.?id|user.?name|login|credential", re.I)
+KEY_TEXT = re.compile(r"api[ _-]?key|access[ _-]?token|bearer|oauth|authenticat|client[ _-]?secret|x-rapidapi", re.I)
 UNSAFE = re.compile(r"^(delete|remove|logout|logoff|send|create|update|cancel|reset|revoke|add|set|insert|purge|"
                     r"unsubscribe|subscribe|register|login|signin|authorize|oauth\d*|trigger|execute|start|stop)$", re.I)
 
@@ -279,6 +281,13 @@ def why_not(op: dict[str, Any], path: str, params: list[dict[str, Any]], doc: di
         return "needs a key or login"
     if any(SECRET.search(str(p.get("name"))) for p in params if p.get("required")):
         return "needs a key or login"
+    # The spec describes no login, but its text or this operation shows there is one.
+    text = f"{(doc.get('info') or {}).get('description', '')} {op.get('description', '')} {op.get('summary', '')}"
+    if security is None and (
+        KEY_TEXT.search(text) or {"401", "403"} & set(map(str, op.get("responses") or {}))
+        or any(KEY_TEXT.search(str(p.get("name"))) or str(p.get("name")).lower() == "authorization" for p in params)
+    ):
+        return "text or responses show a key is needed"
     words = re.split(r"[/_.\-{}]+", re.sub(r"([a-z])([A-Z])", r"\1_\2", path))
     if any(UNSAFE.match(w) for w in words):
         return "GET that may change data"
@@ -379,25 +388,29 @@ def _coerce(value: Any, schema: dict[str, Any]) -> Any:
     return value
 
 
-def _shape_ok(text: str, call: dict[str, Any]) -> bool:
-    """Does the answer look like what the spec promises (and not, say, a parked domain's page)?"""
-    if not text.strip():
+def _shape_ok(text: str, call: dict[str, Any], body: str) -> bool:
+    """Does the answer look like what the spec promises (and not, say, a parked domain's page)?
+    `body` is how the HTTP body started; `text` is what the tool returned."""
+    head = body.lstrip("\ufeff \r\n\t")
+    if not head or head[:200].lower().startswith(("<!doctype html", "<html")):
         return False
-    try:
-        data = json.loads(text)
-    except ValueError:
-        page = text.lstrip()[:200].lower()
-        return not call["type"] and not page.startswith(("<!doctype html", "<html"))
-    if isinstance(data, dict) and data.get("truncated") is True and "preview" in data:
-        head = str(data["preview"])[:1]
-        return {"array": head == "[", "object": head == "{"}.get(call["type"] or "", True)
-    if isinstance(data, dict) and set(data) == {"data", "next_page_params"}:
-        data = data["data"]
-    if call["type"] == "array":  # MCP may unwrap a list into several text blocks
-        return isinstance(data, list)
+    if call["type"] == "array":
+        return head[0] == "["
     if call["type"] == "object":
-        return isinstance(data, dict) and (not call["properties"] or bool(set(data) & set(call["properties"])))
+        return head[0] == "{" and (not call["properties"] or any(json.dumps(p)[1:-1] in text for p in call["properties"]))
     return True
+
+
+def _read_log(log: Path) -> list[dict[str, Any]]:
+    """Requests in order, each with the start of its body."""
+    out: list[dict[str, Any]] = []
+    for line in log.read_text(encoding="utf-8").splitlines() if log.exists() else []:
+        entry = json.loads(line)
+        if "url" in entry:
+            out.append(entry)
+        else:
+            out[-1].update(entry)
+    return out
 
 
 def _same_url(sent: str, call: dict[str, Any]) -> bool:
@@ -417,8 +430,8 @@ def _cause(row: dict[str, Any], call: dict[str, Any]) -> str:
         return "toolforge: wrong request"
     last = log[-1]
     if "error" in last:
-        if "not allowed by proxy" in last["error"]:
-            return "blocked here"
+        if last["error"].startswith("ProxyError: 403"):
+            return "not made: host blocked by this machine's network"
         return "dead: no connection"
     status = last["status"]
     if status >= 500:
@@ -440,11 +453,11 @@ def _cause(row: dict[str, Any], call: dict[str, Any]) -> str:
 
 async def _drive(server: Path, calls: list[dict[str, Any]], log: Path) -> list[dict[str, Any]]:
     rows = []
-    command = shlex.join([sys.executable, "-I", str(GUARD), str(log), str(MAX_CALLS), str(server)])
+    command = shlex.join([sys.executable, "-I", str(GUARD), str(server.resolve()), str(log), str(MAX_CALLS)])
     async with mcp_client.connect(command) as session:
         tools = {t["name"]: t for t in await mcp_client.list_tools(session)}
         for call in calls:
-            before = len(log.read_text().splitlines()) if log.exists() else 0
+            before = len(_read_log(log))
             if before >= MAX_CALLS:
                 rows.append({"tool": call["tool"], "cause": "not made: request limit used up by redirects"})
                 continue
@@ -462,9 +475,9 @@ async def _drive(server: Path, calls: list[dict[str, Any]], log: Path) -> list[d
                 ok, text = await mcp_client.call_tool(session, call["tool"], args)
             except Exception as exc:
                 ok, text = False, root_error(exc)
-            sent = [json.loads(x) for x in log.read_text().splitlines()[before:]] if log.exists() else []
+            sent = _read_log(log)[before:]
             row = {"tool": call["tool"], "args": args, "missing_args": missing, "ok": ok,
-                   "shape_ok": ok and _shape_ok(text, call), "requests": sent,
+                   "shape_ok": ok and bool(sent) and _shape_ok(text, call, sent[-1].get("body_start", "")), "requests": sent,
                    "seconds": round(time.perf_counter() - start, 1), "answer": text[:300]}
             row["cause"] = "not made: request limit used up by redirects" if "request limit" in text else _cause(row, call)
             rows.append(row)
@@ -475,6 +488,10 @@ async def _drive(server: Path, calls: list[dict[str, Any]], log: Path) -> list[d
 
 def _live(job: tuple[str, dict[str, Any]]) -> dict[str, Any]:
     split, api = job
+    if api["calls"][0]["url"].startswith("http://") and os.environ.get("HTTPS_PROXY") and not os.environ.get("HTTP_PROXY"):
+        cause = "not made: plain HTTP cannot leave this machine"
+        return {"path": api["path"], "host": api["host"], "dead": False,
+                "calls": [{"tool": c["tool"], "cause": cause} for c in api["calls"]]}
     log = Path(tempfile.mkdtemp(prefix="toolforge-live-")) / "requests.jsonl"
     try:
         rows = asyncio.run(_drive(server_dir(split, api["path"]) / "server.py", api["calls"], log))
@@ -483,7 +500,7 @@ def _live(job: tuple[str, dict[str, Any]]) -> dict[str, Any]:
     made = [r for r in rows if not r["cause"].startswith("not made")]
     # Dead API: nothing answered, or every address in the spec is gone.
     gone = ("dead:", "api: not found")
-    page = [r for r in made if r["cause"] == "api: answer does not match the spec" and "<html" in r["answer"].lower()]
+    page = [r for r in made if r["cause"] == "api: answer does not match the spec" and re.match(r"(?i)\s*<(!doctype )?html", r["requests"][-1].get("body_start", ""))]
     dead = bool(made) and all(r["cause"].startswith(gone) or r in page for r in made)
     return {"path": api["path"], "host": api["host"], "dead": dead, "calls": rows}
 

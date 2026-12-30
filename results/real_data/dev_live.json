@@ -1,0 +1,78 @@
+{
+ "run_at": "2026-12-30T18:54:27Z",
+ "apis": [
+  {
+   "path": "APIs/frankiefinancial.io/1.5.3/swagger.yaml",
+   "host": "api.demo.frankiefinancial.io",
+   "dead": true,
+   "calls": [
+    {
+     "tool": "status_check",
+     "args": {},
+     "missing_args": [],
+     "ok": false,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://api.demo.frankiefinancial.io/compliance/v1.2/ruok",
+       "error": "ProxyError: 502 Bad Gateway"
+      }
+     ],
+     "seconds": 0.4,
+     "answer": "{\"error\":\"request failed: ProxyError: 502 Bad Gateway\"}",
+     "cause": "dead: no connection"
+    }
+   ]
+  },
+  {
+   "path": "APIs/pendo.io/1.0.0/swagger.yaml",
+   "host": "api.feedback.eu.pendo.io",
+   "dead": true,
+   "calls": [
+    {
+     "tool": "get_health_check_ping",
+     "args": {},
+     "missing_args": [],
+     "ok": false,
+     "shape_ok": false,
+     "requests": [
+      {
+       "url": "https://api.feedback.eu.pendo.io/health-check/ping",
+       "error": "ProxyError: 502 Bad Gateway"
+      }
+     ],
+     "seconds": 0.2,
+     "answer": "{\"error\":\"request failed: ProxyError: 502 Bad Gateway\"}",
+     "cause": "dead: no connection"
+    }
+   ]
+  },
+  {
+   "path": "APIs/waterlinked.com/1.0.0/swagger.yaml",
+   "host": "demo.waterlinked.com",
+   "dead": false,
+   "calls": [
+    {
+     "tool": "about_api_version",
+     "cause": "not made: plain HTTP cannot leave this machine"
+    },
+    {
+     "tool": "about_get",
+     "cause": "not made: plain HTTP cannot leave this machine"
+    },
+    {
+     "tool": "about_led",
+     "cause": "not made: plain HTTP cannot leave this machine"
+    },
+    {
+     "tool": "about_status",
+     "cause": "not made: plain HTTP cannot leave this machine"
+    },
+    {
+     "tool": "about_temperature",
+     "cause": "not made: plain HTTP cannot leave this machine"
+    }
+   ]
+  }
+ ]
+}
