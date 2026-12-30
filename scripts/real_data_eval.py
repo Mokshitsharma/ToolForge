@@ -22,6 +22,7 @@ import os
 import random
 import re
 import shlex
+import shutil
 import signal
 import subprocess
 import sys
@@ -209,7 +210,7 @@ def _build(job: tuple[str, str, str]) -> dict[str, Any]:
 def build(directory: Path, split: str, again: bool) -> None:
     if split == "final" and (OUT / "final_build.json").exists() and not again:
         raise SystemExit("final_build.json exists: the final split runs once (--again to override)")
-    subprocess.run(["rm", "-rf", str(SERVERS / split)], check=True)
+    shutil.rmtree(SERVERS / split, ignore_errors=True)
     jobs = [(str(directory), split, r["path"]) for r in specs(directory, split)]
     with ProcessPoolExecutor(max_workers=4) as pool:
         rows = list(pool.map(_build, jobs))
