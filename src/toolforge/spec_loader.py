@@ -269,6 +269,22 @@ def _base_url(servers: list[Any], source: str) -> str:
     return url.rstrip("/")
 
 
+def has_address(base_url: str) -> bool:
+    """False if the spec gives no server, or only a path such as /api/v2."""
+    parts = urlsplit(base_url)
+    return parts.scheme in ("http", "https") and bool(parts.hostname)
+
+
+def with_address(base_url: str, given: str) -> str:
+    """The address a person gave for the API. If it is only a host, the path from the spec is kept."""
+    given = given.strip().rstrip("/")
+    parts = urlsplit(given)
+    if not has_address(given) or parts.username or parts.query or parts.fragment or any(c.isspace() for c in given):
+        raise SpecError(f"not an API address: {given[:200]!r}. Give a full one, such as https://api.example.com/v1")
+    path = urlsplit(base_url).path.rstrip("/")
+    return f"{given}/{path.lstrip('/')}" if path and not parts.path else given
+
+
 def parse_spec(doc: dict[str, Any], source: str = "") -> ApiSpec:
     if not isinstance(doc, dict):
         raise SpecError("spec must be a JSON/YAML object")

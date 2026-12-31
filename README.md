@@ -5,7 +5,7 @@
 
 **Agents that turn an OpenAPI spec into a tested, security-audited MCP server**
 
-<img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" /> <img src="https://img.shields.io/badge/LangGraph-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white" alt="LangGraph" /> <img src="https://img.shields.io/badge/MCP-0B1628?style=for-the-badge" alt="MCP" /> <img src="https://img.shields.io/badge/Groq-F55036?style=for-the-badge" alt="Groq" /> <img src="https://img.shields.io/badge/Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Gemini" /> <img src="https://img.shields.io/badge/Claude-D97757?style=for-the-badge&logo=anthropic&logoColor=white" alt="Claude" />
+<img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" /> <img src="https://img.shields.io/badge/LangGraph-1C3C3C?style=for-the-badge&logo=langchain&logoColor=white" alt="LangGraph" /> <img src="https://img.shields.io/badge/MCP-0B1628?style=for-the-badge" alt="MCP" /> <img src="https://img.shields.io/badge/Groq-F55036?style=for-the-badge" alt="Groq" /> <img src="https://img.shields.io/badge/Gemini-8E75B2?style=for-the-badge&logo=googlegemini&logoColor=white" alt="Gemini" />
 
 </div>
 
@@ -96,7 +96,7 @@ first run). Servers came from the LLM designer and were not edited by hand. Read
 | [After three generator fixes](benchmarks/live_coverage/second_run.json), same designs | **38 of 59** |
 
 Eight of the ten APIs now answer at least one tool. Most of the 21 remaining failures: Jikan did not respond at all that day (8), tools
-that need a login (7), and answers over the 2 MB limit (3). The calls that work are not proof that a tool is useful.
+that need a login (7), and answers over the 2 MB limit (3; since then, the first part is returned with a note). The calls that work are not proof that a tool is useful.
 
 The three example servers in this repository:
 
@@ -174,6 +174,7 @@ cp .env.example .env              # add a free Groq or Gemini key
 
 toolforge build <spec-url-or-file>          # design, approve, generate, test, audit
 toolforge build <spec> --yes --allow-writes # unattended; tester may change data (sandbox APIs only!)
+toolforge build <spec> --base-url https://api.example.com/v1  # if the spec gives no API address; asked for otherwise
 toolforge audit path/to/server.py           # audit any stdio MCP server...
 toolforge audit "npx -y @some/mcp-server"   # ...including ones ToolForge didn't build
 toolforge serve                             # web UI on http://127.0.0.1:8000
@@ -216,7 +217,7 @@ localhost by default. Put authentication in front of it before exposing it (the
 ## Tests
 
 ```bash
-pytest          # 384 tests (380 passed, 4 skipped on 2026-12-30), offline: heuristic agents + a local fake API
+pytest          # 401 tests, offline: heuristic agents + a local fake API
 ```
 
 CI (`.github/workflows/ci.yml`) runs the suite on Python 3.11 to 3.13 and fails if any

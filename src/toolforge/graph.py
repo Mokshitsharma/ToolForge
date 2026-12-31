@@ -1,6 +1,6 @@
 """The forge pipeline as a LangGraph state machine.
 
-    read_spec -> design -> check_plan --(errors, retries left)--> design
+    read_spec -> (address) -> design -> check_plan --(errors, retries left)--> design
                                      \\--(errors, out of retries)--> give_up
                                       \\-> review --(revise)--> design
                                                  \\--(reject)--> END
@@ -9,6 +9,7 @@
     test --(design issues found, rounds left)--> design
         \\-> audit -> END
 
+`address` runs only if the spec gives no API address, and asks for one (skipped with auto_approve).
 `review` pauses the graph with interrupt() so a human approves, rejects or asks for
 changes to the plan before any code is written. `test` runs a tester agent against the
 live API; design problems it finds go back to the designer for another round. State is
@@ -31,7 +32,7 @@ from .codegen import write_server
 from .designer import Designer, check_plan
 from .models import ApiSpec, TestReport, ToolPlan
 from .netsafe import UnsafeURLError, check_url
-from .spec_loader import load_document, parse_spec
+from .spec_loader import SpecError, has_address, load_document, parse_spec, with_address
 from .tester import Tester
 from .validator import validate_server
 
@@ -48,6 +49,7 @@ class ForgeState(TypedDict, total=False):
     source: str
     spec_url: str  # optional: original URL of a locally cached spec
     out_dir: str
+    base_url: str  # optional: the API's address, replaces the one in the spec
     max_tools: int
     max_attempts: int
     auto_approve: bool
@@ -88,6 +90,8 @@ def build_graph(
             doc = load_document(state["source"])
             key = (user, origin, content_hash(doc))
             api = spec_cache.get_or_compute(key, lambda: parse_spec(doc, origin))
+        if state.get("base_url"):
+            api = api.model_copy(update={"base_url": with_address(api.base_url, state["base_url"])})
         return {
             "api": api.model_dump(),
             "attempts": 0,
@@ -96,6 +100,21 @@ def build_graph(
             "feedback": [],
             "status": "building",
         }
+
+    def after_read(state: ForgeState) -> str:
+        return "design" if state.get("auto_approve") or has_address(state["api"]["base_url"]) else "address"
+
+    def address(state: ForgeState) -> ForgeState:
+        api, error = state["api"], ""
+        while True:  # an empty answer builds the server without an address
+            answer = interrupt({"ask": "address", "api_title": api["title"], "path": api["base_url"], "error": error})
+            given = str(answer.get("base_url") or "").strip()
+            if not given:
+                return {"api": api}
+            try:
+                return {"api": {**api, "base_url": with_address(api["base_url"], given)}}
+            except SpecError as exc:
+                error = str(exc)
 
     def design(state: ForgeState) -> ForgeState:
         api = ApiSpec.model_validate(state["api"])
@@ -203,6 +222,7 @@ def build_graph(
     g = StateGraph(ForgeState)
     for name, fn in [
         ("read_spec", read_spec),
+        ("address", address),
         ("design", design),
         ("check_plan", check),
         ("give_up", give_up),
@@ -215,7 +235,8 @@ def build_graph(
         g.add_node(name, fn)
 
     g.add_edge(START, "read_spec")
-    g.add_edge("read_spec", "design")
+    g.add_conditional_edges("read_spec", after_read, ["address", "design"])
+    g.add_edge("address", "design")
     g.add_edge("design", "check_plan")
     g.add_conditional_edges("check_plan", after_check, ["review", "design", "give_up"])
     g.add_edge("give_up", END)

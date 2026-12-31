@@ -86,6 +86,8 @@ ul.issues { margin: 6px 0 0; padding-left: 18px; font-size: 13px; }
       <div class="or">or paste a spec</div>
       <label for="spec_text">OpenAPI JSON / YAML</label>
       <textarea id="spec_text" placeholder="openapi: 3.0.0 ..."></textarea>
+      <label for="base_url">API address (optional; asked for if the spec gives none)</label>
+      <input id="base_url" placeholder="https://api.example.com/v1">
       <div class="row">
         <div><label for="designer">Designer</label>
           <select id="designer"><option>auto</option><option>groq</option><option>gemini</option><option>claude</option><option>heuristic</option></select></div>
@@ -106,7 +108,7 @@ ul.issues { margin: 6px 0 0; padding-left: 18px; font-size: 13px; }
 <script>
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const LABELS = { read_spec: "read spec", design: "design", check_plan: "check plan", give_up: "give up", review: "review",
+const LABELS = { read_spec: "read spec", address: "API address", design: "design", check_plan: "check plan", give_up: "give up", review: "review",
   generate: "generate", validate: "validate", test: "live test", audit: "security audit" };
 let runId = null;
 let auditFindings = [];
@@ -117,7 +119,7 @@ $("#form").addEventListener("submit", async (e) => {
   auditFindings = [];
   $("#out").innerHTML = '<ol class="timeline" id="tl"></ol><div id="review"></div><div id="result"></div>';
   const body = { source: $("#source").value, spec_text: $("#spec_text").value, designer: $("#designer").value,
-    tester: $("#tester").value, max_tools: +$("#max_tools").value, allow_writes: $("#allow_writes").checked };
+    tester: $("#tester").value, max_tools: +$("#max_tools").value, allow_writes: $("#allow_writes").checked, base_url: $("#base_url").value };
   const res = await fetch("/api/runs", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
   const data = await res.json();
   if (!res.ok) { $("#result").innerHTML = `<div class="error">${esc(data.error)}</div>`; $("#go").disabled = false; return; }
@@ -141,6 +143,8 @@ function handle(ev, es) {
     addLive();
   } else if (ev.type === "review") {
     removeLive(); showReview(ev.plan);
+  } else if (ev.type === "address") {
+    removeLive(); showAddress(ev);
   } else if (ev.type === "error") {
     removeLive(); $("#result").innerHTML = `<div class="error">${esc(ev.message)}</div>`;
   } else if (ev.type === "done") {
@@ -170,6 +174,20 @@ function showReview(plan) {
     <div class="actions"><button class="primary" style="width:auto;margin:0" onclick="decide('approve')">Approve</button>
     <input id="fb" placeholder="What should change?"><button onclick="decide('revise')">Revise</button>
     <button onclick="decide('reject')">Reject</button></div></div>`;
+}
+
+function showAddress(ev) {
+  $("#review").innerHTML = `<div class="card"><h2>Where is ${esc(ev.api_title)}?</h2>
+    <p>The spec gives no API address${ev.path ? `, only the path <code>${esc(ev.path)}</code>` : ""}. Without one, every call fails until you set it.</p>
+    ${ev.error ? `<div class="error">${esc(ev.error)}</div>` : ""}
+    <div class="actions"><input id="addr" aria-label="API address" placeholder="https://api.example.com/v1">
+    <button class="primary" style="width:auto;margin:0" onclick="sendAddress($('#addr').value)">Use this address</button>
+    <button onclick="sendAddress('')">Continue without</button></div></div>`;
+}
+
+async function sendAddress(base_url) {
+  $("#review").innerHTML = ""; addLive();
+  await fetch(`/api/runs/${runId}/review`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "address", base_url }) });
 }
 
 async function decide(action) {

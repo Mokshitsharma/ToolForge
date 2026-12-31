@@ -13,6 +13,7 @@ from rich.table import Table
 from .designer import make_designer
 from .graph import build_graph
 from .runner import run_forge
+from .spec_loader import has_address
 from .tester import make_tester
 
 app = typer.Typer(add_completion=False, help="Turn an OpenAPI spec into a working MCP server.")
@@ -20,6 +21,7 @@ console = Console()
 
 _STEP_LABELS = {
     "read_spec": "Read spec",
+    "address": "API address",
     "design": "Designed tool plan",
     "check_plan": "Checked plan",
     "give_up": "Gave up",
@@ -77,6 +79,14 @@ def _ask_review(plan: dict[str, Any]) -> dict[str, str]:
     return {"action": "approve"}
 
 
+def _ask_address(question: dict[str, Any]) -> str:
+    if question["error"]:
+        console.print(f"[red]{question['error']}[/]")
+    has = f"only the path {question['path']}" if question["path"] else "none"
+    console.print(f"[yellow]The spec of {question['api_title']!r} gives no API address ({has}).[/]")
+    return str(typer.prompt("API address, such as https://api.example.com/v1 (empty = decide later)", default="", show_default=False))
+
+
 def _print_event(event: dict[str, Any]) -> None:
     if event["type"] == "step":
         label = _STEP_LABELS.get(event["node"], event["node"])
@@ -87,6 +97,7 @@ def _print_event(event: dict[str, Any]) -> None:
 def build(
     spec: str = typer.Argument(..., help="Path or URL of an OpenAPI 3.x or Swagger 2.0 spec (JSON or YAML)"),
     out: str = typer.Option("", "--out", "-o", help="Output directory (default: generated/<name>)"),
+    base_url: str = typer.Option("", help="The API's address. Asked for if the spec gives none; replaces the one in the spec"),
     designer: str = typer.Option("auto", help="auto | groq | gemini | claude | heuristic"),
     tester: str = typer.Option("auto", help="auto | groq | local | heuristic | none"),
     model: str = typer.Option("", help="Override the designer's model ID"),
@@ -107,6 +118,7 @@ def build(
             {
                 "source": spec,
                 "out_dir": out,
+                "base_url": base_url,
                 "max_tools": max_tools,
                 "auto_approve": yes,
                 "allow_writes": allow_writes,
@@ -114,6 +126,7 @@ def build(
             },
             review=_ask_review,
             emit=_print_event,
+            ask_address=_ask_address,
         )
     except Exception as exc:  # API errors, rate limits, unreachable spec URLs...
         console.print(f"\n[bold red]Build stopped:[/] {exc.__class__.__name__}: {str(exc)[:500]}")
@@ -123,6 +136,10 @@ def build(
     if status == "built":
         out_dir = os.path.dirname(state["files"][0])
         console.print(f"\n[bold green]Done.[/] MCP server and SCORECARD.md written to {out_dir}")
+        if not has_address(state["api"]["base_url"]):
+            var = f"{state['plan']['server_name'].upper()}_BASE_URL"
+            console.print(f"[yellow]No API address: the spec gives none, so every call will fail until {var} is set.[/]")
+            console.print("[yellow]You can also build again with --base-url.[/]")
         issues = (state.get("test_report") or {}).get("design_issues") or []
         if issues:
             console.print("[yellow]Open design issues after the last test round:[/]")

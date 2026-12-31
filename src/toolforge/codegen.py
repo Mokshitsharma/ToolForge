@@ -249,14 +249,15 @@ def _record(ok: bool) -> None:
             _breaker["failures"] = 0
 
 
-def _read_capped(resp: httpx.Response) -> bytes | None:
+def _read_capped(resp: httpx.Response) -> tuple[bytes, bool]:
+    """The body, and whether it was cut at MAX_RESPONSE_BYTES."""
     chunks, size = [], 0
     for chunk in resp.iter_bytes():
+        chunks.append(chunk)
         size += len(chunk)
         if size > MAX_RESPONSE_BYTES:
-            return None
-        chunks.append(chunk)
-    return b"".join(chunks)
+            return b"".join(chunks)[:MAX_RESPONSE_BYTES], True
+    return b"".join(chunks), False
 
 
 def _next_page(link_header: str) -> dict[str, str] | None:
@@ -267,7 +268,7 @@ def _next_page(link_header: str) -> dict[str, str] | None:
     return None
 
 
-def _send(client: httpx.Client, method: str, url: str, **kw: Any) -> tuple[httpx.Response, bytes | None]:
+def _send(client: httpx.Client, method: str, url: str, **kw: Any) -> tuple[httpx.Response, bytes, bool]:
     """Follow redirects by hand so every hop is checked against ALLOWED_HOSTS."""
     for _ in range(MAX_REDIRECTS + 1):
         if not _host_allowed(url):
@@ -278,7 +279,7 @@ def _send(client: httpx.Client, method: str, url: str, **kw: Any) -> tuple[httpx
                 if resp.status_code == 303:
                     method, kw = "GET", {"headers": kw.get("headers")}
                 continue
-            return resp, _read_capped(resp)
+            return resp, *_read_capped(resp)
     raise PermissionError("too many redirects")
 
 
@@ -314,12 +315,12 @@ def _request(
 
     url = BASE_URL.rstrip("/") + path
     attempts = MAX_RETRIES + 1 if idempotent else 1  # never retry writes
-    resp, body = None, None
+    resp, body, cut = None, b"", False
     for attempt in range(attempts):
         try:
             timeout = httpx.Timeout(TIMEOUT_S, connect=min(10.0, TIMEOUT_S))
             with httpx.Client(timeout=timeout) as client:
-                resp, body = _send(
+                resp, body, cut = _send(
                     client, method, url, params=params, headers=headers, json=json, data=form
                 )
         except PermissionError as exc:
@@ -343,11 +344,15 @@ def _request(
         with _lock:
             _cache[cache_key] = (time.monotonic() + CACHE_TTL_S, cached[1], cached[2])
         return cached[2]
-    if body is None:
-        return {"error": f"response is larger than {MAX_RESPONSE_BYTES} bytes"}
     text = _redact(body.decode(resp.encoding or "utf-8", errors="replace"))
     if resp.is_error:
         return {"error": f"HTTP {resp.status_code}", "body": text[:2000]}
+    if cut:
+        note = (
+            f"The answer is larger than {MAX_RESPONSE_BYTES} bytes. This is only its first {MAX_RESPONSE_CHARS} characters, "
+            "so it is incomplete. Ask for less: add filters or a smaller page size if the tool has them."
+        )
+        return {"truncated": True, "note": note, "preview": text[:MAX_RESPONSE_CHARS]}
     try:
         data = _json.loads(text)
     except ValueError:

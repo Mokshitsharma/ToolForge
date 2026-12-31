@@ -13,6 +13,7 @@ from typing import Any
 from langgraph.types import Command
 
 from .scorecard import write_scorecard
+from .spec_loader import has_address
 
 Event = dict[str, Any]
 
@@ -21,6 +22,8 @@ def describe(node: str, update: dict[str, Any]) -> str:
     """One human-readable line per finished step."""
     if node == "read_spec":
         return f"{len(update['api']['endpoints'])} endpoints in {update['api']['title']!r}"
+    if node == "address":
+        return update["api"]["base_url"] if has_address(update["api"]["base_url"]) else "no API address given"
     if node == "design":
         if update.get("plan") is None:
             return f"invalid output (attempt {update['attempts']})"
@@ -56,6 +59,7 @@ def run_forge(
     inputs: dict[str, Any],
     review: Callable[[dict[str, Any]], dict[str, str]],
     emit: Callable[[Event], None],
+    ask_address: Callable[[dict[str, Any]], str] | None = None,
 ) -> dict[str, Any]:
     config = {"configurable": {"thread_id": str(uuid.uuid4())}}
     payload: Any = inputs
@@ -88,8 +92,12 @@ def run_forge(
                 last = now
         if interrupted is None:
             break
-        send({"type": "review", "plan": interrupted["plan"]})
-        decision = review(interrupted["plan"])
+        if interrupted.get("ask") == "address":
+            send({"type": "address", **{k: interrupted[k] for k in ("api_title", "path", "error")}})
+            decision = {"base_url": ask_address(interrupted) if ask_address else ""}
+        else:
+            send({"type": "review", "plan": interrupted["plan"]})
+            decision = review(interrupted["plan"])
         last = time.perf_counter()  # time spent waiting on a human isn't pipeline time
         payload = Command(resume=decision)
 

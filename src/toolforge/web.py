@@ -51,6 +51,7 @@ from .cli import pick_designer, pick_tester
 from .designer import make_designer
 from .graph import build_graph
 from .runner import run_forge
+from .spec_loader import SpecError, with_address
 from .tester import make_tester
 
 STATIC = Path(__file__).parent / "static"
@@ -83,10 +84,12 @@ class Run:
         self.out_dir = OUTPUT_ROOT / self.id
         self.state = "queued"  # queued | running | awaiting_review | done | failed
         self.created = time.time()
+        self.asking_address = False
         self.done = False
 
     def emit(self, event: dict[str, Any]) -> None:
-        if event.get("type") == "review":
+        self.asking_address = event.get("type") == "address"
+        if event.get("type") in ("review", "address"):
             self.state = "awaiting_review"
         elif event.get("type") == "step" and self.state == "awaiting_review":
             self.state = "running"
@@ -97,6 +100,13 @@ class Run:
             return self.decisions.get(timeout=REVIEW_TIMEOUT_S)
         except queue.Empty:
             return {"action": "reject"}
+
+    def ask_address(self, question: dict[str, Any]) -> str:
+        decision = self.review({})
+        if decision["action"] != "address":  # no answer in time, or shutting down: the review ends the run
+            self.decisions.put(decision)
+            return ""
+        return decision["base_url"]
 
     def status(self) -> dict[str, Any]:
         done = next((e for e in self.events if e["type"] == "done"), None)
@@ -222,7 +232,7 @@ def _worker(run: Run, inputs: dict[str, Any], designer: str, tester: str) -> Non
     try:
         cached = CachingDesigner(make_designer(designer), CACHE, run.user, designer)
         graph = build_graph(cached, make_tester(tester), spec_cache=CACHE.specs, user=run.user)
-        run_forge(graph, inputs, review=run.review, emit=run.emit)
+        run_forge(graph, inputs, review=run.review, emit=run.emit, ask_address=run.ask_address)
         run.state = "done"
     except Exception as exc:  # surface any failure to the UI instead of dying silently
         run.state = "failed"
@@ -283,8 +293,15 @@ def _validate(body: Any) -> tuple[dict[str, Any] | None, str]:
         return None, "max_tools must be an integer"
     if not 1 <= max_tools <= 50:
         return None, "max_tools must be between 1 and 50"
+    base_url = str(body.get("base_url") or "").strip()
+    if base_url:
+        try:
+            with_address("", base_url)
+        except SpecError as exc:
+            return None, str(exc)
     return {
         "source": source,
+        "base_url": base_url,
         "spec_text": spec_text,
         "designer": designer,
         "tester": tester,
@@ -321,6 +338,7 @@ async def start_run(request: Request) -> JSONResponse:
     inputs = {
         "source": source,
         "out_dir": str(run.out_dir),
+        "base_url": req["base_url"],
         "max_tools": req["max_tools"],
         "allow_writes": req["allow_writes"],
         "auto_approve": req["auto_approve"],
@@ -373,6 +391,12 @@ async def submit_review(request: Request) -> JSONResponse:
     except ValueError:
         return _bad("body must be JSON")
     action = body.get("action") if isinstance(body, dict) else None
+    if run.asking_address:
+        if action != "address":
+            return _bad("the run is waiting for the API address (action: address)", 409)
+        run.asking_address = False
+        run.decisions.put({"action": "address", "base_url": str(body.get("base_url") or "")[:MAX_SOURCE_CHARS]})
+        return JSONResponse({"ok": True})
     if action not in {"approve", "revise", "reject"}:
         return _bad("action must be approve, revise or reject")
     run.decisions.put({"action": action, "feedback": str(body.get("feedback") or "")[:2000]})

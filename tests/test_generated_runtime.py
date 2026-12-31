@@ -69,9 +69,20 @@ def test_extra_allowed_hosts_come_from_env(load, mock_api):
     assert not ns["_host_allowed"]("file:///etc/passwd")
 
 
-def test_oversized_response_is_refused(load, mock_api):
-    mock_api.route("GET", "/big", lambda r: (200, {}, b"x" * 2_100_000))
-    assert "larger than" in load(mock_api.url)["_request"]("GET", "/big")["error"]
+def test_first_part_of_an_oversized_response_is_returned_with_a_note(load, mock_api):
+    mock_api.route("GET", "/big", lambda r: (200, {}, b"first" + KEY.encode() + b"x" * 2_100_000))
+    ns = load(mock_api.url, API_KEY=KEY)
+    for _ in range(2):  # an incomplete answer is never cached
+        out = ns["_request"]("GET", "/big")
+        assert out["truncated"] is True and "error" not in out
+        assert out["preview"].startswith("first***xxx") and len(out["preview"]) == 20_000
+        assert "larger than 2000000 bytes" in out["note"] and "incomplete" in out["note"]
+    assert len(mock_api.hits("GET", "/big")) == 2
+
+
+def test_oversized_error_page_is_still_an_error(load, mock_api):
+    mock_api.route("GET", "/big", lambda r: (404, {}, b"x" * 2_100_000))
+    assert load(mock_api.url)["_request"]("GET", "/big")["error"] == "HTTP 404"
 
 
 def test_long_json_is_truncated_for_the_agent(load, mock_api):

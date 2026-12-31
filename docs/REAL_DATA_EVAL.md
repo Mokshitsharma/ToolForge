@@ -79,8 +79,8 @@ not GET, 106 need an input the spec gives no example for, 20 were over the limit
 | # | Fix | Status |
 |---|---|---|
 | 1 | Endless loop on long tool names that start alike | Fixed **after** the final run; that spec now builds. The 99 of 100 is unchanged |
-| 2 | Return the first part of an answer over 2 MB instead of an error | Not done |
-| 3 | No API address in the spec (5 of 40 dev, 12 of 100 final): the error now names the variable to set | Fixed from dev, before the final run. Better: ask for the address when building |
+| 2 | Return the first part of an answer over 2 MB instead of an error | Done **after** the final run: the agent gets the first 20,000 characters and a note that the answer is incomplete. Tested against a local API; the live-call result above is unchanged |
+| 3 | No API address in the spec (5 of 40 dev, 12 of 100 final): the error now names the variable to set | Fixed from dev, before the final run. **After** it: `toolforge build` and the web UI ask for the address, or take it from `--base-url`. An unattended build (`--yes`) still builds and says what to set |
 
 Fix 1 came from a final spec, so the final set is no longer unseen. A new score needs a new sample.
 
