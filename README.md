@@ -18,6 +18,11 @@
 [**Research notes**](docs/RESEARCH_NOTES.md)
 <!-- /headline -->
 
+## Tested on real data
+
+100 real API specs that ToolForge had not seen, built without an LLM. **99 of 100 generated servers start and list their tools**
+(95% interval 94.6 to 100%). Live-call results and limits are in the [report](docs/REAL_DATA_EVAL.md).
+
 ## Problem statement
 
 AI agents need tools, and MCP is becoming the standard way to give them tools. But thousands of APIs have no
